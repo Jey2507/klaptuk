@@ -128,3 +128,5 @@ Easing token `--ease-soft`; `prefers-reduced-motion` disables it all (index.css)
    `media` bucket), hero characters, pages (block editor), profile/teams. Invalidate TanStack queries after mutations.
 4. Upload Klaptuk's poster files, fill missing English titles and covers (Tortuga films have none yet).
 5. SEO: per-page titles/meta, OG image, sitemap. Deploy (Vercel or Netlify, SPA fallback to index.html).
+6. Custom domain (last step): DNS records at the registrar, HTTPS on the host, then put the final URL into
+   Supabase Auth (Site URL + redirect URLs), canonical/OG URLs and the sitemap.

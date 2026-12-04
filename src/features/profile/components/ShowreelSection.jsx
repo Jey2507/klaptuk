@@ -30,7 +30,7 @@ export function ShowreelSection({ videos = [] }) {
     <Section id="showreel">
       <SectionHeading eyebrow={t('showreel.eyebrow')} title={t('showreel.title')} description={t('showreel.description')} />
 
-      <div className={cn('mt-12 grid gap-6', videos.length > 1 && 'lg:grid-cols-[minmax(0,1fr)_20rem]')}>
+      <div className={cn('mt-12 grid grid-cols-[minmax(0,1fr)] gap-6', videos.length > 1 && 'lg:grid-cols-[minmax(0,1fr)_20rem]')}>
         <div>
           <div
             key={active.youtubeId}
@@ -74,12 +74,12 @@ export function ShowreelSection({ videos = [] }) {
 
         {videos.length > 1 && (
           // On desktop the list is exactly as tall as the player and scrolls when there are many videos.
-          <div className="lg:relative">
-            <ul className="flex gap-3 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:pr-1 lg:pb-0">
+          <div className="min-w-0 lg:relative">
+            <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:pr-1 lg:pb-0">
               {videos.map((video) => {
                 const current = video.youtubeId === active.youtubeId
                 return (
-                  <li key={video.youtubeId} className="w-60 shrink-0 lg:w-auto">
+                  <li key={video.youtubeId} className="w-[min(15rem,75%)] shrink-0 snap-start lg:w-auto">
                     <button
                       type="button"
                       onClick={() => select(video.youtubeId)}
