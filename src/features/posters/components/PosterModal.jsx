@@ -161,10 +161,12 @@ export function PosterModal({ poster, onClose }) {
         </div>
 
         {extraVersions.length > 0 && (
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+          // contain:inline-size keeps the thumbnails out of the w-fit dialog's width calculation,
+          // otherwise their natural image width stretches the modal when they load.
+          <ul className="grid grid-cols-3 gap-3 [contain:inline-size] sm:grid-cols-5">
             {extraVersions.map((image, i) => (
-              <li key={image.url}>
-                <img src={image.url} alt={pick(image.alt) || `${title} (${i + 2})`} loading="lazy" className="w-full rounded-md" />
+              <li key={image.url} className={frame}>
+                <img src={image.url} alt={pick(image.alt) || `${title} (${i + 2})`} loading="lazy" className="size-full object-cover" />
               </li>
             ))}
           </ul>
