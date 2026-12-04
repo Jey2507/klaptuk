@@ -15,7 +15,7 @@ const NAV = [
 export function AdminLayout() {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
-      <aside className="flex shrink-0 flex-col gap-6 border-b border-ink-700 bg-ink-900 p-5 md:w-60 md:border-r md:border-b-0">
+      <aside className="flex shrink-0 flex-col gap-6 border-b border-ink-700 bg-ink-900 p-5 md:sticky md:top-0 md:h-dvh md:w-60 md:self-start md:overflow-y-auto md:border-r md:border-b-0">
         <Link to="/admin" className="font-display text-lg font-semibold">
           Клаптик <span className="text-gold-400">admin</span>
         </Link>
