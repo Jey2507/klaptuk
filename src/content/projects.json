@@ -1,0 +1,1749 @@
+[
+  {
+    "id": "opislia-buttia",
+    "title": {
+      "uk": "Опісля буття",
+      "en": null
+    },
+    "type": null,
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "tortuga"
+    ],
+    "roles": [],
+    "notes": {
+      "uk": "Також переклад",
+      "en": "Also translated"
+    },
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/tortuga_sunrise/62"
+      }
+    ],
+    "featured": false,
+    "order": 0
+  },
+  {
+    "id": "peklo-v-tykhomu",
+    "title": {
+      "uk": "Пекло в Тихому",
+      "en": null
+    },
+    "type": "film",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "tortuga"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Японський військовий моряк",
+          "en": "Japanese navy sailor"
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/tortuga_sunrise/61"
+      }
+    ],
+    "featured": false,
+    "order": 1
+  },
+  {
+    "id": "tykha-voda",
+    "title": {
+      "uk": "Тиха вода",
+      "en": null
+    },
+    "type": null,
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Кайто",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/8665"
+      }
+    ],
+    "featured": false,
+    "order": 2
+  },
+  {
+    "id": "riatuvalna-shliupka",
+    "title": {
+      "uk": "Рятувальна шлюпка",
+      "en": null
+    },
+    "type": "film",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "tortuga"
+    ],
+    "roles": [],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/tortuga_sunrise/58"
+      }
+    ],
+    "featured": false,
+    "order": 3
+  },
+  {
+    "id": "sabotazh",
+    "title": {
+      "uk": "Саботаж",
+      "en": null
+    },
+    "type": "film",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "tortuga"
+    ],
+    "roles": [],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/tortuga_sunrise/53"
+      }
+    ],
+    "featured": false,
+    "order": 4
+  },
+  {
+    "id": "volodari-chasu",
+    "title": {
+      "uk": "Володарі часу",
+      "en": "Time Masters"
+    },
+    "type": "animated-film",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Клод",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1642"
+      }
+    ],
+    "featured": false,
+    "order": 5
+  },
+  {
+    "id": "pershyi-film",
+    "title": {
+      "uk": "Перший фільм",
+      "en": null
+    },
+    "type": "documentary",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "tortuga"
+    ],
+    "roles": [],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/tortuga_sunrise/48"
+      }
+    ],
+    "featured": false,
+    "order": 6
+  },
+  {
+    "id": "atelie-chaklunskykh-kapeliukhiv",
+    "title": {
+      "uk": "Ательє чаклунських капелюхів",
+      "en": "Witch Hat Atelier"
+    },
+    "type": "anime",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Тарта",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b158680-uSo7mCDoFqoA.jpg"
+      },
+      {
+        "name": {
+          "uk": "Юіні",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b158684-rzE9MKjufnlZ.png"
+      },
+      {
+        "name": {
+          "uk": "Іґуїн",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b163622-7JwIdTTnctpV.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/8464"
+      }
+    ],
+    "featured": false,
+    "order": 7,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx147105-rwOX8qyUy8gV.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/147105"
+    }
+  },
+  {
+    "id": "peklorai-2-sezon",
+    "title": {
+      "uk": "Пеклорай. 2 сезон",
+      "en": "Hell's Paradise. Season 2"
+    },
+    "type": "anime",
+    "yearFrom": 2026,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Чоубей",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137269-8sLwiijk0bti.jpg"
+      },
+      {
+        "name": {
+          "uk": "Тамія",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137264-qmjsYXb6YkX7.png"
+      },
+      {
+        "name": {
+          "uk": "Шіон",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137267-D3mKSNS6H4o8.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/8206"
+      }
+    ],
+    "featured": false,
+    "order": 8,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx166613-uHB8q3D4qbon.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/166613"
+    }
+  },
+  {
+    "id": "velykyi-zlyi-lys-ta-inshi-baiky",
+    "title": {
+      "uk": "Великий злий лис та інші байки",
+      "en": "The Big Bad Fox and Other Tales"
+    },
+    "type": "animated-film",
+    "yearFrom": 2025,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Крілик",
+          "en": "Rabbit"
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/8137"
+      }
+    ],
+    "featured": false,
+    "order": 9,
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/b/bf/The_Big_Bad_Fox_and_Other_Tales..._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/The%20Big%20Bad%20Fox%20and%20Other%20Tales"
+    }
+  },
+  {
+    "id": "arkein-pohliad-u-mynule",
+    "title": {
+      "uk": "Аркейн: Погляд у Минуле",
+      "en": null
+    },
+    "type": "docuseries",
+    "yearFrom": 2025,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku",
+      "catowl"
+    ],
+    "roles": [],
+    "notes": null,
+    "links": [
+      {
+        "label": "youtube",
+        "url": "https://www.youtube.com/watch?v=jxDr5gcQxr0&list=PL6oUEd-vYELKL2Dn7BxWfbHK1A9zGzAfp"
+      }
+    ],
+    "featured": false,
+    "order": 10
+  },
+  {
+    "id": "doshch-i-ty",
+    "title": {
+      "uk": "Дощ і ти",
+      "en": "With You and the Rain"
+    },
+    "type": "anime",
+    "yearFrom": 2025,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Другорядні персонажі",
+          "en": "Supporting characters"
+        },
+        "lead": false,
+        "kind": "supporting"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/7661"
+      }
+    ],
+    "featured": false,
+    "order": 11,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180425-e5yNWog1hDuu.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/180425"
+    }
+  },
+  {
+    "id": "likoris-rekoil-druzi-mov-ti-kradii-chasu",
+    "title": {
+      "uk": "Лікоріс Рекойл: Друзі, мов ті крадії часу",
+      "en": "Lycoris Recoil: Friends Are Thieves of Time"
+    },
+    "type": "anime",
+    "yearFrom": 2025,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Міка",
+          "en": "Mika"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b268459-ULNF0KcGlJHT.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/7582"
+      }
+    ],
+    "featured": false,
+    "order": 12,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179706-NvVrmMxnDatB.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/179706"
+    }
+  },
+  {
+    "id": "tsehlynka-do-tsehlynky",
+    "title": {
+      "uk": "Цеглинка до цеглинки",
+      "en": "Piece by Piece"
+    },
+    "type": "animated-film",
+    "yearFrom": 2025,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Фаррелл Вільямс",
+          "en": "Pharrell Williams"
+        },
+        "lead": true,
+        "kind": "protagonist"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1286"
+      }
+    ],
+    "featured": false,
+    "order": 13,
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/3/35/Piece_by_Piece_final_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Piece%20by%20Piece%20(2024%20film)"
+    }
+  },
+  {
+    "id": "slidets-trykhofil-inaba",
+    "title": {
+      "uk": "Слідець-трихофіл Інаба",
+      "en": "Cuticle Detective Inaba"
+    },
+    "type": "anime",
+    "yearFrom": 2025,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Інаба Хіроші",
+          "en": null
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b35517-T9u59eH7xH8j.jpg"
+      },
+      {
+        "name": {
+          "uk": "Лоренцо",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/72669.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1333"
+      }
+    ],
+    "featured": false,
+    "order": 14,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15109-zGeYvSvJmgA2.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/15109"
+    }
+  },
+  {
+    "id": "vidmak-syreny-z-hlybyn",
+    "title": {
+      "uk": "Відьмак: Сирени з Глибин",
+      "en": "The Witcher: Sirens of the Deep"
+    },
+    "type": "animated-film",
+    "yearFrom": 2025,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Другорядні персонажі",
+          "en": "Supporting characters"
+        },
+        "lead": false,
+        "kind": "supporting"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1320"
+      }
+    ],
+    "featured": false,
+    "order": 15,
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/9/91/The_Witcher_Sirens_of_the_Deep_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/The%20Witcher%3A%20Sirens%20of%20the%20Deep"
+    }
+  },
+  {
+    "id": "sim-smertnykh-hrikhiv-2-sezon",
+    "title": {
+      "uk": "Сім Смертних Гріхів (2 сезон)",
+      "en": "The Seven Deadly Sins. Season 2"
+    },
+    "type": "anime",
+    "yearFrom": 2024,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Меліодас",
+          "en": "Meliodas"
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b72921-XDHNd1wflN6P.png"
+      },
+      {
+        "name": {
+          "uk": "Гаузер",
+          "en": "Howzer"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/86685-EVUJUHwElo95.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1007"
+      }
+    ],
+    "featured": true,
+    "order": 16,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99539-caPX28RSsgRP.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/99539"
+    }
+  },
+  {
+    "id": "lytsari-apokalipsysu-2-sezon",
+    "title": {
+      "uk": "Лицарі Апокаліпсису (2 сезон)",
+      "en": "Four Knights of the Apocalypse. Season 2"
+    },
+    "type": "anime",
+    "yearFrom": 2024,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Меліодас",
+          "en": "Meliodas"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b72921-XDHNd1wflN6P.png"
+      },
+      {
+        "name": {
+          "uk": "Зелдріс",
+          "en": "Zeldris"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b131559-MmROAidOkGqL.jpg"
+      },
+      {
+        "name": {
+          "uk": "Гаузер",
+          "en": "Howzer"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/86685-EVUJUHwElo95.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1170"
+      }
+    ],
+    "featured": false,
+    "order": 17,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176292-meJTWM8zQjjp.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/176292"
+    }
+  },
+  {
+    "id": "blukach-kenshin-2-sezon",
+    "title": {
+      "uk": "Блукач Кеншін (2 сезон)",
+      "en": "Rurouni Kenshin. Season 2"
+    },
+    "type": "anime",
+    "yearFrom": 2024,
+    "yearTo": 2026,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Шішіо",
+          "en": "Shishio"
+        },
+        "lead": true,
+        "kind": "antagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b3683-ELbMaQnGGqyU.jpg"
+      },
+      {
+        "name": {
+          "uk": "Саноске",
+          "en": "Sanosuke"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b149-YxCJj4qtMUzB.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1166"
+      }
+    ],
+    "featured": true,
+    "order": 18,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b171637-h17RbEFtR0rQ.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/171637"
+    }
+  },
+  {
+    "id": "arkein-pereprava-do-ushchelyny",
+    "title": {
+      "uk": "Аркейн: Переправа до Ущелини",
+      "en": "Arcane: Bridging the Rift"
+    },
+    "type": "docuseries",
+    "yearFrom": 2024,
+    "yearTo": 2025,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Крістіан Лінк",
+          "en": "Christian Linke"
+        },
+        "lead": true,
+        "kind": "narrator"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "youtube",
+        "url": "https://www.youtube.com/watch?v=Jg0Soyu0SoY"
+      }
+    ],
+    "featured": false,
+    "order": 19
+  },
+  {
+    "id": "liudy-pidzemellia",
+    "title": {
+      "uk": "Люди Підземелля",
+      "en": null
+    },
+    "type": "anime",
+    "yearFrom": 2024,
+    "yearTo": 2024,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Другорядні персонажі",
+          "en": "Supporting characters"
+        },
+        "lead": false,
+        "kind": "supporting"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1043"
+      }
+    ],
+    "featured": false,
+    "order": 20
+  },
+  {
+    "id": "arkein-1-sezon",
+    "title": {
+      "uk": "Аркейн (1 сезон)",
+      "en": "Arcane. Season 1"
+    },
+    "type": "animated-series",
+    "yearFrom": 2024,
+    "yearTo": 2024,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Джейс",
+          "en": "Jayce"
+        },
+        "lead": false,
+        "kind": "character"
+      },
+      {
+        "name": {
+          "uk": "Екко",
+          "en": "Ekko"
+        },
+        "lead": false,
+        "kind": "character"
+      },
+      {
+        "name": {
+          "uk": "Клаґґор",
+          "en": "Claggor"
+        },
+        "lead": false,
+        "kind": "character"
+      },
+      {
+        "name": {
+          "uk": "Бензо",
+          "en": "Benzo"
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": {
+      "uk": "Також куратор та редактор субтитрів",
+      "en": "Also project curator and subtitle editor"
+    },
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/1007"
+      }
+    ],
+    "featured": true,
+    "order": 21
+  },
+  {
+    "id": "khram-kino-100-richchia-iehypetskoho-teatru",
+    "title": {
+      "uk": "Храм кіно. 100-річчя Єгипетського театру",
+      "en": "Temple of Film: 100 Years of the Egyptian Theatre"
+    },
+    "type": "documentary",
+    "yearFrom": 2024,
+    "yearTo": 2024,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/960"
+      }
+    ],
+    "featured": false,
+    "order": 22
+  },
+  {
+    "id": "karas",
+    "title": {
+      "uk": "Карас",
+      "en": "Karas"
+    },
+    "type": "anime",
+    "yearFrom": 2024,
+    "yearTo": 2024,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Куре",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/1523.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/902"
+      }
+    ],
+    "featured": false,
+    "order": 23,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/389.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/389"
+    }
+  },
+  {
+    "id": "sim-smertnykh-hrikhiv-chotyry-lytsari-apokalipsysu",
+    "title": {
+      "uk": "Сім смертних гріхів. Чотири лицарі Апокаліпсису",
+      "en": "The Seven Deadly Sins: Four Knights of the Apocalypse"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": 2024,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Гаузер",
+          "en": "Howzer"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/86685-EVUJUHwElo95.png"
+      },
+      {
+        "name": {
+          "uk": "Меліодас",
+          "en": "Meliodas"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b72921-XDHNd1wflN6P.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "toloka",
+        "url": "https://toloka.to/t673546"
+      }
+    ],
+    "featured": false,
+    "order": 24,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx148862-ctw1sn45I4ZX.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/148862"
+    }
+  },
+  {
+    "id": "blakytnyi-hihant",
+    "title": {
+      "uk": "Блакитний Гігант",
+      "en": "Blue Giant"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Міямото Дай",
+          "en": "Dai Miyamoto"
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b142505-TJVBXimS9100.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/883"
+      }
+    ],
+    "featured": true,
+    "order": 25,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140499-Yr7YLk6suS0K.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/140499"
+    }
+  },
+  {
+    "id": "pryhody-superheroiv-lodova-bytva",
+    "title": {
+      "uk": "Пригоди Супергероїв. Льодова битва",
+      "en": "Marvel Super Hero Adventures: Frost Fight!"
+    },
+    "type": "animated-film",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Локі",
+          "en": "Loki"
+        },
+        "lead": false,
+        "kind": "character"
+      },
+      {
+        "name": {
+          "uk": "Галк",
+          "en": "Hulk"
+        },
+        "lead": false,
+        "kind": "character"
+      },
+      {
+        "name": {
+          "uk": "Ракета",
+          "en": "Rocket"
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/881"
+      }
+    ],
+    "featured": false,
+    "order": 26,
+    "cover": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Marvel_Animation_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Marvel%20Super%20Hero%20Adventures%3A%20Frost%20Fight!"
+    }
+  },
+  {
+    "id": "mesnyky-konfidentsiini-materialy-chorna-vdova-ta-karatel",
+    "title": {
+      "uk": "МЕСНИКИ конфіденційні матеріали: Чорна Вдова та Каратель",
+      "en": "Avengers Confidential: Black Widow & Punisher"
+    },
+    "type": "animated-film",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Кейн",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/850"
+      }
+    ],
+    "featured": false,
+    "order": 27,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b108815-VV6kFhrZZ8ma.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/108815"
+    }
+  },
+  {
+    "id": "maister-demonichnoho-klynka-z-akademii-ekskalibur",
+    "title": {
+      "uk": "Майстер демонічного клинка з академії Екскалібур",
+      "en": "The Demon Sword Master of Excalibur Academy"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Леоніс",
+          "en": "Leonis"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b228799-QLquZkAMlKCy.png"
+      },
+      {
+        "name": {
+          "uk": "Блакус",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b228794-Z3yBvXEN1ri3.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/842"
+      }
+    ],
+    "featured": false,
+    "order": 28,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140501-pXY8yUDScfHS.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/140501"
+    }
+  },
+  {
+    "id": "blukach-kenshin",
+    "title": {
+      "uk": "Блукач Кеншін",
+      "en": "Rurouni Kenshin"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Сано",
+          "en": "Sanosuke"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b149-YxCJj4qtMUzB.jpg"
+      },
+      {
+        "name": {
+          "uk": "Бешімі",
+          "en": "Beshimi"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b314268-JVgnQeo8J8SU.jpg"
+      },
+      {
+        "name": {
+          "uk": "Хання",
+          "en": "Hannya"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b18930-QdwqMOu9z3Xc.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/737"
+      }
+    ],
+    "featured": false,
+    "order": 29,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142877-FrXXLsgXYQAp.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/142877"
+    }
+  },
+  {
+    "id": "kendi-kendi",
+    "title": {
+      "uk": "Кенді Кенді",
+      "en": "Candy Candy"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": null,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Ентоні",
+          "en": "Anthony"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/9069.jpg"
+      },
+      {
+        "name": {
+          "uk": "Алістер",
+          "en": "Alistair"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13908-AOBOSah0RMEU.png"
+      },
+      {
+        "name": {
+          "uk": "Арчибальд",
+          "en": "Archibald"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/13907.jpg"
+      }
+    ],
+    "notes": {
+      "uk": "Переклад 1-7 серій",
+      "en": "Translated episodes 1-7"
+    },
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/706"
+      }
+    ],
+    "featured": false,
+    "order": 30,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2800-YbzQOTWszvst.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/2800"
+    }
+  },
+  {
+    "id": "rubizhna-sluzhba",
+    "title": {
+      "uk": "Рубіжна служба",
+      "en": "The Marginal Service"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Браян Найтрейдер",
+          "en": null
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b291363-AC3uS1aJhkkT.png"
+      },
+      {
+        "name": {
+          "uk": "Сайрус Н. Куґа",
+          "en": null
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b291368-WTCP4rKpKgUf.png"
+      }
+    ],
+    "notes": {
+      "uk": "Переклад 10-12 серій",
+      "en": "Translated episodes 10-12"
+    },
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/648"
+      }
+    ],
+    "featured": false,
+    "order": 31,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156854-rl5eXhCfWhYI.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/156854"
+    }
+  },
+  {
+    "id": "ne-znushchaisia-z-mene-nagatoro-povtornyi-udar",
+    "title": {
+      "uk": "Не знущайся з мене, Наґаторо! Повторний удар!",
+      "en": "Don't Toy with Me, Miss Nagatoro. 2nd Attack"
+    },
+    "type": "anime",
+    "yearFrom": 2023,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Нао",
+          "en": null
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b124697-JDDbhuzV6HXN.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/553"
+      }
+    ],
+    "featured": false,
+    "order": 32,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140596-wBtzi7evAMlf.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/140596"
+    }
+  },
+  {
+    "id": "vorona-z-hlybyn-palatsu",
+    "title": {
+      "uk": "Ворона з глибин палацу",
+      "en": "Raven of the Inner Palace"
+    },
+    "type": "anime",
+    "yearFrom": 2022,
+    "yearTo": 2023,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Ка Кошюн",
+          "en": "Ka Koshun"
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b270929-HXUN0ybUdWVp.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/493"
+      }
+    ],
+    "featured": false,
+    "order": 33,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142701-jyjYorMpj3lf.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/142701"
+    }
+  },
+  {
+    "id": "dreifuiuchyi-dim",
+    "title": {
+      "uk": "Дрейфуючий Дім",
+      "en": "Drifting Home"
+    },
+    "type": "anime",
+    "yearFrom": 2022,
+    "yearTo": 2022,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Коске",
+          "en": "Kosuke"
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b249494-a8K15La6mpTB.png"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/480"
+      }
+    ],
+    "featured": false,
+    "order": 34,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139643-HzWce7XJ2w6G.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/139643"
+    }
+  },
+  {
+    "id": "zapys-dublia",
+    "title": {
+      "uk": "Запис Дубля!",
+      "en": null
+    },
+    "type": null,
+    "yearFrom": 2022,
+    "yearTo": 2022,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Клаптик",
+          "en": "Klaptuk"
+        },
+        "lead": false,
+        "kind": "character"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/1704"
+      }
+    ],
+    "featured": false,
+    "order": 35
+  },
+  {
+    "id": "apteka-v-inshomu-sviti",
+    "title": {
+      "uk": "Аптека в Іншому Світі",
+      "en": null
+    },
+    "type": "anime",
+    "yearFrom": 2021,
+    "yearTo": 2022,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Кіріо",
+          "en": null
+        },
+        "lead": true,
+        "kind": "protagonist"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/70"
+      }
+    ],
+    "featured": false,
+    "order": 36
+  },
+  {
+    "id": "platynova-mezha",
+    "title": {
+      "uk": "Платинова Межа",
+      "en": "Platinum End"
+    },
+    "type": "anime",
+    "yearFrom": 2021,
+    "yearTo": 2022,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Метрополімен",
+          "en": "Metropoliman"
+        },
+        "lead": true,
+        "kind": "antagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b122073-ux6dtoTDK2n3.jpg"
+      },
+      {
+        "name": {
+          "uk": "Ревел",
+          "en": "Revel"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/89973-0osNLAv99nk3.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/139"
+      }
+    ],
+    "featured": false,
+    "order": 37,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127401-fVKVbuIE5W5Q.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/127401"
+    }
+  },
+  {
+    "id": "drakon-i-pryntsesa-z-lastovynniam",
+    "title": {
+      "uk": "Дракон і принцеса з ластовинням",
+      "en": "Belle"
+    },
+    "type": "anime",
+    "yearFrom": 2021,
+    "yearTo": 2021,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Другорядні персонажі",
+          "en": "Supporting characters"
+        },
+        "lead": false,
+        "kind": "supporting"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/282"
+      }
+    ],
+    "featured": false,
+    "order": 38,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127271-juJIu4WFTM8q.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/127271"
+    }
+  },
+  {
+    "id": "khlopchyk-na-im-ia-rizdvo",
+    "title": {
+      "uk": "Хлопчик на ім'я Різдво",
+      "en": "A Boy Called Christmas"
+    },
+    "type": "film",
+    "yearFrom": 2021,
+    "yearTo": 2021,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Другорядні персонажі",
+          "en": "Supporting characters"
+        },
+        "lead": false,
+        "kind": "supporting"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/Klaptuk_Shosetsuma/238"
+      }
+    ],
+    "featured": false,
+    "order": 39
+  },
+  {
+    "id": "ne-znushchaisia-z-mene-nagatoro",
+    "title": {
+      "uk": "Не знущайся з мене, Наґаторо!",
+      "en": "Don't Toy with Me, Miss Nagatoro"
+    },
+    "type": "anime",
+    "yearFrom": 2021,
+    "yearTo": 2021,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Нао",
+          "en": null
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b124697-JDDbhuzV6HXN.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "toloka",
+        "url": "https://toloka.to/t129682"
+      }
+    ],
+    "featured": false,
+    "order": 40,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120697-BA2TqxB1I5bJ.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/120697"
+    }
+  },
+  {
+    "id": "loh-horyzont",
+    "title": {
+      "uk": "Лог Горизонт",
+      "en": "Log Horizon"
+    },
+    "type": "anime",
+    "yearFrom": 2020,
+    "yearTo": 2020,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Другорядні персонажі",
+          "en": "Supporting characters"
+        },
+        "lead": false,
+        "kind": "supporting"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "toloka",
+        "url": "https://toloka.to/t118438"
+      }
+    ],
+    "featured": false,
+    "order": 41,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114862-DTRU67Z1gJ9N.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/114862"
+    }
+  },
+  {
+    "id": "sim-smertnykh-hrikhiv-vidrodzhennia-zapovidei",
+    "title": {
+      "uk": "Сім Смертних Гріхів. Відродження заповідей",
+      "en": "The Seven Deadly Sins: Revival of the Commandments"
+    },
+    "type": "anime",
+    "yearFrom": 2020,
+    "yearTo": 2020,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Меліодас",
+          "en": "Meliodas"
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b72921-XDHNd1wflN6P.png"
+      },
+      {
+        "name": {
+          "uk": "Ґотер",
+          "en": "Gowther"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b88823-Oppzl2h6OhO8.png"
+      },
+      {
+        "name": {
+          "uk": "Глоксинія",
+          "en": "Gloxinia"
+        },
+        "lead": false,
+        "kind": "character",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/b131558-IwQOc0wLQ7Ey.jpg"
+      }
+    ],
+    "notes": null,
+    "links": [
+      {
+        "label": "toloka",
+        "url": "https://toloka.to/t113339"
+      }
+    ],
+    "featured": false,
+    "order": 42,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99539-caPX28RSsgRP.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/99539"
+    }
+  },
+  {
+    "id": "beznadiinyi-ledatsiuha-tanaka",
+    "title": {
+      "uk": "Безнадійний Ледацюга Танака",
+      "en": "Tanaka-kun Is Always Listless"
+    },
+    "type": "anime",
+    "yearFrom": 2020,
+    "yearTo": 2020,
+    "teams": [
+      "kaizoku"
+    ],
+    "roles": [
+      {
+        "name": {
+          "uk": "Танака",
+          "en": "Tanaka"
+        },
+        "lead": true,
+        "kind": "protagonist",
+        "image": "https://s4.anilist.co/file/anilistcdn/character/large/n89787-HUnPrqSmRudq.png"
+      }
+    ],
+    "notes": {
+      "uk": "Перше аніме, яке озвучив Клаптик",
+      "en": "The first anime Klaptuk voiced"
+    },
+    "links": [
+      {
+        "label": "telegram",
+        "url": "https://t.me/clan_kaizoku/882"
+      }
+    ],
+    "featured": false,
+    "order": 43,
+    "cover": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21495-I6p0OKzKBFjw.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/21495"
+    }
+  }
+]

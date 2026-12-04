@@ -1,0 +1,82 @@
+[
+  {
+    "id": "kaizoku",
+    "name": {
+      "uk": "Клан Кайзоку",
+      "en": "Clan Kaizoku"
+    },
+    "logo": null,
+    "since": 2020,
+    "role": {
+      "uk": "Озвучення, переклад, графіка",
+      "en": "Voice acting, translation, graphics"
+    },
+    "description": {
+      "uk": "Велика команда людей від 5 до 50 років, від військових до програмістів, від художників до лікарів, які у вільний час створюють україномовний контент. Роками озвучують аніме і не тільки, щоб україномовного контенту ставало більше.",
+      "en": "A large team of people aged 5 to 50, from soldiers to programmers and from artists to doctors, who make Ukrainian-language content in their free time. For years they have dubbed anime and more, so there is more content in Ukrainian."
+    },
+    "links": [
+      {
+        "label": "Telegram",
+        "url": "https://t.me/clan_kaizoku"
+      },
+      {
+        "label": "Patreon",
+        "url": "https://www.patreon.com/clan_kaizoku"
+      }
+    ],
+    "order": 0
+  },
+  {
+    "id": "tortuga",
+    "name": {
+      "uk": "Тортуґа",
+      "en": "Tortuga"
+    },
+    "logo": null,
+    "since": 2020,
+    "role": {
+      "uk": "Озвучення фільмів і серіалів",
+      "en": "Dubbing films and series"
+    },
+    "description": {
+      "uk": "Дочірній проєкт Клану Кайзоку для фільмів та серіалів.",
+      "en": "Clan Kaizoku's sister project for films and series."
+    },
+    "links": [
+      {
+        "label": "Telegram",
+        "url": "https://t.me/tortuga_sunrise"
+      }
+    ],
+    "order": 1
+  },
+  {
+    "id": "catowl",
+    "name": {
+      "uk": "ТО Cat&Owl",
+      "en": "Cat&Owl"
+    },
+    "logo": null,
+    "since": 2025,
+    "role": {
+      "uk": "Переклад статей і документалістики",
+      "en": "Translating articles and documentaries"
+    },
+    "description": {
+      "uk": "Творче об'єднання, що створює україномовний контент за іграми Riot Games: новини, власні матеріали, локалізація. Клаптик спершу консультувався з ними щодо перекладу назв для «Аркейн: Переправа до Ущелини», згодом став учасником.",
+      "en": "A creative collective making Ukrainian-language content about Riot Games titles: news, original material, localization. Klaptuk first consulted them on name translations for \"Arcane: Bridging the Rift\" and later joined the team."
+    },
+    "disclaimer": {
+      "uk": "Cat&Owl працює відповідно до політики Riot Games «Legal Jibber Jabber». Riot Games прямо не підтримує і не спонсорує цей проєкт.",
+      "en": "Cat&Owl operates under Riot Games' \"Legal Jibber Jabber\" policy. Riot Games does not endorse or sponsor this project."
+    },
+    "links": [
+      {
+        "label": "catowl.com.ua",
+        "url": "https://catowl.com.ua"
+      }
+    ],
+    "order": 2
+  }
+]

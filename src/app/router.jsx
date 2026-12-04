@@ -1,0 +1,43 @@
+import { Navigate, createBrowserRouter } from 'react-router'
+import { RequireAdmin } from '@/features/auth/components/RequireAdmin'
+import { PublicLayout } from './layouts/PublicLayout'
+import HomePage from '@/pages/public/HomePage'
+import CustomPage from '@/pages/public/CustomPage'
+import NotFoundPage from '@/pages/public/NotFoundPage'
+
+// The admin is code-split: visitors never download it.
+const admin = (load) => async () => ({ Component: (await load()).default })
+
+export const router = createBrowserRouter([
+  {
+    element: <PublicLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      // Old multi-page URLs now point at sections of the one-page site.
+      ...['about', 'voice', 'posters'].map((id) => ({ path: id, element: <Navigate to={`/#${id}`} replace /> })),
+      { path: 'p/:slug', element: <CustomPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+  {
+    path: 'admin',
+    children: [
+      { path: 'login', lazy: admin(() => import('@/pages/admin/AdminLoginPage')) },
+      {
+        element: <RequireAdmin />,
+        children: [
+          {
+            lazy: async () => ({ Component: (await import('./layouts/AdminLayout')).AdminLayout }),
+            children: [
+              { index: true, lazy: admin(() => import('@/pages/admin/AdminDashboardPage')) },
+              { path: 'showreel', lazy: admin(() => import('@/pages/admin/AdminShowreelPage')) },
+              { path: 'projects', lazy: admin(() => import('@/pages/admin/AdminProjectsPage')) },
+              { path: 'posters', lazy: admin(() => import('@/pages/admin/AdminPostersPage')) },
+              { path: 'pages', lazy: admin(() => import('@/pages/admin/AdminPagesPage')) },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+])

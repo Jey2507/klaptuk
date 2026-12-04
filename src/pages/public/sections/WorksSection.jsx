@@ -1,0 +1,89 @@
+import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router'
+import { PostersPanel } from '@/features/posters/components/PostersPanel'
+import { countPosterImages } from '@/features/posters/hooks'
+import { VoicePanel } from '@/features/projects/components/VoicePanel'
+import { cn } from '@/shared/lib/cn'
+import { useHashTab } from '@/shared/lib/useHashTab'
+import { AnimatedHeight } from '@/shared/ui/AnimatedHeight'
+import { Icon } from '@/shared/ui/Icon'
+import { Section } from '@/shared/ui/Section'
+import { SectionHeading } from '@/shared/ui/SectionHeading'
+
+/** Tab ids double as URL hashes, so /#voice and /#posters open the right tab. */
+const WORK_TABS = ['voice', 'posters']
+
+const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
+
+/**
+ * Voice work and posters share one section: two big switches (left/right)
+ * instead of one very long page.
+ */
+export function WorksSection({ projects, posters, teams }) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const tab = useHashTab(WORK_TABS)
+  const location = useLocation()
+  // "See the work" on a team card passes state.team: remount the panel so it starts with that filter.
+  const panelKey = location.state?.team ? `${tab}-${location.key}` : tab
+
+  const tabs = [
+    { id: 'voice', icon: 'mic', title: t('works.voice'), caption: t('works.voiceCount', { count: projects.length }) },
+    { id: 'posters', icon: 'image', title: t('works.posters'), caption: t('works.postersCount', { count: countPosterImages(posters) }) },
+  ]
+
+  return (
+    <Section id="works">
+      <SectionHeading eyebrow={t('works.eyebrow')} title={t('works.title')} />
+
+      <div role="tablist" className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
+        {tabs.map((item) => {
+          const active = tab === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-controls="works-panel"
+              // Header links scroll to #works; the tabs themselves only switch, so the page stays put.
+              onClick={() => !active && navigate({ hash: item.id }, { replace: true, state: { keepScroll: true }, preventScrollReset: true })}
+              className={cn(
+                'group flex items-center gap-4 rounded-xl border p-5 text-left transition-all duration-300 ease-(--ease-soft) focus-visible:outline-offset-4 sm:p-6',
+                item.id === 'posters' && 'sm:flex-row-reverse sm:text-right',
+                active
+                  ? 'border-gold-400/40 bg-ink-800 shadow-lg shadow-black/30'
+                  : 'border-ink-700 bg-ink-900 hover:border-ink-600 hover:bg-ink-800/60',
+              )}
+            >
+              <span
+                className={cn(
+                  'grid size-12 shrink-0 place-items-center rounded-lg transition-colors duration-300',
+                  active ? 'bg-gold-400 text-ink-950' : 'bg-ink-800 text-muted group-hover:text-bone',
+                )}
+              >
+                <Icon name={item.icon} className="size-6" />
+              </span>
+              <span className="flex-1">
+                <span className="block text-xl font-bold text-bone">
+                  {item.title}
+                </span>
+                <span className="block text-sm text-muted">{item.caption}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <AnimatedHeight className="mt-10">
+        <div id="works-panel" role="tabpanel" key={panelKey} className="animate-fade-up">
+          {tab === 'voice' ? (
+            <VoicePanel projects={projects} teams={teams} onCollapse={scrollToWorks} />
+          ) : (
+            <PostersPanel posters={posters} onCollapse={scrollToWorks} />
+          )}
+        </div>
+      </AnimatedHeight>
+    </Section>
+  )
+}

@@ -1,0 +1,81 @@
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
+import { AnimatedHeight } from '@/shared/ui/AnimatedHeight'
+import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
+import { filterProjects, groupByYear } from '../lib/project-utils'
+import { ProjectFilters } from './ProjectFilters'
+import { ProjectRow } from './ProjectRow'
+
+const EMPTY_FILTERS = { query: '', team: '', type: '', leadOnly: false }
+const COLLAPSED_COUNT = 8
+
+/** Voice work list with filters. `onCollapse` lets the parent scroll back up. */
+export function VoicePanel({ projects, teams, onCollapse }) {
+  const { t } = useTranslation()
+  const location = useLocation()
+  // A team card links here with router state { team }; WorksSection remounts this panel
+  // for every such navigation, so reading it once on mount is enough.
+  const [filters, setFilters] = useState(() => (location.state?.team ? { ...EMPTY_FILTERS, team: location.state.team } : EMPTY_FILTERS))
+  const [expanded, setExpanded] = useState(false)
+
+  const teamsById = useMemo(() => Object.fromEntries(teams.map((team) => [team.id, team])), [teams])
+  const types = useMemo(() => [...new Set(projects.map((p) => p.type).filter(Boolean))], [projects])
+  const filtered = useMemo(() => filterProjects(projects, filters), [projects, filters])
+
+  // While filtering, show every match; otherwise collapse the long list.
+  const isFiltering = JSON.stringify(filters) !== JSON.stringify(EMPTY_FILTERS)
+  const canCollapse = !isFiltering && filtered.length > COLLAPSED_COUNT
+  const visible = canCollapse && !expanded ? filtered.slice(0, COLLAPSED_COUNT) : filtered
+  const groups = groupByYear(visible)
+
+  const toggle = () => {
+    if (expanded) onCollapse?.()
+    setExpanded((v) => !v)
+  }
+
+  return (
+    <div>
+      {/* The tab button already shows the total; the count only matters while filtering. */}
+      {/* Team links scroll here (not to the section top), so the active filter is in view. */}
+      <div id="voice-filters" className="scroll-mt-24">
+        <ProjectFilters
+          filters={filters}
+          onChange={setFilters}
+          teams={teams}
+          types={types}
+          count={filtered.length}
+          showCount={isFiltering}
+        />
+      </div>
+
+      <AnimatedHeight>
+        {groups.length === 0 ? (
+          <p className="animate-fade-in py-16 text-center text-muted">{t('voice.empty')}</p>
+        ) : (
+          <div className="mt-8 flex flex-col gap-10">
+            {groups.map(([year, items]) => (
+              <div key={year} className="grid gap-2 md:grid-cols-[5rem_1fr] md:gap-8">
+                <h3 className="text-2xl font-bold text-gold-400 tabular-nums md:sticky md:top-24 md:self-start md:pt-6">{year}</h3>
+                <ul className="rounded-lg border border-ink-700 bg-ink-900 px-4 sm:px-6">
+                  {items.map((project) => (
+                    <ProjectRow key={project.id} project={project} teamsById={teamsById} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </AnimatedHeight>
+
+      {canCollapse && (
+        <ShowMoreButton
+          expanded={expanded}
+          onToggle={toggle}
+          moreLabel={t('voice.showAll', { count: filtered.length })}
+          lessLabel={t('voice.showLess')}
+        />
+      )}
+    </div>
+  )
+}

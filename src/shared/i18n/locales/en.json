@@ -1,0 +1,127 @@
+{
+  "nav": {
+    "showreel": "Showreel",
+    "about": "About",
+    "voice": "Voice work",
+    "posters": "Posters",
+    "teams": "Teams",
+    "contacts": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Back home"
+  },
+  "lang": {
+    "switch": "Language",
+    "uk": "UA",
+    "en": "EN"
+  },
+  "hero": {
+    "role": "Voice actor · translator · poster designer",
+    "ctaVoice": "Voice work",
+    "ctaContact": "Get in touch",
+    "logoAlt": "Klaptuk logo"
+  },
+  "showreel": {
+    "eyebrow": "Voice samples",
+    "title": "Hear how it sounds",
+    "description": "Dubbing, narration and translations: a few of the best pieces.",
+    "play": "Play"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Who is Klaptuk",
+    "activitiesTitle": "Other projects",
+    "facts": {
+      "city": "City",
+      "teams": "Teams"
+    }
+  },
+  "voice": {
+    "eyebrow": "Filmography",
+    "title": "Voice work",
+    "description": "Anime, animated films, live action and documentaries dubbed with Clan Kaizoku, Tortuga and Cat&Owl.",
+    "search": "Search by title or character",
+    "allTeams": "All teams",
+    "allTypes": "All formats",
+    "leadOnly": "Lead roles only",
+    "empty": "Nothing found. Try different filters.",
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects",
+    "ongoing": "present",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less",
+    "characters": "Voiced characters"
+  },
+  "roles": {
+    "protagonist": "lead",
+    "antagonist": "main antagonist",
+    "narrator": "narrator"
+  },
+  "types": {
+    "anime": "Anime",
+    "film": "Film",
+    "series": "Series",
+    "animated-film": "Animated film",
+    "animated-series": "Animated series",
+    "documentary": "Documentary",
+    "docuseries": "Docuseries",
+    "drama": "Drama",
+    "donghua": "Donghua"
+  },
+  "posters": {
+    "eyebrow": "Graphics",
+    "title": "Posters",
+    "description": "Ukrainian localized posters for Clan Kaizoku and Tortuga releases.",
+    "assist": "Poster assist",
+    "commission": "Commissioned",
+    "source": "Telegram",
+    "previews": "Besides posters, Klaptuk designs title previews for the Clan Kaizoku Telegram channel. There are more than 300 of them.",
+    "all": "All",
+    "other": "Other",
+    "showAll": "Show all ({{count}})",
+    "showLess": "Show less",
+    "versions_one": "{{count}} version",
+    "versions_other": "{{count}} versions",
+    "original": "Original",
+    "klaptuk": "Klaptuk's version",
+    "noOriginal": "Original not added yet",
+    "flip": "Flip the poster",
+    "showOriginal": "Show original",
+    "showKlaptuk": "Show Klaptuk's version"
+  },
+  "teams": {
+    "eyebrow": "Teams",
+    "title": "Who Klaptuk works with",
+    "since": "on the team since {{year}}",
+    "showWorks": "See the work",
+    "legal": "Legal note"
+  },
+  "contacts": {
+    "eyebrow": "Contact",
+    "title": "Collaborations and commissions",
+    "text": "Dubbing, posters, translation: write and we will talk it over. Telegram is the fastest way to reach me."
+  },
+  "footer": {
+    "rights": "All rights to the titles belong to their owners.",
+    "wiki": "Some text and the logo come from the Wikipedia page",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "This scrap got lost",
+    "text": "The page does not exist or has moved."
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Could not load data."
+  },
+  "works": {
+    "eyebrow": "Work",
+    "title": "Voice work and posters",
+    "voice": "Voice work",
+    "posters": "Posters",
+    "voiceCount_one": "{{count}} project",
+    "voiceCount_other": "{{count}} projects",
+    "postersCount_one": "{{count}} poster",
+    "postersCount_other": "{{count}} posters"
+  }
+}

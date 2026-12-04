@@ -1,0 +1,243 @@
+{
+  "name": {
+    "uk": "Клаптик",
+    "en": "Klaptuk"
+  },
+  "alias": "Shøsetsuma",
+  "realName": {
+    "uk": "Роман",
+    "en": "Roman"
+  },
+  "city": {
+    "uk": "Львів",
+    "en": "Lviv"
+  },
+  "activeSince": 2020,
+  "logo": "/brand/logo-mark.webp",
+  "occupations": [
+    {
+      "uk": "Актор озвучування",
+      "en": "Voice actor"
+    },
+    {
+      "uk": "Перекладач",
+      "en": "Translator"
+    },
+    {
+      "uk": "Дизайнер постерів",
+      "en": "Poster designer"
+    },
+    {
+      "uk": "Ютубер",
+      "en": "YouTuber"
+    }
+  ],
+  "tagline": {
+    "uk": "Озвучую аніме, фільми та серіали українською з 2020 року.",
+    "en": "Voicing anime, films and series in Ukrainian since 2020."
+  },
+  "bio": {
+    "uk": "Клаптик (справжнє ім'я Роман, також відомий як Shøsetsuma) - український актор озвучування, перекладач і ютубер. З 2020 року він повноцінний учасник команди Clan Kaizoku та її дочірнього проєкту Тортуґа: озвучує персонажів, перекладає серії й створює графіку для релізів. З 2025 року також перекладає матеріали у творчому об'єднанні Cat&Owl.",
+    "en": "Klaptuk (real name Roman, also known as Shøsetsuma) is a Ukrainian voice actor, translator and YouTuber. Since 2020 he has been a full member of Clan Kaizoku and its sister project Tortuga, voicing characters, translating episodes and designing release graphics. Since 2025 he also translates for the Cat&Owl creative collective."
+  },
+  "stats": [
+    {
+      "key": "projects",
+      "value": null,
+      "label": {
+        "uk": "озвучених проєктів",
+        "en": "voiced projects"
+      }
+    },
+    {
+      "key": "posters",
+      "value": null,
+      "label": {
+        "uk": "постерів",
+        "en": "posters"
+      }
+    },
+    {
+      "key": "previews",
+      "value": "300+",
+      "label": {
+        "uk": "прев'ю для Telegram-каналу",
+        "en": "previews for Telegram"
+      }
+    },
+    {
+      "key": "characters",
+      "value": null,
+      "label": {
+        "uk": "озвучених персонажів",
+        "en": "characters voiced"
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "youtube-translations",
+      "period": {
+        "uk": "до квітня 2023",
+        "en": "until April 2023"
+      },
+      "title": {
+        "uk": "Переклади анімацій на YouTube",
+        "en": "Animation dubs on YouTube"
+      },
+      "text": {
+        "uk": "На каналі «Клаптик» перекладав і озвучував українською відео іноземних аніматорів: Jaiden Animations, Domics, TheOdd1sOut, Chipflake. 2 квітня 2023 року призупинив нові відео, щоб приділяти більше часу Clan Kaizoku та Cat&Owl. Зараз на каналі виходять переклади документальних серіалів Riot Games.",
+        "en": "On the Klaptuk channel he translated and dubbed videos by foreign animators into Ukrainian: Jaiden Animations, Domics, TheOdd1sOut, Chipflake. On 2 April 2023 he paused new uploads to focus on Clan Kaizoku and Cat&Owl. The channel now hosts translations of Riot Games documentary series."
+      },
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/c/Клаптик"
+        }
+      ]
+    },
+    {
+      "id": "docult",
+      "period": {
+        "uk": "з грудня 2022",
+        "en": "since December 2022"
+      },
+      "title": {
+        "uk": "Диктор каналу ДокКульт",
+        "en": "Narrator of DocULT"
+      },
+      "status": {
+        "uk": "на паузі",
+        "en": "on hold"
+      },
+      "text": {
+        "uk": "7 грудня 2022 року на YouTube-каналі «ДокКульт/Docult» з анімованими відео про українську та світову історію вийшов перший епізод з Клаптиком як новим диктором. Це його перша повноцінна робота диктора каналу. Наразі проєкт заморожено автором.",
+        "en": "On 7 December 2022 the DocULT YouTube channel, which makes animated videos about Ukrainian and world history, released its first episode with Klaptuk as the new narrator. It was his first role as a channel's full-time narrator. The project is currently on hold by its author."
+      },
+      "links": [
+        {
+          "label": "DocULT",
+          "url": "https://www.youtube.com/@docultua"
+        },
+        {
+          "label": {
+            "uk": "Перший епізод",
+            "en": "First episode"
+          },
+          "url": "https://www.youtube.com/watch?v=XH2tofoBFpw"
+        }
+      ]
+    },
+    {
+      "id": "sanna-doms",
+      "period": {
+        "uk": "2022",
+        "en": "2022"
+      },
+      "title": {
+        "uk": "«Мальви» разом із Sanna Doms",
+        "en": "\"Malvy\" with Sanna Doms"
+      },
+      "text": {
+        "uk": "Адаптація пісні Жадана і Собак «Мальви» під події повномасштабного вторгнення: в оригіналі герой був хуліганом, а в цій версії став воїном-захисником України. Клаптик записував аудіодоріжку, обробляв звук і монтував відеоряд.",
+        "en": "A reworking of Zhadan and the Dogs' song \"Malvy\" for the full-scale invasion: in the original the hero is a hooligan, in this version he becomes a defender of Ukraine. Klaptuk recorded the audio track, mixed the sound and edited the video."
+      },
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=nKGSGnBOAYA"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "kind": "telegram",
+      "role": {
+        "uk": "Написати",
+        "en": "Message"
+      },
+      "label": "@Klaptuk",
+      "url": "https://t.me/Klaptuk"
+    },
+    {
+      "kind": "telegram",
+      "role": {
+        "uk": "Канал",
+        "en": "Channel"
+      },
+      "label": "Klaptuk_Shosetsuma",
+      "url": "https://t.me/Klaptuk_Shosetsuma"
+    },
+    {
+      "kind": "youtube",
+      "role": {
+        "uk": "YouTube",
+        "en": "YouTube"
+      },
+      "label": "Клаптик",
+      "url": "https://www.youtube.com/c/Клаптик"
+    }
+  ],
+  "showreel": [
+    {
+      "youtubeId": "Jg0Soyu0SoY",
+      "title": {
+        "uk": "Аркейн: Переправа до Ущелини",
+        "en": "Arcane: Bridging the Rift"
+      },
+      "note": {
+        "uk": "Оповідач (Крістіан Лінк), Clan Kaizoku",
+        "en": "Narrator (Christian Linke), Clan Kaizoku"
+      }
+    },
+    {
+      "youtubeId": "XH2tofoBFpw",
+      "title": {
+        "uk": "ДокКульт: перший епізод з Клаптиком",
+        "en": "DocULT: first episode with Klaptuk"
+      },
+      "note": {
+        "uk": "Диктор каналу",
+        "en": "Channel narrator"
+      }
+    },
+    {
+      "youtubeId": "jxDr5gcQxr0",
+      "title": {
+        "uk": "Аркейн: Погляд у Минуле",
+        "en": null
+      },
+      "note": {
+        "uk": "Clan Kaizoku, Cat&Owl",
+        "en": "Clan Kaizoku, Cat&Owl"
+      }
+    }
+  ],
+  "heroCharacters": [
+    {
+      "projectId": "sim-smertnykh-hrikhiv-vidrodzhennia-zapovidei",
+      "character": "Меліодас"
+    },
+    {
+      "projectId": "blukach-kenshin-2-sezon",
+      "character": "Шішіо"
+    },
+    {
+      "projectId": "blakytnyi-hihant",
+      "character": "Міямото Дай"
+    },
+    {
+      "projectId": "maister-demonichnoho-klynka-z-akademii-ekskalibur",
+      "character": "Леоніс"
+    },
+    {
+      "projectId": "ne-znushchaisia-z-mene-nagatoro",
+      "character": "Нао"
+    },
+    {
+      "projectId": "beznadiinyi-ledatsiuha-tanaka",
+      "character": "Танака"
+    }
+  ]
+}

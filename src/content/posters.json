@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "given",
+    "title": {
+      "uk": "Ґівен",
+      "en": "Given"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/8146?comment=335289",
+    "images": [],
+    "order": 0,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108430-UdruJPro4vDK.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/108430"
+    }
+  },
+  {
+    "id": "velykyi-zlyi-lys-ta-inshi-baiky",
+    "title": {
+      "uk": "Великий злий лис та інші байки",
+      "en": "The Big Bad Fox and Other Tales"
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "velykyi-zlyi-lys-ta-inshi-baiky",
+    "sourceUrl": "https://t.me/clan_kaizoku/8137?comment=335195",
+    "images": [],
+    "order": 1,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/b/bf/The_Big_Bad_Fox_and_Other_Tales..._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/The%20Big%20Bad%20Fox%20and%20Other%20Tales"
+    }
+  },
+  {
+    "id": "arkein-pohliad-u-mynule",
+    "title": {
+      "uk": "Аркейн: Погляд у Минуле",
+      "en": null
+    },
+    "type": "docuseries",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "arkein-pohliad-u-mynule",
+    "sourceUrl": "https://t.me/clan_kaizoku/8104?comment=334878",
+    "images": [],
+    "order": 2,
+    "original": null
+  },
+  {
+    "id": "iaitsia-drakona-kai",
+    "title": {
+      "uk": "Яйця Дракона Кай",
+      "en": null
+    },
+    "type": "anime",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7993?comment=332536",
+    "images": [],
+    "order": 3,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6033-TKDWyjZN3dXk.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/6033"
+    }
+  },
+  {
+    "id": "pershyi-film",
+    "title": {
+      "uk": "Перший Фільм",
+      "en": null
+    },
+    "type": "documentary",
+    "count": 1,
+    "assist": false,
+    "commission": true,
+    "projectId": "pershyi-film",
+    "sourceUrl": null,
+    "images": [],
+    "order": 4,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/c/ca/The_First_Film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/The%20First%20Film"
+    }
+  },
+  {
+    "id": "tyhr-ta-krolyk",
+    "title": {
+      "uk": "Тигр та Кролик",
+      "en": "Tiger & Bunny"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/8028?comment=333242",
+    "images": [],
+    "order": 5,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9941-ixTUsgXCg2AI.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/9941"
+    }
+  },
+  {
+    "id": "u-krashchomu-sviti",
+    "title": {
+      "uk": "У Кращому світі",
+      "en": null
+    },
+    "type": "series",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/tortuga_sunrise/33?comment=40",
+    "images": [],
+    "order": 6,
+    "original": null
+  },
+  {
+    "id": "doshch-i-ty",
+    "title": {
+      "uk": "Дощ і Ти",
+      "en": "With You and the Rain"
+    },
+    "type": "anime",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": "doshch-i-ty",
+    "sourceUrl": "https://t.me/clan_kaizoku/7661?comment=326250",
+    "images": [],
+    "order": 7,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180425-e5yNWog1hDuu.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/180425"
+    }
+  },
+  {
+    "id": "myslyvtsi-na-troliv-2-sezon",
+    "title": {
+      "uk": "Мисливці на тролів (2 сезон)",
+      "en": "Trollhunters. Season 2"
+    },
+    "type": "animated-series",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/8114?comment=334945",
+    "images": [],
+    "order": 8,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/8/87/Trollhunters_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Trollhunters%3A%20Tales%20of%20Arcadia"
+    }
+  },
+  {
+    "id": "siti",
+    "title": {
+      "uk": "Сіті",
+      "en": null
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7663?comment=326270",
+    "images": [],
+    "order": 9,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181841-R6fB3bmU5eOE.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/181841"
+    }
+  },
+  {
+    "id": "ahent-ali-misiia-neo",
+    "title": {
+      "uk": "Агент Алі. Місія: НЕО",
+      "en": null
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7657?comment=326080",
+    "images": [],
+    "order": 10,
+    "original": null
+  },
+  {
+    "id": "tualetnyi-khlopchyk-khanako-2-sezon-2-chastyna",
+    "title": {
+      "uk": "Туалетний хлопчик Ханако. 2 сезон, 2 частина",
+      "en": "Toilet-Bound Hanako-kun. Season 2, Part 2"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7670?comment=335448",
+    "images": [],
+    "order": 11,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189326-kaYdWFxyyYdx.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/189326"
+    }
+  },
+  {
+    "id": "iasnovydets",
+    "title": {
+      "uk": "Ясновидець",
+      "en": null
+    },
+    "type": "series",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/tortuga_sunrise/36?comment=51",
+    "images": [],
+    "order": 12,
+    "original": null
+  },
+  {
+    "id": "lito-smerti-khikaru",
+    "title": {
+      "uk": "Літо смерті Хікару",
+      "en": "The Summer Hikaru Died"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7658?comment=326187",
+    "images": [],
+    "order": 13,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177689-d0mB5nYgdnhi.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/177689"
+    }
+  },
+  {
+    "id": "likoris-rekoil-druzi-mov-ti-kradii-chasu",
+    "title": {
+      "uk": "Лікоріс Рекойл: Друзі, мов ті крадії часу",
+      "en": "Lycoris Recoil: Friends Are Thieves of Time"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "likoris-rekoil-druzi-mov-ti-kradii-chasu",
+    "sourceUrl": "https://t.me/clan_kaizoku/7582?comment=324583",
+    "images": [],
+    "order": 14,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179706-NvVrmMxnDatB.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/179706"
+    }
+  },
+  {
+    "id": "vodii-mis-deizi",
+    "title": {
+      "uk": "Водій міс Дейзі",
+      "en": "Driving Miss Daisy"
+    },
+    "type": "film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7732?comment=327369",
+    "images": [],
+    "order": 15,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/a/a5/Driving_Miss_Daisy_.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Driving%20Miss%20Daisy"
+    }
+  },
+  {
+    "id": "slidets-trykhofil-inaba",
+    "title": {
+      "uk": "Слідець-трихофіл Інаба",
+      "en": "Cuticle Detective Inaba"
+    },
+    "type": "anime",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": "slidets-trykhofil-inaba",
+    "sourceUrl": "https://t.me/clan_kaizoku/7358?comment=320523",
+    "images": [],
+    "order": 16,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15109-zGeYvSvJmgA2.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/15109"
+    }
+  },
+  {
+    "id": "tsia-portselianova-lialechka-zakokhalasia-2-sezon",
+    "title": {
+      "uk": "Ця порцелянова лялечка закохалася. 2 сезон",
+      "en": "My Dress-Up Darling. Season 2"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7655?comment=326019",
+    "images": [],
+    "order": 17,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154768-DHHvNd4MjV1p.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/154768"
+    }
+  },
+  {
+    "id": "shkilnyi-harmyder",
+    "title": {
+      "uk": "Шкільний Гармидер",
+      "en": null
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7348?comment=320307",
+    "images": [],
+    "order": 18,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx24-FY8Y08LrROKE.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/24"
+    }
+  },
+  {
+    "id": "myslyvtsi-na-troliv-povstannia-tytaniv",
+    "title": {
+      "uk": "Мисливці на тролів. Повстання Титанів",
+      "en": "Trollhunters: Rise of the Titans"
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7609?comment=325150",
+    "images": [],
+    "order": 19,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/f/fe/Trollhunters_Movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Trollhunters%3A%20Rise%20of%20the%20Titans"
+    }
+  },
+  {
+    "id": "mech-demonobortsia",
+    "title": {
+      "uk": "Меч демоноборця",
+      "en": "Demon Slayer"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7305?comment=319581",
+    "images": [],
+    "order": 20,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/101922"
+    }
+  },
+  {
+    "id": "pokemon-liha-indygo",
+    "title": {
+      "uk": "Покемон: Ліга Індиґо",
+      "en": "Pokémon: Indigo League"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7259?comment=319582",
+    "images": [],
+    "order": 21,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b527-t6dBVJ5OVcXK.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/527"
+    }
+  },
+  {
+    "id": "povernennia-korolia",
+    "title": {
+      "uk": "Повернення короля",
+      "en": null
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7412?comment=335447",
+    "images": [],
+    "order": 22,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/b/be/The_Return_of_the_King%2C_1980_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/The%20Return%20of%20the%20King%20(1980%20film)"
+    }
+  },
+  {
+    "id": "tsehlynka-do-tsehlynky",
+    "title": {
+      "uk": "Цеглинка до Цеглинки",
+      "en": "Piece by Piece"
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "tsehlynka-do-tsehlynky",
+    "sourceUrl": "https://t.me/clan_kaizoku/7119?comment=315968",
+    "images": [],
+    "order": 23,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/3/35/Piece_by_Piece_final_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Piece%20by%20Piece%20(2024%20film)"
+    }
+  },
+  {
+    "id": "myslyvtsi-na-troliv",
+    "title": {
+      "uk": "Мисливці на тролів",
+      "en": "Trollhunters"
+    },
+    "type": "animated-series",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/7235?comment=319583",
+    "images": [],
+    "order": 24,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/8/87/Trollhunters_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Trollhunters%3A%20Tales%20of%20Arcadia"
+    }
+  },
+  {
+    "id": "iaitsia-drakona-film-2",
+    "title": {
+      "uk": "Яйця Дракона Фільм 2",
+      "en": null
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6391?comment=294177",
+    "images": [],
+    "order": 25,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/n891-OBrwN8w6ffyD.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/891"
+    }
+  },
+  {
+    "id": "rainbow-semero-v-iazniv-shostoi-kamery-druhoho-bloku",
+    "title": {
+      "uk": "Rainbow: Семеро в’язнів шостої камери другого блоку",
+      "en": null
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6461?comment=296097",
+    "images": [],
+    "order": 26,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6114-pLPszMA7AxbD.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/6114"
+    }
+  },
+  {
+    "id": "samurai-champlu",
+    "title": {
+      "uk": "Самурай Чамплу",
+      "en": "Samurai Champloo"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6657?comment=306128",
+    "images": [],
+    "order": 27,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205-7tHVFu6dPBm9.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/205"
+    }
+  },
+  {
+    "id": "nich-za-trykutnym-viknom",
+    "title": {
+      "uk": "Ніч за трикутним вікном",
+      "en": "The Night Beyond the Tricornered Window"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6393?comment=294232",
+    "images": [],
+    "order": 28,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126897-at1dtnI047XP.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/126897"
+    }
+  },
+  {
+    "id": "zaboronenyi-detektyv-ron-kamonokhashi-2-sezon",
+    "title": {
+      "uk": "Заборонений детектив: Рон Камонохаші (2 сезон)",
+      "en": "Ron Kamonohashi's Forbidden Deductions. Season 2"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6584?comment=303620",
+    "images": [],
+    "order": 29,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172355-D7J0LRyWZZhg.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/172355"
+    }
+  },
+  {
+    "id": "inu-o",
+    "title": {
+      "uk": "Іну-О",
+      "en": "Inu-Oh"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6708?comment=306829",
+    "images": [],
+    "order": 30,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109928-DWUN0zrDJfuv.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/109928"
+    }
+  },
+  {
+    "id": "zelena-strila",
+    "title": {
+      "uk": "Зелена Стріла",
+      "en": null
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6287?comment=290800",
+    "images": [],
+    "order": 31,
+    "original": null
+  },
+  {
+    "id": "panteon-2-sezon",
+    "title": {
+      "uk": "Пантеон (2 сезон)",
+      "en": "Pantheon. Season 2"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/5648?comment=269204",
+    "images": [],
+    "order": 32,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/2/2f/Pantheon_%28TV_series%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Pantheon%20(TV%20series)"
+    }
+  },
+  {
+    "id": "akvamen-korol-atlantydy",
+    "title": {
+      "uk": "Аквамен Король Атлантиди",
+      "en": "Aquaman: King of Atlantis"
+    },
+    "type": "animated-series",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/Klaptuk_Shosetsuma/934",
+    "images": [],
+    "order": 33,
+    "original": null
+  },
+  {
+    "id": "zv-iazok-izh-liuby-vbyvai",
+    "title": {
+      "uk": "Зв'язок: Їж, Люби, Вбивай",
+      "en": null
+    },
+    "type": "drama",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/5419?comment=319592",
+    "images": [],
+    "order": 34,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/d/d6/Link%3B_Eat%2C_Love%2C_Kill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Link%3A%20Eat%2C%20Love%2C%20Kill"
+    }
+  },
+  {
+    "id": "zavzhdy",
+    "title": {
+      "uk": "Завжди",
+      "en": null
+    },
+    "type": "drama",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/5493?comment=264106",
+    "images": [],
+    "order": 35,
+    "original": null
+  },
+  {
+    "id": "vykhidnyi-pana-lykhodiia",
+    "title": {
+      "uk": "Вихідний пана лиходія",
+      "en": "Mr. Villain's Day Off"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/5328?comment=255171",
+    "images": [],
+    "order": 36,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx162002-tlKT0PVbwluv.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/162002"
+    }
+  },
+  {
+    "id": "pryhody-superheroiv-lodova-bytva",
+    "title": {
+      "uk": "Пригоди Супергероїв. Льодова битва",
+      "en": "Marvel Super Hero Adventures: Frost Fight!"
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "pryhody-superheroiv-lodova-bytva",
+    "sourceUrl": "https://t.me/clan_kaizoku/5189?comment=249920",
+    "images": [],
+    "order": 37,
+    "original": null
+  },
+  {
+    "id": "mesnyky-konfidentsiini-materialy-chorna-vdova-ta-karatel",
+    "title": {
+      "uk": "МЕСНИКИ конфіденційні матеріали: Чорна Вдова та Каратель",
+      "en": "Avengers Confidential: Black Widow & Punisher"
+    },
+    "type": "animated-film",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "mesnyky-konfidentsiini-materialy-chorna-vdova-ta-karatel",
+    "sourceUrl": "https://t.me/clan_kaizoku/4939?comment=241844",
+    "images": [],
+    "order": 38,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b108815-VV6kFhrZZ8ma.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/108815"
+    }
+  },
+  {
+    "id": "4-lytsari-apokalipsysu",
+    "title": {
+      "uk": "4 Лицарі Апокаліпсису",
+      "en": "Four Knights of the Apocalypse"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": true,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": null,
+    "images": [],
+    "order": 39,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx148862-ctw1sn45I4ZX.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/148862"
+    }
+  },
+  {
+    "id": "maister-demonichnoho-klynka-z-akademii-ekskalibur",
+    "title": {
+      "uk": "Майстер демонічного клинка з академії Екскалібур",
+      "en": "The Demon Sword Master of Excalibur Academy"
+    },
+    "type": "anime",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": "maister-demonichnoho-klynka-z-akademii-ekskalibur",
+    "sourceUrl": "https://t.me/clan_kaizoku/4884?comment=239655",
+    "images": [],
+    "order": 40,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140501-pXY8yUDScfHS.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/140501"
+    }
+  },
+  {
+    "id": "zaboronenyi-detektyv-ron-kamonokhashi",
+    "title": {
+      "uk": "Заборонений детектив Рон Камонохаші",
+      "en": "Ron Kamonohashi's Forbidden Deductions"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/4571?comment=225578",
+    "images": [],
+    "order": 41,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158926-u3Sb0d0jagoI.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/158926"
+    }
+  },
+  {
+    "id": "kendi-kendi",
+    "title": {
+      "uk": "Кенді Кенді",
+      "en": "Candy Candy"
+    },
+    "type": "anime",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": "kendi-kendi",
+    "sourceUrl": "https://t.me/clan_kaizoku/3738?comment=319589",
+    "images": [],
+    "order": 42,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2800-YbzQOTWszvst.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/2800"
+    }
+  },
+  {
+    "id": "rubizhna-sluzhba",
+    "title": {
+      "uk": "Рубіжна служба",
+      "en": "The Marginal Service"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "rubizhna-sluzhba",
+    "sourceUrl": "https://t.me/clan_kaizoku/3374?comment=319588",
+    "images": [],
+    "order": 43,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156854-rl5eXhCfWhYI.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/156854"
+    }
+  },
+  {
+    "id": "kiber-vytok",
+    "title": {
+      "uk": "Кібер-виток",
+      "en": null
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/3197?comment=319587",
+    "images": [],
+    "order": 44,
+    "original": null
+  },
+  {
+    "id": "arkein",
+    "title": {
+      "uk": "Аркейн",
+      "en": "Arcane"
+    },
+    "type": "animated-series",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": "https://t.me/clan_kaizoku/6094?comment=285457",
+    "images": [],
+    "order": 45,
+    "original": null
+  },
+  {
+    "id": "novi-bohy-pererodzhennia-nedzhi",
+    "title": {
+      "uk": "Нові Боги: Переродження Неджі",
+      "en": null
+    },
+    "type": "donghua",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": null,
+    "images": [],
+    "order": 46,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/7e/New_Gods_Nezha_Reborn_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/New%20Gods%3A%20Nezha%20Reborn"
+    }
+  },
+  {
+    "id": "chon-i",
+    "title": {
+      "uk": "Чон_І",
+      "en": null
+    },
+    "type": "drama",
+    "count": 1,
+    "assist": true,
+    "commission": false,
+    "projectId": null,
+    "sourceUrl": null,
+    "images": [],
+    "order": 47,
+    "original": {
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/7c/Jung_E.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "source": "wikipedia",
+      "ref": "https://en.wikipedia.org/wiki/Jung%20E"
+    }
+  },
+  {
+    "id": "ne-znushchaisia-z-mene-nagatoro-povtornyi-udar",
+    "title": {
+      "uk": "Не знущайся з мене, Наґаторо! Повторний удар!",
+      "en": "Don't Toy with Me, Miss Nagatoro. 2nd Attack"
+    },
+    "type": "anime",
+    "count": 2,
+    "assist": false,
+    "commission": false,
+    "projectId": "ne-znushchaisia-z-mene-nagatoro-povtornyi-udar",
+    "sourceUrl": "https://t.me/clan_kaizoku/2357?comment=319584",
+    "images": [],
+    "order": 48,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140596-wBtzi7evAMlf.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/140596"
+    }
+  },
+  {
+    "id": "vorona-z-hlybyn-palatsu",
+    "title": {
+      "uk": "Ворона з глибин палацу",
+      "en": "Raven of the Inner Palace"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "vorona-z-hlybyn-palatsu",
+    "sourceUrl": "https://t.me/clan_kaizoku/2272?comment=319586",
+    "images": [],
+    "order": 49,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142701-jyjYorMpj3lf.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/142701"
+    }
+  },
+  {
+    "id": "ne-znushchaisia-z-mene-nagatoro",
+    "title": {
+      "uk": "Не знущайся з мене, Наґаторо!",
+      "en": "Don't Toy with Me, Miss Nagatoro"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "ne-znushchaisia-z-mene-nagatoro",
+    "sourceUrl": "https://toloka.to/t129682",
+    "images": [],
+    "order": 50,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120697-BA2TqxB1I5bJ.jpg",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/120697"
+    }
+  },
+  {
+    "id": "beznadiinyi-ledatsiuha-tanaka",
+    "title": {
+      "uk": "Безнадійний Ледацюга Танака",
+      "en": "Tanaka-kun Is Always Listless"
+    },
+    "type": "anime",
+    "count": 1,
+    "assist": false,
+    "commission": false,
+    "projectId": "beznadiinyi-ledatsiuha-tanaka",
+    "sourceUrl": "https://t.me/clan_kaizoku/882",
+    "images": [],
+    "order": 51,
+    "original": {
+      "url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21495-I6p0OKzKBFjw.png",
+      "source": "anilist",
+      "ref": "https://anilist.co/anime/21495"
+    }
+  }
+]

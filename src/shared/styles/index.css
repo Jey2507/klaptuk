@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. To restyle the site, change values here first:
+ * every component reads colors and fonts from these variables.
+ * Accent "gold" = Meliodas' hair; use it for small details, not big fills.
+ */
+@theme {
+  --color-ink-950: #0d1016;
+  --color-ink-900: #12161e;
+  --color-ink-800: #181d27;
+  --color-ink-700: #242a36;
+  --color-ink-600: #343b4a;
+
+  --color-bone: #eceae4;
+  --color-muted: #a3aab7;
+
+  --color-paper: #f4f1ea;
+  --color-paper-ink: #16181d;
+
+  --color-gold-200: #fbe7ae;
+  --color-gold-300: #f8d97e;
+  --color-gold-400: #f2c94c;
+  --color-gold-500: #dcae2c;
+  --color-gold-600: #b8891a;
+
+  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion: one easing and two durations for the whole site. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.45s var(--ease-soft) both;
+  --animate-fade-in: fade-in 0.35s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Keep the scrollbar's space reserved so locking scroll (modals) does not shift the page. */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-[1.0625rem] leading-relaxed text-bone antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-400 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+}
+
+/* Paper fibre texture, used by <Scrap>. */
+@utility paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility scrap-shadow {
+  filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.45)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
