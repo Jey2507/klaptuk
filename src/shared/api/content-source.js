@@ -92,6 +92,62 @@ export const contentSource = {
   getProfile: () => source.getProfile(),
   updateProfile: (patch) => source.updateProfile(patch),
 
-  /** camelCase object -> snake_case row, for admin writes. */
-  toRow: (item) => mapKeys(item, toSnake),
+  /** Inserts or updates one item (camelCase, must have `id`). Returns the saved item. */
+  save: async (name, item) => writable().save(name, item),
+
+  /** Updates several items at once (e.g. new `order` values after reordering). */
+  saveMany: async (name, items) => writable().saveMany(name, items),
+
+  remove: async (name, id) => writable().remove(name, id),
+
+  /** Uploads a file to the public `media` bucket. Returns `{ url, path }`. */
+  uploadFile: async (path, file) => writable().uploadFile(path, file),
+
+  /** Deletes files from the `media` bucket by their paths. Missing files are ignored. */
+  removeFiles: async (paths) => writable().removeFiles(paths),
+}
+
+const DEMO_ERROR = 'Демо-режим: збереження працює лише з підключеним Supabase.'
+const writable = () => {
+  if (!isSupabaseConfigured) throw new Error(DEMO_ERROR)
+  return supabaseWriter
+}
+
+const supabaseWriter = {
+  async save(name, item) {
+    const supabase = await getClient()
+    const { data, error } = await supabase.from(name).upsert(mapKeys(item, toSnake)).select().single()
+    if (error) throw error
+    return mapKeys(data, toCamel)
+  },
+
+  async saveMany(name, items) {
+    if (!items.length) return []
+    const supabase = await getClient()
+    const { data, error } = await supabase.from(name).upsert(items.map((item) => mapKeys(item, toSnake))).select()
+    if (error) throw error
+    return data.map((row) => mapKeys(row, toCamel))
+  },
+
+  async remove(name, id) {
+    const supabase = await getClient()
+    const { error } = await supabase.from(name).delete().eq('id', id)
+    if (error) throw error
+  },
+
+  async uploadFile(path, file) {
+    const supabase = await getClient()
+    const bucket = supabase.storage.from('media')
+    const { error } = await bucket.upload(path, file, { contentType: file.type, cacheControl: '31536000', upsert: false })
+    if (error) throw error
+    return { url: bucket.getPublicUrl(path).data.publicUrl, path }
+  },
+
+  async removeFiles(paths) {
+    const list = paths.filter(Boolean)
+    if (!list.length) return
+    const supabase = await getClient()
+    const { error } = await supabase.storage.from('media').remove(list)
+    if (error) throw error
+  },
 }

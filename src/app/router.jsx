@@ -33,6 +33,7 @@ export const router = createBrowserRouter([
               { path: 'showreel', lazy: admin(() => import('@/pages/admin/AdminShowreelPage')) },
               { path: 'projects', lazy: admin(() => import('@/pages/admin/AdminProjectsPage')) },
               { path: 'posters', lazy: admin(() => import('@/pages/admin/AdminPostersPage')) },
+              { path: 'posters/:id', lazy: admin(() => import('@/pages/admin/AdminPosterEditPage')) },
               { path: 'pages', lazy: admin(() => import('@/pages/admin/AdminPagesPage')) },
             ],
           },
