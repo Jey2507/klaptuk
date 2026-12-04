@@ -8,11 +8,15 @@ import { LinkButton } from '@/shared/ui/LinkButton'
 const label = 'text-xs font-semibold tracking-wider text-gold-400 uppercase'
 
 /*
- * Poster width is derived from the viewport height so the whole modal fits without scrolling:
- * (92dvh minus header, labels, footer and paddings) * 2/3 for the 2:3 aspect ratio.
+ * Poster width is derived from the viewport so the whole modal fits without scrolling:
+ * height: (92dvh minus header, labels, footer and paddings) * 2/3 for the 2:3 aspect ratio;
+ * width: viewport minus dialog margin, paddings and the 2rem gaps, split between `n` posters in a row.
  */
-const DESKTOP_POSTER_WIDTH = 'min(26rem, calc((92dvh - 17rem) * 2 / 3), calc((100vw - 7.5rem) / 2))'
-const MOBILE_POSTER_WIDTH = 'min(20rem, calc((92dvh - 19rem) * 2 / 3), 100%)'
+const desktopPosterWidth = (n) =>
+  `min(26rem, calc((92dvh - 17rem) * 2 / 3), calc((100vw - 5.5rem - ${(n - 1) * 2}rem) / ${n}))`
+/* On mobile the alternatives sit under the flip card as a thumbnail row (~9rem tall), so the card shrinks. */
+const mobilePosterWidth = (hasAlternatives) =>
+  `min(20rem, calc((92dvh - ${hasAlternatives ? 28 : 19}rem) * 2 / 3), 100%)`
 
 /** Same plain frame for both posters, so the comparison is 1:1 (no torn scrap in the modal). */
 const frame = 'aspect-[2/3] w-full overflow-hidden rounded-md border border-ink-700 bg-ink-950'
@@ -53,7 +57,7 @@ function OriginalPoster({ poster, title, className }) {
 }
 
 /** Mobile: one card, Klaptuk's poster on the front, the original on the back. Tap to flip. */
-function FlipCard({ poster, title }) {
+function FlipCard({ poster, title, width }) {
   const { t } = useTranslation()
   const [flipped, setFlipped] = useState(false)
   const canFlip = Boolean(poster.original)
@@ -67,7 +71,7 @@ function FlipCard({ poster, title }) {
         onClick={() => setFlipped((v) => !v)}
         aria-label={t('posters.flip')}
         aria-pressed={flipped}
-        style={{ width: MOBILE_POSTER_WIDTH }}
+        style={{ width }}
         className="perspective-[1200px] disabled:cursor-default"
       >
         <div
@@ -98,13 +102,20 @@ function FlipCard({ poster, title }) {
   )
 }
 
+/** Extra version of Klaptuk's poster (images after the first). */
+function AlternativeImage({ image, title, index }) {
+  const { pick } = useLocalized()
+  return <img src={image.url} alt={pick(image.alt) || `${title} (${index + 2})`} className="size-full object-cover" />
+}
+
 /** Enlarged poster: original vs Klaptuk's version, plus details. Closes on Esc, backdrop click or X. */
 export function PosterModal({ poster, onClose }) {
   const { t } = useTranslation()
   const { pick } = useLocalized()
   const ref = useRef(null)
   const title = pick(poster.title)
-  const extraVersions = (poster.images ?? []).slice(1)
+  const alternatives = (poster.images ?? []).slice(1)
+  const desktopWidth = desktopPosterWidth(2 + alternatives.length)
 
   useEffect(() => {
     const dialog = ref.current
@@ -145,32 +156,40 @@ export function PosterModal({ poster, onClose }) {
           </button>
         </header>
 
-        <div className="sm:hidden">
-          <FlipCard poster={poster} title={title} />
+        <div className="flex flex-col items-center gap-5 sm:hidden">
+          <FlipCard poster={poster} title={title} width={mobilePosterWidth(alternatives.length > 0)} />
+          {alternatives.length > 0 && (
+            <div className="flex w-full flex-col gap-2">
+              <span className={label}>{t('posters.alternative')}</span>
+              <ul className="grid grid-cols-4 gap-2">
+                {alternatives.map((image, i) => (
+                  <li key={image.url} className={frame}>
+                    <AlternativeImage image={image} title={title} index={i} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <div className="hidden justify-center gap-8 sm:flex">
-          <figure className="flex flex-col gap-3" style={{ width: DESKTOP_POSTER_WIDTH }}>
+          <figure className="flex flex-col gap-3" style={{ width: desktopWidth }}>
             <figcaption className={label}>{t('posters.original')}</figcaption>
             <OriginalPoster poster={poster} title={title} />
           </figure>
-          <figure className="flex flex-col gap-3" style={{ width: DESKTOP_POSTER_WIDTH }}>
+          <figure className="flex flex-col gap-3" style={{ width: desktopWidth }}>
             <figcaption className={label}>{t('posters.klaptuk')}</figcaption>
             <KlaptukPoster poster={poster} title={title} />
           </figure>
+          {alternatives.map((image, i) => (
+            <figure key={image.url} className="flex flex-col gap-3" style={{ width: desktopWidth }}>
+              <figcaption className={label}>{t('posters.alternative')}</figcaption>
+              <div className={frame}>
+                <AlternativeImage image={image} title={title} index={i} />
+              </div>
+            </figure>
+          ))}
         </div>
-
-        {extraVersions.length > 0 && (
-          // contain:inline-size keeps the thumbnails out of the w-fit dialog's width calculation,
-          // otherwise their natural image width stretches the modal when they load.
-          <ul className="grid grid-cols-3 gap-3 [contain:inline-size] sm:grid-cols-5">
-            {extraVersions.map((image, i) => (
-              <li key={image.url} className={frame}>
-                <img src={image.url} alt={pick(image.alt) || `${title} (${i + 2})`} loading="lazy" className="size-full object-cover" />
-              </li>
-            ))}
-          </ul>
-        )}
 
         {(poster.count > 1 || poster.assist || poster.commission || poster.sourceUrl) && (
           <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-700 pt-4">

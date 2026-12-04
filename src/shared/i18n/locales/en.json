@@ -84,6 +84,7 @@
     "versions_other": "{{count}} versions",
     "original": "Original",
     "klaptuk": "Klaptuk's version",
+    "alternative": "Alternative version",
     "noOriginal": "Original not added yet",
     "flip": "Flip the poster",
     "showOriginal": "Show original",
