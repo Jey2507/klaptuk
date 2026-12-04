@@ -25,17 +25,18 @@ export function TeamCard({ team, stats, featured = false }) {
       )}
     >
       <header className="flex items-start gap-4">
-        {/* Team logo on a scrap; until it is uploaded in the admin, the first letter stands in. */}
+        {/* Team logo on a light scrap (team logos are dark line art); until it is uploaded, the first letter stands in. */}
         <Scrap
           seed={`team-${team.id}`}
           edges={['top', 'right', 'bottom', 'left']}
           depth={3}
           shadow={false}
-          className={cn('shrink-0', featured ? 'size-16' : 'size-12')}
-          innerClassName="grid place-items-center overflow-hidden"
+          tone={team.logo?.url ? 'light' : 'dark'}
+          className={cn('shrink-0', featured ? 'size-20' : 'size-14')}
+          innerClassName={cn('grid place-items-center overflow-hidden', team.logo?.url && 'p-2')}
         >
           {team.logo?.url ? (
-            <img src={team.logo.url} alt="" loading="lazy" className="size-full object-cover" />
+            <img src={team.logo.url} alt="" loading="lazy" className="size-full object-contain" />
           ) : (
             <span aria-hidden="true" className={cn('font-extrabold text-gold-400', featured ? 'text-2xl' : 'text-xl')}>
               {name.replace(/^ТО\s+/, '').charAt(0)}

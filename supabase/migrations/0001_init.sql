@@ -1,4 +1,4 @@
--- Draft schema for the Klaptuk site. Not applied anywhere yet.
+-- Initial schema for the Klaptuk site. Apply once in the Supabase SQL Editor.
 -- Mirrors the shape of src/content/*.json so the seed imports 1:1.
 -- Localized text is stored as jsonb: {"uk": "...", "en": "..."}.
 
@@ -43,10 +43,11 @@ create table public.projects (
   year_from int not null,
   year_to int,              -- null = ongoing
   teams text[] not null default '{}',
-  roles jsonb not null default '[]',  -- [{name:{uk,en}, lead, kind}]
+  roles jsonb not null default '[]',  -- [{name:{uk,en}, lead, kind, image?}]
   notes jsonb,
   links jsonb not null default '[]',
   featured boolean not null default false,
+  cover jsonb,                         -- {url, source: anilist|wikipedia|upload, ref} or null
   "order" int not null default 0,
   created_at timestamptz not null default now()
 );

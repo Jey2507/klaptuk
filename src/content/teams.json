@@ -5,7 +5,10 @@
       "uk": "Клан Кайзоку",
       "en": "Clan Kaizoku"
     },
-    "logo": null,
+    "logo": {
+      "url": "/media/teams/kaizoku.webp",
+      "source": "upload"
+    },
     "since": 2020,
     "role": {
       "uk": "Озвучення, переклад, графіка",
@@ -33,7 +36,10 @@
       "uk": "Тортуґа",
       "en": "Tortuga"
     },
-    "logo": null,
+    "logo": {
+      "url": "/media/teams/tortuga.webp",
+      "source": "upload"
+    },
     "since": 2020,
     "role": {
       "uk": "Озвучення фільмів і серіалів",
@@ -57,7 +63,10 @@
       "uk": "ТО Cat&Owl",
       "en": "Cat&Owl"
     },
-    "logo": null,
+    "logo": {
+      "url": "/media/teams/catowl.webp",
+      "source": "upload"
+    },
     "since": 2025,
     "role": {
       "uk": "Переклад статей і документалістики",

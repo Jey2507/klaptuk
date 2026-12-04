@@ -1,6 +1,7 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { isSupabaseConfigured } from '@/shared/lib/supabase-config'
 import { cn } from '@/shared/lib/cn'
+import { useAuth, useSignOut } from '@/features/auth/hooks'
 
 // The admin is for Klaptuk only, so its UI is Ukrainian-only on purpose.
 const NAV = [
@@ -35,9 +36,12 @@ export function AdminLayout() {
             </NavLink>
           ))}
         </nav>
-        <Link to="/" className="mt-auto text-sm text-muted hover:text-bone">
-          ← На сайт
-        </Link>
+        <div className="mt-auto flex flex-col gap-3 text-sm">
+          {isSupabaseConfigured && <AccountBox />}
+          <Link to="/" className="text-muted transition-colors hover:text-bone">
+            ← На сайт
+          </Link>
+        </div>
       </aside>
 
       <main className="flex-1 overflow-x-auto p-6 md:p-10">
@@ -48,6 +52,27 @@ export function AdminLayout() {
         )}
         <Outlet />
       </main>
+    </div>
+  )
+}
+
+function AccountBox() {
+  const navigate = useNavigate()
+  const { data } = useAuth()
+  const signOut = useSignOut()
+  return (
+    <div className="flex flex-col gap-2 border-t border-ink-700 pt-4">
+      <span className="truncate text-xs text-muted" title={data?.user?.email}>
+        {data?.user?.email}
+      </span>
+      <button
+        type="button"
+        disabled={signOut.isPending}
+        onClick={() => signOut.mutate(undefined, { onSuccess: () => navigate('/admin/login', { replace: true }) })}
+        className="self-start rounded-sm border border-ink-700 px-3 py-1.5 text-muted transition-colors hover:text-bone disabled:opacity-40"
+      >
+        Вийти
+      </button>
     </div>
   )
 }
