@@ -93,7 +93,7 @@ export function IconButton({ label, icon, iconClassName, danger, disabled, onCli
   )
 }
 
-const SOURCE_LABEL = { upload: 'завантажено', anilist: 'AniList', wikipedia: 'Wikipedia', url: 'посилання' }
+const SOURCE_LABEL = { upload: 'завантажено', anilist: 'AniList', wikipedia: 'Wikipedia', url: 'посилання', poster: 'з постера' }
 const sourceLabel = (value) => (value.file ? 'Нове' : (SOURCE_LABEL[value.source] ?? 'посилання'))
 
 /**

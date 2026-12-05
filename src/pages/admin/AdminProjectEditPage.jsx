@@ -21,6 +21,7 @@ import {
 import { IconButton, ImageSlot, ImageUrlInput, SingleImagePicker } from './components/media'
 import { asideFrame, dangerButton, errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
 import { useUnsavedGuard } from './components/useUnsavedGuard'
+import { PosterImagePicker } from './components/PosterImagePicker'
 
 const KINDS = [
   { value: 'protagonist', label: 'Головний герой' },
@@ -205,7 +206,9 @@ function ProjectEditor({ project, projects }) {
             removeLabel="Прибрати обкладинку"
             frameClassName={asideFrame}
             fill
-          />
+          >
+            <PosterImagePicker project={draft} currentUrl={draft.cover?.url} onPick={(cover) => set('cover', cover)} />
+          </SingleImagePicker>
         </EditorAside>
 
         <div className="flex min-w-0 flex-col gap-6 xl:h-full xl:overflow-y-auto xl:overscroll-contain xl:pr-3 xl:pb-2 xl:[scrollbar-width:thin]">
