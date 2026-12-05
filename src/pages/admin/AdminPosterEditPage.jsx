@@ -18,6 +18,7 @@ import {
 import { DropZone, IconButton, ImagePreview, SingleImagePicker, Tag } from './components/media'
 import { useUnsavedGuard } from './components/useUnsavedGuard'
 import { asideFrame, dangerButton, errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
+import { Loader } from '@/shared/ui/Loader'
 
 const EMPTY = {
   id: null,
@@ -59,7 +60,7 @@ const fromDraft = ({ titleUk, titleEn, ...d }) => ({
 export default function AdminPosterEditPage() {
   const { id } = useParams()
   const { data: posters, isPending } = usePosters()
-  if (isPending) return <p className="text-sm text-muted">Завантаження...</p>
+  if (isPending) return <Loader label="Завантаження..." className="items-start" />
 
   const isNew = id === 'new'
   const poster = isNew ? null : posters?.find((p) => p.id === id)

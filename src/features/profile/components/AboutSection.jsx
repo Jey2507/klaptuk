@@ -3,55 +3,63 @@ import { useLocalized } from '@/shared/i18n/useLocalized'
 import { Scrap } from '@/shared/ui/Scrap'
 import { Section } from '@/shared/ui/Section'
 import { SectionHeading } from '@/shared/ui/SectionHeading'
-import { ActivityCard } from './ActivityCard'
 
-export function AboutSection({ profile, teams = [] }) {
+export function AboutSection({ profile }) {
   const { t } = useTranslation()
   const { pick } = useLocalized()
-
-  // Quick facts next to the bio, readable without reading the paragraph.
-  const facts = [
-    { key: 'city', value: pick(profile.city) },
-    { key: 'teams', value: teams.map((team) => pick(team.name)).join(', ') },
-  ].filter((fact) => fact.value)
+  const name = pick(profile.name)
 
   return (
     <Section id="about">
       <SectionHeading eyebrow={t('about.eyebrow')} title={t('about.title')} />
 
-      {/* Bio on a single dark torn scrap: an accent, but not the brightest spot on the page. */}
+      {/* Bio as a taped note: big quote mark, faint logo watermark and a signature line. */}
       <Scrap
         seed="bio"
         tone="dark"
+        tape
         edges={['top', 'right', 'bottom', 'left']}
         depth={6}
         step={0.7}
         sideDepth={3}
         sideStep={2}
-        className="mt-8"
-        innerClassName="grid gap-8 px-7 py-8 sm:px-11 sm:py-10 md:grid-cols-[minmax(0,1fr)_15rem] md:gap-12"
+        className="mt-10"
+        innerClassName="relative overflow-hidden px-8 pt-10 pb-10 sm:px-14 sm:pt-12 sm:pb-12"
       >
-        <p className="max-w-[65ch] text-lg leading-relaxed text-pretty">{pick(profile.bio)}</p>
-        {facts.length > 0 && (
-          <dl className="flex flex-col gap-5 border-t border-ink-600 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-            {facts.map((fact) => (
-              <div key={fact.key}>
-                <dt className="text-xs font-semibold tracking-wide text-gold-400 uppercase">{t(`about.facts.${fact.key}`)}</dt>
-                <dd className="mt-1 font-medium leading-snug">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </Scrap>
+        {/* Soft gold glow in the corner, so the block does not feel flat. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-gold-400/10 blur-3xl"
+        />
+        <img
+          src="/brand/logo-mark.webp"
+          alt=""
+          aria-hidden="true"
+          width="480"
+          height="229"
+          loading="lazy"
+          className="pointer-events-none absolute -right-10 -bottom-6 hidden w-[26rem] -rotate-6 opacity-[0.06] grayscale select-none md:block"
+        />
+        {/* Quote mark sits above the text, in flow, so it never overlaps the first words. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none relative block h-10 font-display text-7xl leading-none font-bold text-gold-400/60 select-none sm:h-12 sm:text-8xl"
+        >
+          “
+        </span>
 
-      <h3 className="mt-14 text-xl font-bold">{t('about.activitiesTitle')}</h3>
-      <ul className="mt-6 grid gap-5 md:grid-cols-3">
-        {profile.activities.map((activity) => (
-          <li key={activity.id}>
-            <ActivityCard activity={activity} />
-          </li>
-        ))}
-      </ul>
+        <p className="relative mt-2 max-w-[58ch] text-xl leading-relaxed text-pretty sm:text-2xl sm:leading-relaxed">
+          {pick(profile.bio)}
+        </p>
+
+        <div className="relative mt-8 flex items-center gap-4">
+          <span aria-hidden="true" className="h-px w-10 bg-gold-400" />
+          <p className="font-semibold text-gold-400">
+            {name}
+            {profile.alias && <span className="ml-2 font-medium text-muted">/ {profile.alias}</span>}
+          </p>
+        </div>
+      </Scrap>
     </Section>
   )
 }

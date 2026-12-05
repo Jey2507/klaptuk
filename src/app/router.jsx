@@ -1,4 +1,5 @@
 import { Navigate, createBrowserRouter } from 'react-router'
+import { PageLoader } from '@/shared/ui/PageLoader'
 import { RequireAdmin } from '@/features/auth/components/RequireAdmin'
 import { PublicLayout } from './layouts/PublicLayout'
 import HomePage from '@/pages/public/HomePage'
@@ -21,6 +22,8 @@ export const router = createBrowserRouter([
   },
   {
     path: 'admin',
+    // Shown while the lazy admin chunk loads on a direct visit.
+    hydrateFallbackElement: <PageLoader />,
     children: [
       { path: 'login', lazy: admin(() => import('@/pages/admin/AdminLoginPage')) },
       {

@@ -4,6 +4,7 @@ import { Icon } from '@/shared/ui/Icon'
 import { LinkButton } from '@/shared/ui/LinkButton'
 import { formatYears } from '../lib/project-utils'
 import { CharacterThumb } from './CharacterThumb'
+import { Img } from '@/shared/ui/Img'
 
 /**
  * One voiced project: cover on the left, info and links in the middle,
@@ -27,7 +28,7 @@ export function ProjectRow({ project, teamsById }) {
       <div className="w-20 shrink-0 sm:w-24">
         <div className="aspect-[2/3] overflow-hidden rounded-md border border-ink-700 bg-ink-800">
           {project.cover ? (
-            <img src={project.cover.url} alt={title} loading="lazy" className="size-full object-cover" />
+            <Img src={project.cover.url} alt={title} loading="lazy" className="size-full object-cover" />
           ) : (
             <div className="grid size-full place-items-center text-muted">
               <Icon name="mic" className="size-6" />

@@ -5,6 +5,7 @@ import { cn } from '@/shared/lib/cn'
 import { Section } from '@/shared/ui/Section'
 import { SectionHeading } from '@/shared/ui/SectionHeading'
 import { youtubeThumb as thumb } from '../lib/youtube'
+import { Img } from '@/shared/ui/Img'
 
 /**
  * Voice samples right after the about section: one big YouTube player and, when there are
@@ -51,7 +52,7 @@ export function ShowreelSection({ videos = [] }) {
                 className="group absolute inset-0 size-full cursor-pointer"
                 aria-label={`${t('showreel.play')}: ${pick(active.title)}`}
               >
-                <img src={thumb(active.youtubeId)} alt="" className="size-full object-cover" />
+                <Img src={thumb(active.youtubeId)} alt="" className="size-full object-cover" />
                 <span className="absolute inset-0 bg-ink-950/35 transition-colors duration-300 group-hover:bg-ink-950/15" />
                 {/* Dark glass with a thin gold ring; it fills with gold only on hover, so the cover stays visible. */}
                 <span className="absolute top-1/2 left-1/2 grid size-16 -translate-1/2 place-items-center rounded-full border border-gold-400/70 bg-ink-950/60 text-gold-400 shadow-xl backdrop-blur-sm transition-[scale,background-color,color,border-color] duration-300 ease-(--ease-soft) group-hover:scale-110 group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:text-ink-950 sm:size-[4.5rem]">
@@ -89,7 +90,7 @@ export function ShowreelSection({ videos = [] }) {
                         current ? 'border-gold-400/60 bg-ink-900' : 'border-ink-700 bg-ink-950 hover:border-ink-600 hover:bg-ink-900',
                       )}
                     >
-                      <img
+                      <Img
                         src={thumb(video.youtubeId)}
                         alt=""
                         loading="lazy"

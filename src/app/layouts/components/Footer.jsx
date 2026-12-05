@@ -12,9 +12,9 @@ export function Footer() {
   return (
     <footer className="border-t border-ink-700">
       <Container className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <p className="text-sm text-bone/80">© {new Date().getFullYear()} Клаптик · Shøsetsuma</p>
-          <p className="max-w-xl text-xs leading-relaxed text-muted">
+          <p className="text-xs leading-relaxed text-muted">
             {t('footer.rights')} {t('footer.wiki')} (
             <a href={WIKI_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-bone">
               CC BY-SA 4.0

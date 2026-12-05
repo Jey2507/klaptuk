@@ -1,6 +1,7 @@
 import { ExternalLinks } from '@/features/profile/components/ExternalLinks'
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { Scrap } from '@/shared/ui/Scrap'
+import { Img } from '@/shared/ui/Img'
 
 /**
  * Renders a custom page built in the admin from a list of blocks:
@@ -38,7 +39,7 @@ export function PageBlocks({ blocks = [] }) {
           case 'image':
             return (
               <figure key={key} className="flex flex-col gap-2">
-                <img src={block.url} alt={pick(block.caption)} loading="lazy" className="rounded-sm" />
+                <Img src={block.url} alt={pick(block.caption)} loading="lazy" className="rounded-sm" loadingClassName="aspect-video w-full" />
                 {block.caption && <figcaption className="text-sm text-muted">{pick(block.caption)}</figcaption>}
               </figure>
             )

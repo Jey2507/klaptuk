@@ -6,6 +6,7 @@ import { Field, FormSection, LeaveDialog, SaveBar } from './components/form'
 import { IconButton } from './components/media'
 import { errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
 import { useUnsavedGuard } from './components/useUnsavedGuard'
+import { Img } from '@/shared/ui/Img'
 
 /** Form state uses plain strings; `toVideo` turns them back into the stored shape. */
 const toDraft = (v) => ({
@@ -106,7 +107,7 @@ function ShowreelEditor({ saved, update }) {
                 className="relative block self-start overflow-hidden rounded-md border border-ink-700"
                 title="Відкрити на YouTube"
               >
-                <img src={youtubeThumb(d.youtubeId)} alt="" className="aspect-video w-full object-cover" />
+                <Img src={youtubeThumb(d.youtubeId)} alt="" className="aspect-video w-full object-cover" />
                 <span className="absolute top-2 left-2 rounded-full bg-ink-950/85 px-2 py-0.5 text-[0.7rem] font-bold text-bone">
                   {i === 0 ? <span className="text-gold-400">Головне</span> : `#${i + 1}`}
                 </span>

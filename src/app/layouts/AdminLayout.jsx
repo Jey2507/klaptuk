@@ -1,7 +1,8 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { Link, NavLink, Outlet, useNavigate, useNavigation } from 'react-router'
 import { isSupabaseConfigured } from '@/shared/lib/supabase-config'
 import { cn } from '@/shared/lib/cn'
 import { useAuth, useSignOut } from '@/features/auth/hooks'
+import { LoaderTrack } from '@/shared/ui/Loader'
 
 // The admin is for Klaptuk only, so its UI is Ukrainian-only on purpose.
 const NAV = [
@@ -15,6 +16,7 @@ const NAV = [
 export function AdminLayout() {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
+      <NavigationProgress />
       <aside className="flex shrink-0 flex-col gap-6 border-b border-ink-700 bg-ink-900 p-5 md:sticky md:top-0 md:h-dvh md:w-60 md:self-start md:overflow-y-auto md:border-r md:border-b-0">
         <Link to="/admin" className="font-display text-lg font-semibold">
           Клаптик <span className="text-gold-400">admin</span>
@@ -54,6 +56,13 @@ export function AdminLayout() {
       </main>
     </div>
   )
+}
+
+/** Gold glint across the top edge while the next admin page (a lazy chunk) is loading. */
+function NavigationProgress() {
+  const navigation = useNavigation()
+  if (navigation.state === 'idle') return null
+  return <LoaderTrack className="fixed! inset-x-0 top-0 z-50 h-0.5 w-full! animate-fade-in rounded-none bg-transparent [animation-delay:120ms]" />
 }
 
 function AccountBox() {

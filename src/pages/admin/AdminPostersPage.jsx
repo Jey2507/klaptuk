@@ -6,6 +6,8 @@ import { cn } from '@/shared/lib/cn'
 import { Icon } from '@/shared/ui/Icon'
 import { SearchInput } from './components/form'
 import { errorText, primaryButton } from './components/form-styles'
+import { Loader } from '@/shared/ui/Loader'
+import { Img } from '@/shared/ui/Img'
 
 export default function AdminPostersPage() {
   const { data: posters = [], isPending } = usePosters()
@@ -48,7 +50,7 @@ export default function AdminPostersPage() {
       {reorder.isError && <p className="text-sm text-red-300">Не вдалося змінити порядок: {errorText(reorder.error)}</p>}
 
       {isPending ? (
-        <p className="text-sm text-muted">Завантаження...</p>
+        <Loader label="Завантаження..." className="items-start" />
       ) : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {visible.map((poster) => (
@@ -78,7 +80,7 @@ function PosterTile({ poster, onMove, isFirst, isLast }) {
         className="relative block aspect-[2/3] overflow-hidden rounded-md border border-ink-700 bg-ink-900 transition-colors hover:border-gold-400/60"
       >
         {image ? (
-          <img src={image.url} alt="" loading="lazy" className="size-full object-cover" />
+          <Img src={image.url} alt="" loading="lazy" className="size-full object-cover" />
         ) : (
           <div className="flex size-full flex-col justify-between p-3">
             <span className="text-[0.65rem] font-semibold tracking-wider text-muted uppercase">{t(`types.${poster.type}`)}</span>

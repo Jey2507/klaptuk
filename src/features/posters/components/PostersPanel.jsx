@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { countPosterImages } from '../hooks'
 import { cn } from '@/shared/lib/cn'
 import { AnimatedHeight } from '@/shared/ui/AnimatedHeight'
 import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
@@ -19,10 +20,11 @@ const chip = (active) =>
 /**
  * Filter groups sorted by size. Rare formats collapse into one "Other" group,
  * but only when there are at least two of them (one rare format keeps its own name).
+ * Counts are poster versions (images), the same number the hero and the tab show.
  */
 function buildGroups(posters) {
   const counts = new Map()
-  for (const p of posters) counts.set(p.type, (counts.get(p.type) ?? 0) + 1)
+  for (const p of posters) counts.set(p.type, (counts.get(p.type) ?? 0) + (p.count ?? 1))
 
   const rare = [...counts].filter(([, n]) => n < MIN_TYPE_SIZE).map(([key]) => key)
   const groupRare = rare.length > 1
@@ -63,7 +65,7 @@ export function PostersPanel({ posters, onCollapse }) {
       <div className="mb-8 flex flex-wrap gap-2">
         <button type="button" className={chip(!group)} onClick={() => setGroup('')}>
           {t('posters.all')}
-          {count(posters.length, !group)}
+          {count(countPosterImages(posters), !group)}
         </button>
         {groups.map((g) => (
           <button key={g.key} type="button" className={chip(group === g.key)} onClick={() => setGroup(g.key)}>
@@ -74,9 +76,13 @@ export function PostersPanel({ posters, onCollapse }) {
       </div>
 
       <AnimatedHeight className="-mx-3 px-3 pt-3">
+        {/*
+          Each tile spans two subgrid rows (image, caption): posters keep their natural aspect ratio
+          but stand on one baseline per row, and the captions below them start on one line.
+        */}
         <ul className="grid grid-cols-2 gap-x-5 gap-y-8 pb-4 sm:grid-cols-3 lg:grid-cols-5">
           {visible.map((poster, i) => (
-            <li key={poster.id} className="animate-fade-up" style={{ animationDelay: `${(i % COLLAPSED_COUNT) * 30}ms` }}>
+            <li key={poster.id} className="row-span-2 grid animate-fade-up grid-rows-subgrid gap-y-3" style={{ animationDelay: `${(i % COLLAPSED_COUNT) * 30}ms` }}>
               <PosterCard poster={poster} />
             </li>
           ))}
@@ -87,7 +93,7 @@ export function PostersPanel({ posters, onCollapse }) {
         <ShowMoreButton
           expanded={expanded}
           onToggle={toggle}
-          moreLabel={t('posters.showAll', { count: filtered.length })}
+          moreLabel={t('posters.showAll', { count: countPosterImages(filtered) })}
           lessLabel={t('posters.showLess')}
         />
       )}

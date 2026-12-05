@@ -8,7 +8,8 @@
     "contacts": "Contact",
     "menu": "Menu",
     "close": "Close",
-    "home": "Back home"
+    "home": "Back home",
+    "clan": "Clan"
   },
   "lang": {
     "switch": "Language",
@@ -17,9 +18,17 @@
   },
   "hero": {
     "role": "Voice actor · translator · poster designer",
-    "ctaVoice": "Voice work",
     "ctaContact": "Get in touch",
-    "logoAlt": "Klaptuk logo"
+    "logoAlt": "Klaptuk logo",
+    "ctaListen": "Hear my voice",
+    "stats": {
+      "projects_one": "voiced project",
+      "projects_other": "voiced projects",
+      "posters_one": "poster",
+      "posters_other": "posters",
+      "years_one": "year of voice acting",
+      "years_other": "years of voice acting"
+    }
   },
   "showreel": {
     "eyebrow": "Voice samples",
@@ -29,12 +38,7 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Who is Klaptuk",
-    "activitiesTitle": "Other projects",
-    "facts": {
-      "city": "City",
-      "teams": "Teams"
-    }
+    "title": "A few words about me"
   },
   "voice": {
     "eyebrow": "Filmography",
@@ -75,7 +79,7 @@
     "assist": "Poster assist",
     "commission": "Commissioned",
     "source": "Telegram",
-    "previews": "Besides posters, Klaptuk designs title previews for the Clan Kaizoku Telegram channel. There are more than 300 of them.",
+    "previews": "Besides posters, I design title previews for the Clan Kaizoku Telegram channel. There are more than 300 of them.",
     "all": "All",
     "other": "Other",
     "showAll": "Show all ({{count}})",
@@ -88,19 +92,39 @@
     "noOriginal": "Original not added yet",
     "flip": "Flip the poster",
     "showOriginal": "Show original",
-    "showKlaptuk": "Show Klaptuk's version"
+    "showKlaptuk": "Show Klaptuk's version",
+    "fullscreen": "Full screen"
+  },
+  "viewer": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Fit to screen",
+    "hint": "Scroll, pinch or double-click to zoom"
   },
   "teams": {
     "eyebrow": "Teams",
-    "title": "Who Klaptuk works with",
-    "since": "on the team since {{year}}",
+    "title": "Beyond the Clan",
+    "since": "since {{year}}",
     "showWorks": "See the work",
-    "legal": "Legal note"
+    "legal": "Legal note",
+    "youtubeTitle": "Own YouTube channel",
+    "text": "Teams and channels where my voice is heard too.",
+    "timeline": "Timeline",
+    "status": {
+      "active": "Active",
+      "paused": "On hold",
+      "ended": "Finished"
+    }
   },
   "contacts": {
     "eyebrow": "Contact",
     "title": "Collaborations and commissions",
-    "text": "Dubbing, posters, translation: write and we will talk it over. Telegram is the fastest way to reach me."
+    "offer": [
+      "Voice acting",
+      "Translation",
+      "Posters and previews"
+    ],
+    "offerLabel": "What you can order"
   },
   "footer": {
     "rights": "All rights to the titles belong to their owners.",
@@ -124,5 +148,15 @@
     "voiceCount_other": "{{count}} projects",
     "postersCount_one": "{{count}} poster",
     "postersCount_other": "{{count}} posters"
+  },
+  "clan": {
+    "eyebrow": "Clan",
+    "posters_one": "poster",
+    "posters_other": "posters",
+    "since": "in the Clan since",
+    "leadRoles_one": "lead role",
+    "leadRoles_other": "lead roles",
+    "characters_one": "voiced character",
+    "characters_other": "voiced characters"
   }
 }

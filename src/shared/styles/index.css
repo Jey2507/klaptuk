@@ -32,6 +32,25 @@
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-up: fade-up 0.45s var(--ease-soft) both;
   --animate-fade-in: fade-in 0.35s ease-out both;
+  /* Images: no `to` frame, so they settle on their own opacity (some covers sit at 80%). */
+  --animate-img-in: img-in 0.6s var(--ease-soft) backwards;
+  /* Gold glint running along a loader track (same keyframes as the boot loader in index.html). */
+  --animate-loader-slide: loader-slide 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes img-in {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+    }
+  }
+  @keyframes loader-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
 
   @keyframes fade-up {
     from {
@@ -81,6 +100,36 @@
 
 @utility scrap-shadow {
   filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.45)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+}
+
+/* Skeleton for an image that is still loading (see shared/ui/Img): dark paper with a soft glint. */
+@utility img-loading {
+  background-color: var(--color-ink-800);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(242 201 76 / 0.06) 40%,
+    rgb(236 234 228 / 0.09) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  color: transparent;
+  /* Push the picture itself out of its box: only the skeleton shows until the fade-in starts. */
+  object-position: -200vw 0 !important;
+  animation: img-shimmer 1.8s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@keyframes img-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
 @utility no-scrollbar {

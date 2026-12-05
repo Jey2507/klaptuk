@@ -7,6 +7,8 @@ import { filterProjects, formatYears, groupByYear } from '@/features/projects/li
 import { Icon } from '@/shared/ui/Icon'
 import { SearchInput, Segmented } from './components/form'
 import { primaryButton } from './components/form-styles'
+import { Loader } from '@/shared/ui/Loader'
+import { Img } from '@/shared/ui/Img'
 
 export default function AdminProjectsPage() {
   const { data: projects = [], isPending } = useProjects()
@@ -47,7 +49,7 @@ export default function AdminProjectsPage() {
         />
       </div>
 
-      {isPending && <p className="text-sm text-muted">Завантаження...</p>}
+      {isPending && <Loader label="Завантаження..." className="items-start" />}
       {!isPending && !visible.length && <p className="text-sm text-muted">Нічого не знайдено.</p>}
 
       {groupByYear(visible).map(([year, items]) => (
@@ -81,7 +83,7 @@ function ProjectItem({ project, teamsById }) {
       >
         <div className="aspect-[2/3] w-10 shrink-0 overflow-hidden rounded-sm border border-ink-700 bg-ink-950">
           {project.cover ? (
-            <img src={project.cover.url} alt="" loading="lazy" className="size-full object-cover" />
+            <Img src={project.cover.url} alt="" loading="lazy" className="size-full object-cover" />
           ) : (
             <div className="grid size-full place-items-center text-muted/60">
               <Icon name="mic" className="size-4" />

@@ -3,6 +3,7 @@ import { useLocalized } from '@/shared/i18n/useLocalized'
 import { cn } from '@/shared/lib/cn'
 import { Icon } from '@/shared/ui/Icon'
 import { Scrap } from '@/shared/ui/Scrap'
+import { Img } from '@/shared/ui/Img'
 
 const TILTS = [-4, 3, -2, 4]
 
@@ -27,7 +28,7 @@ export function CharacterThumb({ role, index = 0, seed }) {
         innerClassName="p-1"
       >
         {role.image ? (
-          <img src={role.image} alt={name} loading="lazy" className="size-full object-cover object-top" />
+          <Img src={role.image} alt={name} loading="lazy" className="size-full object-cover object-top" />
         ) : (
           <span className="grid size-full place-items-center bg-ink-800 text-xl font-bold text-bone/80">
             {role.kind === 'supporting' ? <Icon name="mic" className="size-6" /> : name.charAt(0)}

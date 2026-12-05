@@ -15,8 +15,8 @@
       "en": "Voice acting, translation, graphics"
     },
     "description": {
-      "uk": "Велика команда людей від 5 до 50 років, від військових до програмістів, від художників до лікарів, які у вільний час створюють україномовний контент. Роками озвучують аніме і не тільки, щоб україномовного контенту ставало більше.",
-      "en": "A large team of people aged 5 to 50, from soldiers to programmers and from artists to doctors, who make Ukrainian-language content in their free time. For years they have dubbed anime and more, so there is more content in Ukrainian."
+      "uk": "«Clan Kaizoku - це велика команда, що об'єднує найрізноманітніших людей (від 5 до 50 років, від військових до програмістів, від художників до лікарів, від студентів до вчителів), які у вільний від роботи час створюють україномовний контент. Роками ми озвучуємо безліч аніме і не тільки. Прагнемо, аби кількість україномовного контенту тільки збільшувалася».",
+      "en": "\"Clan Kaizoku is a big team that brings together all kinds of people (aged 5 to 50, from soldiers to programmers, from artists to doctors, from students to teachers) who make Ukrainian-language content in their free time. For years we have dubbed lots of anime and more. We want the amount of Ukrainian-language content to keep growing.\""
     },
     "links": [
       {
@@ -28,7 +28,12 @@
         "url": "https://www.patreon.com/clan_kaizoku"
       }
     ],
-    "order": 0
+    "order": 0,
+    "story": {
+      "uk": "Я повноцінний учасник Клану з 2020 року: здебільшого озвучую, перекладаю і роблю графіку (постери, прев'ю тощо). Тортуґа - дочірній проєкт Клану Кайзоку для фільмів і серіалів.",
+      "en": "I have been a full member of the Clan since 2020: mostly voice acting, translation and graphics (posters, previews and more). Tortuga is Clan Kaizoku's sister project for films and series."
+    },
+    "status": "active"
   },
   {
     "id": "tortuga",
@@ -55,7 +60,8 @@
         "url": "https://t.me/tortuga_sunrise"
       }
     ],
-    "order": 1
+    "order": 1,
+    "status": "active"
   },
   {
     "id": "catowl",
@@ -73,19 +79,74 @@
       "en": "Translating articles and documentaries"
     },
     "description": {
-      "uk": "Творче об'єднання, що створює україномовний контент за іграми Riot Games: новини, власні матеріали, локалізація. Клаптик спершу консультувався з ними щодо перекладу назв для «Аркейн: Переправа до Ущелини», згодом став учасником.",
-      "en": "A creative collective making Ukrainian-language content about Riot Games titles: news, original material, localization. Klaptuk first consulted them on name translations for \"Arcane: Bridging the Rift\" and later joined the team."
+      "uk": "«Cat&Owl - творче об'єднання, створене для забезпечення спільноти україномовним контентом за іграми Riot Games. Наша команда моніторить ігрові новини, створює власний контент та локалізує оригінальні матеріали українською мовою».",
+      "en": "\"Cat&Owl is a creative collective made to give the community Ukrainian-language content about Riot Games titles. Our team follows gaming news, creates original content and localizes official materials into Ukrainian.\""
     },
     "disclaimer": {
-      "uk": "Cat&Owl працює відповідно до політики Riot Games «Legal Jibber Jabber». Riot Games прямо не підтримує і не спонсорує цей проєкт.",
-      "en": "Cat&Owl operates under Riot Games' \"Legal Jibber Jabber\" policy. Riot Games does not endorse or sponsor this project."
+      "uk": "Творче об'єднання Cat&Owl працює у відповідності до політики Riot Games \"Legal Jibber Jabber\" з використанням матеріалів, що належать Riot Games. Riot Games прямо не підтримує і не спонсорує цей проєкт.",
+      "en": "The Cat&Owl creative collective operates under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project."
     },
     "links": [
       {
         "label": "catowl.com.ua",
         "url": "https://catowl.com.ua"
+      },
+      {
+        "label": {
+          "uk": "Аркейн: Переправа до Ущелини",
+          "en": "Arcane: Bridging the Rift"
+        },
+        "url": "https://www.youtube.com/watch?v=PPTn2GW0owg&list=PL6oUEd-vYELJ9hne4b5g2MhETKVPRbBN-"
+      },
+      {
+        "label": {
+          "uk": "Аркейн: Погляд у Минуле",
+          "en": null
+        },
+        "url": "https://www.youtube.com/watch?v=jxDr5gcQxr0"
       }
     ],
-    "order": 2
+    "order": 2,
+    "story": {
+      "uk": "Я в команді з 2025 року. Спершу звернувся до цієї спільноти, щоб правильно перекласти власні назви для документального серіалу «Аркейн: Переправа до Ущелини», а згодом приєднався до команди й тепер допомагаю з перекладами статей. Ще один документальний серіал від Riot Games, «Аркейн: Погляд у Минуле», ми вже зробили разом із Clan Kaizoku.",
+      "en": "I joined the team in 2025. I first came to this community to get the proper names right while translating the documentary series \"Arcane: Bridging the Rift\", then joined the team and now help translate articles. Another Riot Games documentary series, \"Аркейн: Погляд у Минуле\", became a joint project of Cat&Owl and Clan Kaizoku."
+    },
+    "status": "active"
+  },
+  {
+    "id": "docult",
+    "name": {
+      "uk": "ДокКульт / Docult",
+      "en": "DocULT"
+    },
+    "logo": null,
+    "since": 2022,
+    "role": {
+      "uk": "Диктор каналу",
+      "en": "Channel narrator"
+    },
+    "description": {
+      "uk": "Канал з анімованими відео про події української та світової історії.",
+      "en": "A channel with animated videos about Ukrainian and world history."
+    },
+    "story": {
+      "uk": "7 грудня 2022 року на YouTube-каналі «ДокКульт/Docult» вийшов перший епізод зі мною як новим диктором. До того я вже брав участь у схожих проєктах, але повноцінним диктором каналу став уперше. Зараз автор каналу заморозив проєкт.",
+      "en": "On 7 December 2022 the DocULT YouTube channel released its first episode with me as the new narrator. I had taken part in similar projects before, but this was my first time as a channel's full narrator. The project is currently on hold by the channel's author."
+    },
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@docultua"
+      },
+      {
+        "label": {
+          "uk": "Перший епізод",
+          "en": "First episode"
+        },
+        "url": "https://www.youtube.com/watch?v=XH2tofoBFpw"
+      }
+    ],
+    "order": 3,
+    "status": "paused"
   }
 ]

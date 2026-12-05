@@ -4,6 +4,7 @@ import { useLocalized } from '@/shared/i18n/useLocalized'
 import { cn } from '@/shared/lib/cn'
 import { Scrap } from '@/shared/ui/Scrap'
 import { PosterModal } from './PosterModal'
+import { Img } from '@/shared/ui/Img'
 
 /**
  * Poster on a torn scrap. Until images are uploaded through the admin,
@@ -20,23 +21,27 @@ export function PosterCard({ poster }) {
   const initial = title?.trim().charAt(0) ?? ''
 
   return (
-    <figure className="group flex flex-col gap-3">
+    // A two-row subgrid of the poster list: the image row aligns to the bottom, the caption row to the top.
+    <figure className="group row-span-2 grid grid-rows-subgrid gap-y-3">
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={title}
-        className="relative block cursor-zoom-in rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+        className="relative block self-end cursor-zoom-in rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
       >
         <Scrap
           seed={`poster-${poster.id}`}
           edges={['top', 'right', 'bottom', 'left']}
           depth={5}
-          className="aspect-[2/3] transition-transform duration-300 ease-(--ease-soft) group-hover:-translate-y-1.5"
+          className={cn(
+            !image && 'aspect-[2/3]',
+            'transition-transform duration-300 ease-(--ease-soft) group-hover:-translate-y-1.5',
+          )}
           innerClassName={cn('relative overflow-hidden', !image && 'flex flex-col justify-between p-4 sm:p-5')}
         >
           {image ? (
-            <img src={image.url} alt={pick(image.alt) || title} loading="lazy" className="size-full object-cover" />
+            <Img src={image.url} alt={pick(image.alt) || title} loading="lazy" className="block h-auto w-full" loadingClassName="aspect-[2/3]" />
           ) : (
             <>
               <span
@@ -63,7 +68,7 @@ export function PosterCard({ poster }) {
         </Scrap>
       </button>
 
-      {image && <figcaption className="text-sm leading-snug font-semibold">{title}</figcaption>}
+      {image ? <figcaption className="text-sm leading-snug font-semibold">{title}</figcaption> : <span aria-hidden="true" />}
 
       {open && <PosterModal poster={poster} onClose={() => setOpen(false)} />}
     </figure>

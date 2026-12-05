@@ -1,5 +1,6 @@
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { cn } from '@/shared/lib/cn'
+import { Img } from '@/shared/ui/Img'
 
 /**
  * Hero visual: portraits of popular characters Klaptuk voiced.
@@ -28,7 +29,7 @@ export function FeaturedCharacters({ picks, projects }) {
           style={{ animationDelay: `${i * 70}ms` }}
         >
           <figure className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-ink-700 bg-ink-800 shadow-lg shadow-black/40">
-            <img
+            <Img
               src={src}
               alt={pick(role.name)}
               className="size-full object-cover object-top transition-transform duration-500 ease-(--ease-soft) group-hover:scale-105"

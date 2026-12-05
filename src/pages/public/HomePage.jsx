@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 import { countPosterImages, usePosters } from '@/features/posters/hooks'
 import { AboutSection } from '@/features/profile/components/AboutSection'
+import { ClanSection } from '@/features/profile/components/ClanSection'
 import { ContactsSection } from '@/features/profile/components/ContactsSection'
 import { HeroSection } from '@/features/profile/components/HeroSection'
 import { ShowreelSection } from '@/features/profile/components/ShowreelSection'
@@ -9,10 +10,17 @@ import { TeamsSection } from '@/features/profile/components/TeamsSection'
 import { useProfile, useTeams } from '@/features/profile/hooks'
 import { FeaturedCharacters } from '@/features/projects/components/FeaturedCharacters'
 import { useProjects } from '@/features/projects/hooks'
+import { PageLoader } from '@/shared/ui/PageLoader'
 import { WorksSection } from './sections/WorksSection'
 
 /** Hashes that are tabs inside a section rather than sections themselves. */
 const HASH_TO_SECTION = { voice: 'works', posters: 'works' }
+
+/** Years since the earliest voice project started (2020 → 2026 = 6). */
+function voiceYears(projects) {
+  const years = projects.map((p) => p.yearFrom).filter(Number.isFinite)
+  return years.length ? new Date().getFullYear() - Math.min(...years) : null
+}
 
 /** The whole public site is this one page; the header links to its sections. */
 export default function HomePage() {
@@ -44,7 +52,11 @@ export default function HomePage() {
     target?.scrollIntoView({ behavior })
   }, [ready, location.key, location.hash, location.state?.keepScroll, location.state?.team])
 
-  if (!ready) return null
+  if (!ready) return <PageLoader />
+
+  // Teams Klaptuk has voiced with (DocULT is a channel, not a dubbing team) and the ones #clan already covers.
+  const voiceTeams = teams.filter((team) => projects.some((p) => p.teams?.includes(team.id)))
+  const clanIds = profile.clan?.teamIds ?? []
 
   return (
     <>
@@ -54,13 +66,26 @@ export default function HomePage() {
           projects: projects.length,
           posters: countPosterImages(posters),
           characters: projects.reduce((sum, p) => sum + (p.roles?.length ?? 0), 0),
+          years: voiceYears(projects),
         }}
         visual={<FeaturedCharacters picks={profile.heroCharacters ?? []} projects={projects} />}
       />
-      <AboutSection profile={profile} teams={teams} />
+      <AboutSection profile={profile} />
       <ShowreelSection videos={profile.showreel} />
-      <WorksSection projects={projects} posters={posters} teams={teams} />
-      <TeamsSection teams={teams} projects={projects} posters={posters} />
+      <ClanSection
+        clan={profile.clan}
+        teams={teams}
+        projects={projects}
+        posters={posters}
+      />
+      <WorksSection projects={projects} posters={posters} teams={voiceTeams} />
+      <TeamsSection
+        teams={teams}
+        projects={projects}
+        posters={posters}
+        excludeIds={clanIds}
+        activities={profile.activities ?? []}
+      />
       <ContactsSection contacts={profile.contacts} />
     </>
   )

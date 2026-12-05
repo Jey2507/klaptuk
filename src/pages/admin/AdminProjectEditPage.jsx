@@ -22,6 +22,7 @@ import { IconButton, ImageSlot, ImageUrlInput, SingleImagePicker } from './compo
 import { asideFrame, dangerButton, errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
 import { useUnsavedGuard } from './components/useUnsavedGuard'
 import { PosterImagePicker } from './components/PosterImagePicker'
+import { Loader } from '@/shared/ui/Loader'
 
 const KINDS = [
   { value: 'protagonist', label: 'Головний герой' },
@@ -109,7 +110,7 @@ const isYear = (v) => /^\d{4}$/.test(String(v))
 export default function AdminProjectEditPage() {
   const { id } = useParams()
   const { data: projects, isPending } = useProjects()
-  if (isPending) return <p className="text-sm text-muted">Завантаження...</p>
+  if (isPending) return <Loader label="Завантаження..." className="items-start" />
 
   const isNew = id === 'new'
   const project = isNew ? null : projects?.find((p) => p.id === id)

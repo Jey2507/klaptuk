@@ -8,6 +8,8 @@ import { LeaveDialog, SaveBar } from './components/form'
 import { DropZone, IconButton, ImagePreview, Tag } from './components/media'
 import { errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
 import { useUnsavedGuard } from './components/useUnsavedGuard'
+import { Loader } from '@/shared/ui/Loader'
+import { Img } from '@/shared/ui/Img'
 
 const keyOf = (p) => `${p.projectId}::${p.character}`
 
@@ -26,7 +28,7 @@ export default function AdminHeroPage() {
   const { data: profile, isPending } = useProfile()
   const { data: projects = [] } = useProjects()
   const save = useSaveHeroCharacters()
-  if (isPending || !profile) return <p className="text-sm text-muted">Завантаження...</p>
+  if (isPending || !profile) return <Loader label="Завантаження..." className="items-start" />
   const saved = profile.heroCharacters ?? []
   // Remount after a save, so the draft starts from what is stored.
   return <HeroEditor key={JSON.stringify(saved)} saved={saved} projects={projects} save={save} />
@@ -257,7 +259,7 @@ function CharacterPicker({ projects, taken, onPick, onClose }) {
                 >
                   <span className="aspect-[3/4] w-10 shrink-0 overflow-hidden rounded-sm border border-ink-700 bg-ink-800">
                     {role.image ? (
-                      <img src={role.image} alt="" loading="lazy" className="size-full object-cover object-top" />
+                      <Img src={role.image} alt="" loading="lazy" className="size-full object-cover object-top" />
                     ) : (
                       <span className="grid size-full place-items-center text-muted/60">
                         <Icon name="mic" className="size-4" />

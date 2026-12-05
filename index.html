@@ -12,8 +12,52 @@
       content="Клаптик (Shøsetsuma): український актор озвучування, перекладач і дизайнер постерів. Clan Kaizoku, Тортуґа, Cat&Owl."
     />
     <title>Клаптик · актор озвучування</title>
+    <link rel="preload" as="image" href="/brand/logo-mark.webp" type="image/webp" />
+    <!--
+      Loader styles live here (not in the CSS bundle) so it paints before any JS or CSS arrives.
+      src/shared/ui/PageLoader.jsx reuses these classes and removes #boot-loader once the data is ready.
+    -->
+    <style>
+      html { background: #0d1016; }
+      .boot-loader {
+        position: fixed; inset: 0; z-index: 100;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+        background: #0d1016;
+        animation: boot-in 0.4s ease-out 0.15s both;
+      }
+      .boot-loader.is-done { animation: boot-out 0.35s ease-in forwards; pointer-events: none; }
+      .boot-loader__mark {
+        width: 11rem; height: auto;
+        filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.55));
+        animation: boot-float 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      .boot-loader__track {
+        position: relative; display: block; width: 8.5rem; height: 2px;
+        overflow: hidden; border-radius: 999px; background: #242a36;
+      }
+      .boot-loader__track::after {
+        content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: inherit;
+        background: linear-gradient(90deg, transparent, #f2c94c, transparent);
+        animation: loader-slide 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      @keyframes boot-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes boot-out { from { opacity: 1; } to { opacity: 0; } }
+      @keyframes boot-float {
+        0%, 100% { transform: translateY(0) rotate(3deg); }
+        50% { transform: translateY(-8px) rotate(-1deg); }
+      }
+      @keyframes loader-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-loader, .boot-loader__mark { animation: none; }
+        .boot-loader__track::after { animation-duration: 3s; }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-loader" class="boot-loader" role="status" aria-label="Завантаження">
+      <img class="boot-loader__mark" src="/brand/logo-mark.webp" alt="" width="480" height="229" />
+      <span class="boot-loader__track"></span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

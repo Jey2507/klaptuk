@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { usePages } from "@/features/pages/hooks";
 import { useLocalized } from "@/shared/i18n/useLocalized";
 import { cn } from "@/shared/lib/cn";
+import { useHashTab } from "@/shared/lib/useHashTab";
 import { useScrollSpy } from "@/shared/lib/useScrollSpy";
 import { Logo } from "@/shared/ui/Logo";
 import { Container } from "@/shared/ui/Container";
@@ -17,10 +18,12 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 const NAV = [
   { id: "about", section: "about" },
   { id: "showreel", section: "showreel" },
+  { id: "clan", section: "clan" },
   { id: "voice", section: "works" },
   { id: "posters", section: "works" },
   { id: "teams", section: "teams" },
 ];
+const WORK_TABS = ["voice", "posters"];
 // Contacts is the main call to action: an outlined button on desktop, a regular item in the mobile menu.
 const CONTACTS = { id: "contacts", section: "contacts" };
 // "top" (the hero) is watched too but has no nav item, so nothing is highlighted on the first screen.
@@ -42,13 +45,13 @@ const itemClass = (active) =>
 export function Header() {
   const { t } = useTranslation();
   const { pick } = useLocalized();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const { data: pages = [] } = usePages();
   const [open, setOpen] = useState(false);
 
   const onHome = pathname === "/";
   const activeSection = useScrollSpy(SECTIONS, onHome);
-  const worksTab = hash === "#posters" ? "posters" : "voice";
+  const worksTab = useHashTab(WORK_TABS);
   const isActive = (item) =>
     activeSection === item.section &&
     (item.section !== "works" || worksTab === item.id);

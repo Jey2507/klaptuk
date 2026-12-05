@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { isSupabaseConfigured } from '@/shared/lib/supabase-config'
+import { PageLoader } from '@/shared/ui/PageLoader'
 import { useAuth, useSignOut } from '../hooks'
 
 /**
@@ -19,7 +20,7 @@ function SessionGuard() {
   const location = useLocation()
   const { data, isPending, isError, refetch, isFetching } = useAuth()
 
-  if (isPending) return <p className="grid min-h-dvh place-items-center text-sm text-muted">Перевіряємо вхід...</p>
+  if (isPending) return <PageLoader label="Перевіряємо вхід..." />
   if (isError || !data.user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />
   if (!data.isAdmin) return <NoAccess email={data.user.email} onRetry={refetch} retrying={isFetching} />
   return <Outlet />
