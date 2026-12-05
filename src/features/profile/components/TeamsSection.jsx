@@ -15,7 +15,7 @@ import { Img } from '@/shared/ui/Img'
 /**
  * "Beyond the clan": every team except the ones in #clan plus Klaptuk's own YouTube activity
  * (profile.activities), merged into one timeline, newest first. All chapters are open at once
- * (there are only a few); the year and status sit on the spine, sticky next to long cards on desktop.
+ * (there are only a few); on desktop each card hangs off a spine dot, the status sits next to the eyebrow.
  */
 export function TeamsSection({ teams, projects = [], posters = [], excludeIds = [], activities = [] }) {
   const { t } = useTranslation()
@@ -60,30 +60,17 @@ export function TeamsSection({ teams, projects = [], posters = [], excludeIds = 
     <Section id="teams">
       <SectionHeading eyebrow={t('teams.eyebrow')} title={t('teams.title')} description={t('teams.text')} />
 
-      {/* The spine fades out at the bottom; each chapter is a dot on it, lit gold while hovered. */}
+      {/* Desktop: the spine fades out at the bottom, each chapter is a dot on it, lit gold on hover. Mobile: no spine, full-width cards. */}
       <ol
         aria-label={t('teams.timeline')}
-        className="relative mt-12 flex flex-col gap-10 before:absolute before:top-5 before:bottom-0 before:left-[5px] before:w-px before:bg-linear-to-b before:from-ink-600 before:via-ink-700 before:to-transparent lg:gap-14"
+        className="relative mt-12 flex flex-col gap-10 before:absolute before:top-5 before:bottom-0 before:left-[5px] before:hidden before:w-px lg:before:block before:bg-linear-to-b before:from-ink-600 before:via-ink-700 before:to-transparent lg:gap-14"
       >
         {chapters.map((chapter) => (
-          <li key={chapter.id} className="group relative grid gap-4 pl-8 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10 lg:pl-10">
+          <li key={chapter.id} className="group relative lg:pl-10">
             <span
               aria-hidden="true"
-              className="absolute top-4 left-0 size-[11px] rounded-full border-2 border-ink-500 bg-ink-950 transition-all duration-300 group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:shadow-[0_0_0_5px_rgb(242_201_76/0.15)]"
+              className="absolute top-10 left-0 hidden size-[11px] rounded-full border-2 border-ink-500 bg-ink-950 transition-all duration-300 group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:shadow-[0_0_0_5px_rgb(242_201_76/0.15)] lg:block"
             />
-            {/* The year stays next to a long card while it scrolls by. */}
-            <div className="flex items-center gap-4 self-start lg:sticky lg:top-24 lg:flex-col lg:items-start lg:gap-3">
-              <span
-                className={cn(
-                  // Stroke color is not in transition-colors, so it is listed explicitly to fade too.
-                  'text-4xl leading-none font-extrabold tracking-tight tabular-nums [-webkit-text-stroke-width:1px] transition-[color,-webkit-text-stroke-color] duration-500 ease-(--ease-soft) sm:text-5xl',
-                  'text-transparent [-webkit-text-stroke-color:var(--color-muted)] group-hover:text-gold-400 group-hover:[-webkit-text-stroke-color:var(--color-gold-400)]',
-                )}
-              >
-                {chapter.year}
-              </span>
-              <StatusPill status={chapter.status} />
-            </div>
             <ChapterPanel chapter={chapter} />
           </li>
         ))}
@@ -116,7 +103,7 @@ function ChapterPanel({ chapter }) {
   const name = pick(chapter.title)
 
   return (
-    <article className="relative flex flex-col gap-5 overflow-clip rounded-lg border border-ink-700 bg-ink-900 p-6 sm:p-8">
+    <article className="surface relative flex flex-col gap-5 overflow-clip rounded-lg border border-ink-700 bg-ink-900 p-6 sm:p-8">
       <header className="relative flex items-center gap-4">
         {team ? (
           <TeamLogo team={team} name={name} className="size-16 text-2xl" />
@@ -126,7 +113,10 @@ function ChapterPanel({ chapter }) {
           </span>
         )}
         <div className="min-w-0">
-          <p className="text-xs font-semibold tracking-wide text-gold-400 uppercase">{chapter.eyebrow}</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="text-xs font-semibold tracking-wide text-gold-400 uppercase">{chapter.eyebrow}</p>
+            <StatusPill status={chapter.status} />
+          </div>
           <h3 className="mt-1 text-2xl leading-tight font-bold">{name}</h3>
           <p className="mt-0.5 text-sm text-muted">{pick(chapter.subtitle)}</p>
         </div>

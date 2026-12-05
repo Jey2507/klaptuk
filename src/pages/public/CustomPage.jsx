@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
+import { useSeo } from '@/shared/lib/useSeo'
 import { PageBlocks } from '@/features/pages/components/PageBlocks'
 import { usePage } from '@/features/pages/hooks'
 import { useLocalized } from '@/shared/i18n/useLocalized'
@@ -12,6 +14,9 @@ export default function CustomPage() {
   const { slug } = useParams()
   const { pick } = useLocalized()
   const pageQuery = usePage(slug)
+  const { t } = useTranslation()
+  const page = pageQuery.data
+  useSeo({ title: page ? t('seo.page', { title: pick(page.title) }) : undefined, description: page ? pick(page.description) : undefined })
 
   return (
     <QueryState query={pageQuery}>

@@ -14,8 +14,24 @@ const toCamel = (key) => key.replace(/_([a-z])/g, (_, c) => c.toUpperCase())
 const toSnake = (key) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)
 const mapKeys = (row, fn) => Object.fromEntries(Object.entries(row).map(([k, v]) => [fn(k), v]))
 
-// The Supabase client is large, so it is loaded only when actually used.
+// The Supabase client is large (~200 kB), so it is loaded only when actually used: by the admin.
 const getClient = () => import('@/shared/lib/supabase').then((m) => m.supabase)
+
+/**
+ * Public pages read through plain PostgREST requests with the anon key, so visitors never download
+ * the client. The admin keeps using the client: its session sees rows RLS hides from anon
+ * (unpublished custom pages) and must not be served a stale public copy.
+ */
+const inAdmin = () => window.location.pathname.startsWith('/admin')
+
+async function restSelect(table, query) {
+  const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+  const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/${table}?${query}`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}` },
+  })
+  if (!res.ok) throw new Error(`${table}: ${res.status} ${await res.text()}`)
+  return res.json()
+}
 
 const localSource = {
   async load() {
@@ -52,6 +68,7 @@ const localSource = {
 
 const supabaseSource = {
   async list(name) {
+    if (!inAdmin()) return (await restSelect(name, 'select=*&order=order.asc')).map((row) => mapKeys(row, toCamel))
     const supabase = await getClient()
     const { data, error } = await supabase.from(name).select('*').order('order')
     if (error) throw error
@@ -59,6 +76,7 @@ const supabaseSource = {
   },
 
   async getProfile() {
+    if (!inAdmin()) return (await restSelect('profile', 'select=data&limit=1'))[0]?.data ?? null
     const supabase = await getClient()
     const { data, error } = await supabase.from('profile').select('data').maybeSingle()
     if (error) throw error

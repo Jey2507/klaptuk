@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { isSupabaseConfigured } from '@/shared/lib/supabase-config'
 import { Scrap } from '@/shared/ui/Scrap'
+import { useSeo } from '@/shared/lib/useSeo'
 import { useAuth, useSignIn } from '@/features/auth/hooks'
 
 const inputClass =
   'w-full rounded-sm border border-ink-700 bg-ink-950 px-3 py-2 text-sm text-bone placeholder:text-muted/60 transition-colors focus:border-gold-400/70 focus:outline-none'
 
 export default function AdminLoginPage() {
+  useSeo({ title: 'Вхід · Клаптик', noindex: true })
   return (
     <div className="grid min-h-dvh place-items-center p-6">
       <Scrap seed="login" tone="dark" edges={['top', 'right', 'bottom', 'left']} className="w-full max-w-sm" innerClassName="flex flex-col gap-5 px-8 py-10">

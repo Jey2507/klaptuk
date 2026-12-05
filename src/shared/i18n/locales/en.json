@@ -158,5 +158,11 @@
     "leadRoles_other": "lead roles",
     "characters_one": "voiced character",
     "characters_other": "voiced characters"
+  },
+  "seo": {
+    "title": "Klaptuk · voice actor, translator, poster designer",
+    "description": "Klaptuk (Shøsetsuma): voicing anime, films and series in Ukrainian since 2020. Clan Kaizoku, Tortuga, Cat&Owl. Voice samples, dubbed projects and posters.",
+    "page": "{{title}} · Klaptuk",
+    "notFound": "Page not found · Klaptuk"
   }
 }

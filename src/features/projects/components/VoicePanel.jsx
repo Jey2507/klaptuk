@@ -57,7 +57,7 @@ export function VoicePanel({ projects, teams, onCollapse }) {
             {groups.map(([year, items]) => (
               <div key={year} className="grid gap-2 md:grid-cols-[5rem_1fr] md:gap-8">
                 <h3 className="text-2xl font-bold text-gold-400 tabular-nums md:sticky md:top-24 md:self-start md:pt-6">{year}</h3>
-                <ul className="rounded-lg border border-ink-700 bg-ink-900 px-4 sm:px-6">
+                <ul className="surface rounded-lg border border-ink-700 bg-ink-900 px-4 sm:px-6">
                   {items.map((project) => (
                     <ProjectRow key={project.id} project={project} teamsById={teamsById} />
                   ))}

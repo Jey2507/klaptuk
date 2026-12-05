@@ -28,7 +28,7 @@ export function ClanSection({ clan, teams = [], projects = [], posters = [] }) {
   if (!main) return null
 
   return (
-    <Section id="clan">
+    <Section id="clan" glow={{ tint: 'blue', side: 'left' }}>
       <SectionHeading eyebrow={t('clan.eyebrow')} title={pick(clan.title)} />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
@@ -42,7 +42,7 @@ export function ClanSection({ clan, teams = [], projects = [], posters = [] }) {
         </div>
 
         {/* Klaptuk's own part in the clan (not the site-wide totals, those are in the hero) and the newest covers. */}
-        <div className="flex flex-col gap-6 self-start rounded-lg border border-ink-700 bg-ink-900 p-6 sm:p-8">
+        <div className="surface flex flex-col gap-6 self-start rounded-lg border border-ink-700 bg-ink-900 p-6 sm:p-8">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
             {main.since && <Stat value={main.since} label={t('clan.since')} />}
             {stats.characters > 0 && <Stat value={stats.characters} label={t('clan.characters', { count: stats.characters })} />}
@@ -98,7 +98,7 @@ function ClanTeamRow({ team }) {
 
   return (
     // Half of the section: name on top, then buttons with "see the work" on the right, aligned at the bottom.
-    <div className="flex h-full flex-col gap-5 rounded-lg border border-ink-700 bg-ink-900 p-5 sm:p-6">
+    <div className="surface flex h-full flex-col gap-5 rounded-lg border border-ink-700 bg-ink-900 p-5 sm:p-6">
       <div className="flex items-center gap-4">
         <TeamLogo team={team} name={name} className="size-14 text-xl" />
         <div className="min-w-0">

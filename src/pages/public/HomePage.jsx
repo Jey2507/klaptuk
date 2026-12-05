@@ -10,6 +10,8 @@ import { TeamsSection } from '@/features/profile/components/TeamsSection'
 import { useProfile, useTeams } from '@/features/profile/hooks'
 import { FeaturedCharacters } from '@/features/projects/components/FeaturedCharacters'
 import { useProjects } from '@/features/projects/hooks'
+import { useTranslation } from 'react-i18next'
+import { useSeo } from '@/shared/lib/useSeo'
 import { PageLoader } from '@/shared/ui/PageLoader'
 import { WorksSection } from './sections/WorksSection'
 
@@ -24,6 +26,8 @@ function voiceYears(projects) {
 
 /** The whole public site is this one page; the header links to its sections. */
 export default function HomePage() {
+  const { t } = useTranslation()
+  useSeo({ title: t('seo.title'), description: t('seo.description') })
   const location = useLocation()
   const { data: profile } = useProfile()
   const { data: projects } = useProjects()

@@ -28,7 +28,7 @@ export function ShowreelSection({ videos = [] }) {
   }
 
   return (
-    <Section id="showreel">
+    <Section id="showreel" glow={{ tint: 'gold', side: 'right' }}>
       <SectionHeading eyebrow={t('showreel.eyebrow')} title={t('showreel.title')} description={t('showreel.description')} />
 
       <div className={cn('mt-12 grid grid-cols-[minmax(0,1fr)] gap-6', videos.length > 1 && 'lg:grid-cols-[minmax(0,1fr)_20rem]')}>

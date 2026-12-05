@@ -102,7 +102,7 @@ The public site is ONE page (`HomePage`) with anchored sections, in order:
 hero (`#top`), `#about` (bio as a taped note with a signature), `#showreel`, `#clan`, `#works`, `#teams`, `#contacts`.
 `#clan` (`ClanSection`) = profile `clan { title, teamIds }` (Kaizoku + Tortuga): first team's `description` is its quote,
 `story` is Klaptuk's part. `#teams` ("Поза Кланом") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube),
-newest first, all chapters open at once, year sticky on the left. Eyebrows match the nav item names (Клан, Команди). Voice filters list only teams that have projects.
+newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Клан, Команди). Voice filters list only teams that have projects.
 `#works` (`pages/public/sections/WorksSection.jsx`) holds two big tab buttons, left "Озвучення" and right
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
 open the right tab. Scroll spy highlights the current nav item. Old URLs /about, /voice, /posters redirect.
@@ -128,6 +128,10 @@ Easing token `--ease-soft`; `prefers-reduced-motion` disables it all (index.css)
 - `<Scrap>` (torn paper) is the signature accent: bio, poster tiles, character photos, header mark, 404.
   Avoid big tilted text-scrap collages (rejected as noisy). Use `shadow={false}` for tiny scraps in tight spots.
 - External links are always visible buttons (`<LinkButton>`, icon + service name), never small text links.
+- Depth, kept quiet: public cards add the `surface` utility (lit top edge + soft shadow). Sections are divided by a
+  hairline that fades at the edges (`Section`). `Section glow={{ tint, side, grid }}` adds a faint hero-like glow;
+  only on #showreel (gold), #clan (blue) and #contacts (blue halo centered behind the card). Do not add it to every section.
+  Contact buttons tint icon and hover border with the platform color (`--color-telegram`, `--color-youtube`).
 - Cards: `rounded-lg border-ink-700 bg-ink-900`. Voice work = rows with cover, info, links, and on the right
   "Озвучені персонажі" scraps (photo or first letter). Character names appear ONLY there, never duplicated as text.
 - Sticky elements need ancestors without `overflow: hidden`: `AnimatedHeight` uses `overflow-clip` for that reason.
@@ -141,6 +145,11 @@ Easing token `--ease-soft`; `prefers-reduced-motion` disables it all (index.css)
    the owner edits them by hand in Supabase (Table Editor: `profile.data`, `teams`). Custom pages (block editor) are
    not needed for now: the public route and `/admin/pages` stay, but the admin nav item is hidden.
 4. Upload Klaptuk's poster files, fill missing English titles and covers (Tortuga films have none yet).
-5. SEO: per-page titles/meta, OG image, sitemap. Deploy (Vercel or Netlify, SPA fallback to index.html).
+5. ~~SEO and deploy~~ (done): `useSeo` sets title/description/robots per page and language, static OG tags,
+   JSON-LD and `public/og.png` (1200x630) in index.html. `vite.config.js` fills `%SITE_URL%` and emits robots.txt and
+   sitemap.xml from `SITE_URL` or Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Deployed on Vercel from `main`.
+   Public pages read Supabase via plain PostgREST `fetch` (content-source.js); the supabase-js client loads only in /admin.
 6. Custom domain (last step): DNS records at the registrar, HTTPS on the host, then put the final URL into
-   Supabase Auth (Site URL + redirect URLs), canonical/OG URLs and the sitemap.
+   Supabase Auth (Site URL + redirect URLs) and `SITE_URL` in Vercel env (canonical/OG URLs and the sitemap follow),
+   redirect the old *.vercel.app domain. Then Google Search Console: verify the domain, submit `/sitemap.xml`.
+   Ask Klaptuk to link the site from his Telegram, YouTube and Wikipedia pages (links matter more than tags).

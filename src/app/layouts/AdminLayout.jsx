@@ -3,6 +3,7 @@ import { isSupabaseConfigured } from '@/shared/lib/supabase-config'
 import { cn } from '@/shared/lib/cn'
 import { useAuth, useSignOut } from '@/features/auth/hooks'
 import { LoaderTrack } from '@/shared/ui/Loader'
+import { useSeo } from '@/shared/lib/useSeo'
 
 // The admin is for Klaptuk only, so its UI is Ukrainian-only on purpose.
 const NAV = [
@@ -14,6 +15,7 @@ const NAV = [
 ]
 
 export function AdminLayout() {
+  useSeo({ title: 'Адмінка · Клаптик', noindex: true })
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
       <NavigationProgress />

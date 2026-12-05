@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
+import { useSeo } from '@/shared/lib/useSeo'
 import { ButtonLink } from '@/shared/ui/ButtonLink'
 import { Container } from '@/shared/ui/Container'
 import { Scrap } from '@/shared/ui/Scrap'
 
 export default function NotFoundPage() {
   const { t } = useTranslation()
+  useSeo({ title: t('seo.notFound'), noindex: true })
   return (
     <Container className="grid place-items-center py-32">
       <Scrap seed="404" tone="light" edges={['top', 'right', 'bottom', 'left']} innerClassName="px-12 py-10 text-center">
