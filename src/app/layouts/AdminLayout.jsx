@@ -44,7 +44,7 @@ export function AdminLayout() {
         </div>
       </aside>
 
-      <main className="flex-1 overflow-x-auto p-6 md:p-10">
+      <main className="min-w-0 flex-1 p-6 md:p-10">
         {!isSupabaseConfigured && (
           <div className="mb-8 rounded-sm border border-gold-500/40 bg-gold-400/10 px-4 py-3 text-sm text-gold-200">
             Демо-режим: дані беруться з <code>src/content/*.json</code>, редагування увімкнеться після підключення Supabase.
