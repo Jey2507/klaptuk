@@ -30,6 +30,7 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('./layouts/AdminLayout')).AdminLayout }),
             children: [
               { index: true, lazy: admin(() => import('@/pages/admin/AdminDashboardPage')) },
+              { path: 'hero', lazy: admin(() => import('@/pages/admin/AdminHeroPage')) },
               { path: 'showreel', lazy: admin(() => import('@/pages/admin/AdminShowreelPage')) },
               { path: 'projects', lazy: admin(() => import('@/pages/admin/AdminProjectsPage')) },
               { path: 'projects/:id', lazy: admin(() => import('@/pages/admin/AdminProjectEditPage')) },

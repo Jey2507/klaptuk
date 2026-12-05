@@ -3,23 +3,25 @@ import { cn } from '@/shared/lib/cn'
 
 /**
  * Hero visual: portraits of popular characters Klaptuk voiced.
- * Which ones is set in profile.json `heroCharacters` ({ projectId, character }).
+ * Which ones is set in profile `heroCharacters` ({ projectId, character, image? }), edited in /admin/hero.
+ * `image.url` is an optional hero-only photo; otherwise the role photo is used.
  */
 export function FeaturedCharacters({ picks, projects }) {
   const { pick } = useLocalized()
 
   const items = picks
-    .map(({ projectId, character }) => {
+    .map(({ projectId, character, image }) => {
       const project = projects.find((p) => p.id === projectId)
       const role = project?.roles.find((r) => r.name.uk === character)
-      return role?.image ? { project, role } : null
+      const src = image?.url ?? role?.image
+      return role && src ? { project, role, src } : null
     })
     .filter(Boolean)
     .slice(0, 6)
 
   return (
     <ul className="grid w-full max-w-md grid-cols-3 gap-3 sm:gap-4">
-      {items.map(({ project, role }, i) => (
+      {items.map(({ project, role, src }, i) => (
         <li
           key={`${project.id}-${role.name.uk}`}
           className={cn('animate-fade-up', i % 3 === 1 && 'mt-6')}
@@ -27,7 +29,7 @@ export function FeaturedCharacters({ picks, projects }) {
         >
           <figure className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-ink-700 bg-ink-800 shadow-lg shadow-black/40">
             <img
-              src={role.image}
+              src={src}
               alt={pick(role.name)}
               className="size-full object-cover object-top transition-transform duration-500 ease-(--ease-soft) group-hover:scale-105"
             />

@@ -37,6 +37,71 @@ export function Checkbox({ label, checked, onChange }) {
   )
 }
 
+/** Search box for admin lists: icon on the left, clear button on the right. */
+export function SearchInput({ value, onChange, placeholder, className }) {
+  return (
+    <div className={cn('relative w-full', className)}>
+      <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted/70" />
+      <input
+        type="text"
+        role="searchbox"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === 'Escape' && onChange('')}
+        placeholder={placeholder}
+        className={cn(inputClass, 'pr-10 pl-9')}
+      />
+      {value && (
+        <button
+          type="button"
+          aria-label="Очистити"
+          title="Очистити"
+          onClick={() => onChange('')}
+          className="absolute top-1/2 right-1.5 grid size-7 -translate-y-1/2 animate-fade-in place-items-center rounded-sm text-muted transition-colors hover:bg-ink-800 hover:text-bone"
+        >
+          <Icon name="close" className="size-4" />
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** Segmented control: one of a few options, each with an optional count. */
+export function Segmented({ options, value, onChange, label }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="inline-flex h-10 shrink-0 rounded-md border border-ink-700 bg-ink-950 p-1">
+      {options.map((o) => {
+        const active = o.value === value
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => onChange(o.value)}
+            className={cn(
+              'inline-flex items-center gap-2 rounded-sm px-3 text-sm font-medium whitespace-nowrap transition-colors duration-200',
+              active ? 'bg-ink-800 text-bone' : 'text-muted hover:text-bone',
+            )}
+          >
+            {o.label}
+            {o.count != null && (
+              <span
+                className={cn(
+                  'rounded-full px-1.5 text-[0.7rem] font-bold tabular-nums transition-colors duration-200',
+                  active ? 'bg-gold-400/15 text-gold-300' : 'bg-ink-800 text-muted',
+                )}
+              >
+                {o.count}
+              </span>
+            )}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 /** On/off pill, for picking several options (teams). */
 export function ToggleChip({ label, checked, onChange }) {
   return (

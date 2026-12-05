@@ -71,7 +71,9 @@ Data model notes:
   `scripts/fetch-media.mjs` (AniList for anime, en.wikipedia page image for films), hotlinked for now.
   Klaptuk must be able to replace/add both in the admin (upload to Storage). Script order:
   `import-wiki.mjs` (overwrites projects.json!) then `fetch-media.mjs`, then `fetch-posters.mjs`.
-- Profile `heroCharacters[{ projectId, character }]` picks the portraits in the hero (role must have `image`).
+- Profile `heroCharacters[{ projectId, character, image? }]` picks the portraits in the hero (max 6), edited in
+  `/admin/hero`. `image { url, path }` is an optional hero-only photo (Storage `hero/`), otherwise the role photo is used.
+  The link is by the role's Ukrainian name, so renaming a role unlinks it (the project editor warns about that).
 - Poster: `count` = number of versions, `images[]` empty until uploaded via admin, `projectId` links to a project.
   `original { url, source, ref }` = the original title poster, shown ONLY in the poster modal next to Klaptuk's
   version (desktop: side by side, original left; mobile: flip card, Klaptuk front, original back). The tile in
@@ -128,8 +130,9 @@ Easing token `--ease-soft`; `prefers-reduced-motion` disables it all (index.css)
 
 1. ~~Supabase: project + env, migrations, seed, `content-source.js`~~ (done).
 2. ~~Auth: login page, real `RequireAdmin`~~ (done).
-3. Admin CRUD: projects (roles editor with character photo upload, cover upload), posters (image upload to
-   `media` bucket), hero characters, pages (block editor), profile/teams. Invalidate TanStack queries after mutations.
+3. Admin CRUD: ~~projects, posters, hero portraits~~ (done). Profile texts and teams get NO admin UI on purpose:
+   the owner edits them by hand in Supabase (Table Editor: `profile.data`, `teams`). Custom pages (block editor) are
+   not needed for now: the public route and `/admin/pages` stay, but the admin nav item is hidden.
 4. Upload Klaptuk's poster files, fill missing English titles and covers (Tortuga films have none yet).
 5. SEO: per-page titles/meta, OG image, sitemap. Deploy (Vercel or Netlify, SPA fallback to index.html).
 6. Custom domain (last step): DNS records at the registrar, HTTPS on the host, then put the final URL into

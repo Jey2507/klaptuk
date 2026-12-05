@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { useProfile, useUpdateProfile } from '@/features/profile/hooks'
 import { parseYouTubeId, youtubeThumb, youtubeWatchUrl } from '@/features/profile/lib/youtube'
 import { cn } from '@/shared/lib/cn'
+import { Field, FormSection, LeaveDialog, SaveBar } from './components/form'
+import { IconButton } from './components/media'
+import { errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
+import { useUnsavedGuard } from './components/useUnsavedGuard'
 
 /** Form state uses plain strings; `toVideo` turns them back into the stored shape. */
 const toDraft = (v) => ({
@@ -18,9 +22,6 @@ const toVideo = (d) => {
   return video
 }
 
-const inputClass =
-  'w-full rounded-sm border border-ink-700 bg-ink-950 px-3 py-2 text-sm text-bone placeholder:text-muted/60 transition-colors focus:border-gold-400/70 focus:outline-none'
-
 export default function AdminShowreelPage() {
   const { data: profile } = useProfile()
   // Lives here, not in the editor: the editor remounts after a save and the status must survive that.
@@ -36,7 +37,8 @@ function ShowreelEditor({ saved, update }) {
   const [linkError, setLinkError] = useState(null)
 
   const videos = items.map(toVideo)
-  const dirty = JSON.stringify(videos) !== JSON.stringify(saved)
+  // Compare in the same shape: Postgres jsonb returns object keys in its own order, so raw `saved` never matches.
+  const dirty = JSON.stringify(videos) !== JSON.stringify(saved.map(toDraft).map(toVideo))
   const invalid = items.some((d) => !d.titleUk.trim())
 
   const add = (e) => {
@@ -58,20 +60,21 @@ function ShowreelEditor({ saved, update }) {
       return next
     })
 
-  return (
-    <div className="max-w-4xl">
-      <h1 className="font-display text-2xl font-semibold">Відео</h1>
-      <p className="mt-2 text-sm text-muted">
-        Плеєр на головній одразу під шапкою. Перше відео у списку відкривається першим, решта йдуть у плейлист.
-      </p>
+  const { blocker } = useUnsavedGuard(dirty)
 
-      <form onSubmit={add} className="mt-8 rounded-sm border border-ink-700 bg-ink-900 p-5">
-        <label htmlFor="yt-link" className="text-sm font-semibold">
-          Додати відео
-        </label>
-        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+  return (
+    <div className="flex w-full flex-col gap-6">
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-3xl font-semibold">Відео</h1>
+        <p className="text-sm text-muted">
+          Плеєр на головній одразу під шапкою. Перше відео у списку відкривається першим, решта йдуть у плейлист.
+        </p>
+      </header>
+
+      <FormSection title="Додати відео" description="Вставте посилання на відео з YouTube.">
+        <form onSubmit={add} className="flex flex-col gap-3 sm:flex-row">
           <input
-            id="yt-link"
+            aria-label="Посилання на YouTube"
             value={link}
             onChange={(e) => {
               setLink(e.target.value)
@@ -80,112 +83,94 @@ function ShowreelEditor({ saved, update }) {
             placeholder="https://www.youtube.com/watch?v=... або https://youtu.be/..."
             className={inputClass}
           />
-          <button
-            type="submit"
-            disabled={!link.trim()}
-            className="shrink-0 rounded-sm bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 transition-opacity hover:opacity-90 disabled:opacity-40"
-          >
+          <button type="submit" disabled={!link.trim()} className={cn(primaryButton, 'shrink-0')}>
             Додати
           </button>
-        </div>
-        {linkError && <p className="mt-2 text-sm text-red-300">{linkError}</p>}
-      </form>
+        </form>
+        {linkError && <p className="text-sm text-red-300">{linkError}</p>}
+      </FormSection>
 
       {items.length === 0 ? (
-        <p className="mt-8 text-sm text-muted">Список порожній, блок з відео на сайті сховано.</p>
+        <p className="text-sm text-muted">Список порожній, блок з відео на сайті сховано.</p>
       ) : (
-        <ol className="mt-8 flex flex-col gap-4">
+        <ol className="grid gap-4 2xl:grid-cols-2">
           {items.map((d, i) => (
-            <li key={d.youtubeId} className="animate-fade-up rounded-sm border border-ink-700 bg-ink-900 p-4">
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <a
-                  href={youtubeWatchUrl(d.youtubeId)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="relative block shrink-0 sm:w-48"
-                  title="Відкрити на YouTube"
-                >
-                  <img src={youtubeThumb(d.youtubeId)} alt="" className="aspect-video w-full rounded-sm object-cover" />
-                  {i === 0 && (
-                    <span className="absolute top-1.5 left-1.5 rounded-sm bg-gold-400 px-1.5 py-0.5 text-xs font-semibold text-ink-950">
-                      Головне
-                    </span>
-                  )}
-                </a>
+            <li
+              key={d.youtubeId}
+              className="grid animate-fade-up gap-5 rounded-xl border border-ink-700 bg-ink-900 p-5 md:grid-cols-[16rem_minmax(0,1fr)_auto]"
+            >
+              <a
+                href={youtubeWatchUrl(d.youtubeId)}
+                target="_blank"
+                rel="noreferrer"
+                className="relative block self-start overflow-hidden rounded-md border border-ink-700"
+                title="Відкрити на YouTube"
+              >
+                <img src={youtubeThumb(d.youtubeId)} alt="" className="aspect-video w-full object-cover" />
+                <span className="absolute top-2 left-2 rounded-full bg-ink-950/85 px-2 py-0.5 text-[0.7rem] font-bold text-bone">
+                  {i === 0 ? <span className="text-gold-400">Головне</span> : `#${i + 1}`}
+                </span>
+              </a>
 
-                <div className="grid flex-1 gap-3 sm:grid-cols-2">
-                  <Field label="Назва (UA) *" value={d.titleUk} onChange={(v) => patch(i, 'titleUk', v)} invalid={!d.titleUk.trim()} />
-                  <Field label="Назва (EN)" value={d.titleEn} onChange={(v) => patch(i, 'titleEn', v)} hint="Порожньо = показати українську" />
-                  <Field label="Підпис (UA)" value={d.noteUk} onChange={(v) => patch(i, 'noteUk', v)} hint="Напр. роль чи команда" />
-                  <Field label="Підпис (EN)" value={d.noteEn} onChange={(v) => patch(i, 'noteEn', v)} />
-                </div>
+              <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+                <Field label="Назва українською *">
+                  <input
+                    value={d.titleUk}
+                    onChange={(e) => patch(i, 'titleUk', e.target.value)}
+                    className={cn(inputClass, !d.titleUk.trim() && 'border-red-400/60')}
+                  />
+                </Field>
+                <Field label="Назва англійською" hint="Порожньо = показати українську.">
+                  <input value={d.titleEn} onChange={(e) => patch(i, 'titleEn', e.target.value)} className={inputClass} />
+                </Field>
+                <Field label="Підпис українською" hint="Напр. роль чи команда.">
+                  <input value={d.noteUk} onChange={(e) => patch(i, 'noteUk', e.target.value)} className={inputClass} />
+                </Field>
+                <Field label="Підпис англійською">
+                  <input value={d.noteEn} onChange={(e) => patch(i, 'noteEn', e.target.value)} className={inputClass} />
+                </Field>
+              </div>
 
-                <div className="flex gap-1 sm:flex-col">
-                  <IconButton label="Вище" disabled={i === 0} onClick={() => move(i, -1)}>↑</IconButton>
-                  <IconButton label="Нижче" disabled={i === items.length - 1} onClick={() => move(i, 1)}>↓</IconButton>
-                  <IconButton label="Видалити" onClick={() => remove(i)} danger>✕</IconButton>
-                </div>
+              <div className="flex gap-1 md:flex-col">
+                <IconButton label="Вище" icon="arrowUp" disabled={i === 0} onClick={() => move(i, -1)} />
+                <IconButton
+                  label="Нижче"
+                  icon="arrowUp"
+                  iconClassName="rotate-180"
+                  disabled={i === items.length - 1}
+                  onClick={() => move(i, 1)}
+                />
+                <IconButton label="Прибрати відео" icon="close" danger onClick={() => remove(i)} />
               </div>
             </li>
           ))}
         </ol>
       )}
 
-      <div className="sticky bottom-0 mt-8 flex flex-wrap items-center gap-3 border-t border-ink-700 bg-ink-950/90 py-4 backdrop-blur">
+      <SaveBar>
         <button
           type="button"
           disabled={!dirty || invalid || update.isPending}
           onClick={() => update.mutate({ showreel: videos })}
-          className="rounded-sm bg-gold-400 px-5 py-2 text-sm font-semibold text-ink-950 transition-opacity hover:opacity-90 disabled:opacity-40"
+          className={primaryButton}
         >
-          {update.isPending ? 'Зберігаю...' : 'Зберегти'}
+          {update.isPending ? 'Зберігаємо...' : 'Зберегти'}
         </button>
         <button
           type="button"
-          disabled={!dirty}
+          disabled={!dirty || update.isPending}
           onClick={() => setItems(saved.map(toDraft))}
-          className="rounded-sm border border-ink-700 px-4 py-2 text-sm text-muted transition-colors hover:text-bone disabled:opacity-40"
+          className={secondaryButton}
         >
           Скасувати зміни
         </button>
-        <p className="text-sm text-muted">
-          {invalid
-            ? 'Заповніть українську назву для кожного відео.'
-            : dirty
-              ? 'Є незбережені зміни.'
-              : update.isSuccess
-                ? 'Збережено.'
-                : null}
-        </p>
-      </div>
+        {invalid && <span className="text-sm text-gold-300">Заповніть українську назву для кожного відео.</span>}
+        {!invalid && dirty && <span className="text-sm text-muted">Є незбережені зміни.</span>}
+        {!dirty && update.isSuccess && <span className="text-sm text-gold-300">Збережено</span>}
+        {update.isError && <span className="text-sm text-red-300">Не вдалося зберегти: {errorText(update.error)}</span>}
+      </SaveBar>
+
+      {blocker.state === 'blocked' && <LeaveDialog onStay={() => blocker.reset()} onLeave={() => blocker.proceed()} />}
     </div>
-  )
-}
-
-function Field({ label, value, onChange, hint, invalid }) {
-  return (
-    <label className="flex flex-col gap-1">
-      <span className="text-xs text-muted">{label}</span>
-      <input value={value} onChange={(e) => onChange(e.target.value)} className={cn(inputClass, invalid && 'border-red-400/60')} />
-      {hint && <span className="text-xs text-muted/70">{hint}</span>}
-    </label>
-  )
-}
-
-function IconButton({ label, onClick, disabled, danger, children }) {
-  return (
-    <button
-      type="button"
-      title={label}
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        'grid size-8 place-items-center rounded-sm border border-ink-700 text-sm transition-colors disabled:opacity-30',
-        danger ? 'text-red-300 hover:border-red-400/60' : 'text-muted hover:border-ink-600 hover:text-bone',
-      )}
-    >
-      {children}
-    </button>
   )
 }

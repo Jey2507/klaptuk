@@ -6,10 +6,10 @@ import { useAuth, useSignOut } from '@/features/auth/hooks'
 // The admin is for Klaptuk only, so its UI is Ukrainian-only on purpose.
 const NAV = [
   { to: '/admin', label: 'Огляд', end: true },
+  { to: '/admin/hero', label: 'Головний екран' },
   { to: '/admin/showreel', label: 'Відео' },
   { to: '/admin/projects', label: 'Озвучення' },
   { to: '/admin/posters', label: 'Постери' },
-  { to: '/admin/pages', label: 'Сторінки' },
 ]
 
 export function AdminLayout() {

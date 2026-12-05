@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { useProjects } from '@/features/projects/hooks'
 import { useTeams } from '@/features/profile/hooks'
 import { filterProjects, formatYears, groupByYear } from '@/features/projects/lib/project-utils'
-import { cn } from '@/shared/lib/cn'
 import { Icon } from '@/shared/ui/Icon'
-import { inputClass, primaryButton } from './components/form-styles'
+import { SearchInput, Segmented } from './components/form'
+import { primaryButton } from './components/form-styles'
 
 export default function AdminProjectsPage() {
   const { data: projects = [], isPending } = useProjects()
@@ -29,23 +29,22 @@ export default function AdminProjectsPage() {
         </Link>
       </header>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <input
-          type="search"
+      <div className="flex flex-wrap items-center gap-3">
+        <SearchInput
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={setQuery}
           placeholder="Пошук за назвою або персонажем"
-          className={cn(inputClass, 'max-w-sm')}
+          className="max-w-sm"
         />
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
-          <input
-            type="checkbox"
-            checked={onlyIncomplete}
-            onChange={(e) => setOnlyIncomplete(e.target.checked)}
-            className="size-4 accent-gold-400"
-          />
-          Лише незаповнені ({projects.filter(incomplete).length})
-        </label>
+        <Segmented
+          label="Фільтр"
+          value={onlyIncomplete ? 'incomplete' : 'all'}
+          onChange={(v) => setOnlyIncomplete(v === 'incomplete')}
+          options={[
+            { value: 'all', label: 'Усі', count: projects.length },
+            { value: 'incomplete', label: 'Незаповнені', count: projects.filter(incomplete).length },
+          ]}
+        />
       </div>
 
       {isPending && <p className="text-sm text-muted">Завантаження...</p>}

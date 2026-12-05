@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { usePosters, useReorderPosters } from '@/features/posters/hooks'
 import { cn } from '@/shared/lib/cn'
 import { Icon } from '@/shared/ui/Icon'
-import { errorText, inputClass, primaryButton } from './components/form-styles'
+import { SearchInput } from './components/form'
+import { errorText, primaryButton } from './components/form-styles'
 
 export default function AdminPostersPage() {
   const { data: posters = [], isPending } = usePosters()
@@ -42,13 +43,7 @@ export default function AdminPostersPage() {
         </Link>
       </header>
 
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Пошук за назвою"
-        className={cn(inputClass, 'max-w-sm')}
-      />
+      <SearchInput value={query} onChange={setQuery} placeholder="Пошук за назвою" className="max-w-sm" />
 
       {reorder.isError && <p className="text-sm text-red-300">Не вдалося змінити порядок: {errorText(reorder.error)}</p>}
 
