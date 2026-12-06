@@ -266,7 +266,7 @@ function ProjectEditor({ project, projects }) {
             </FieldGroup>
 
             <div className="grid gap-5 lg:grid-cols-2">
-              <Field label="Примітка українською" hint="Напр. «Також переклад» або «Переклад 1-7 серій».">
+              <Field label="Примітка українською" hint="Напр. «Переклад Клаптика» або «Переклад Клаптика (1-7 серії)».">
                 <input value={draft.notesUk} onChange={(e) => set('notesUk', e.target.value)} className={inputClass} />
               </Field>
               <Field label="Примітка англійською">

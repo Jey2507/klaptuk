@@ -211,7 +211,7 @@ export function ImageViewer({ src, alt, onClose }) {
       </div>
 
       {!zoomed && (
-        <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink-950/80 px-3 py-1.5 text-center text-xs whitespace-nowrap text-bone/80 backdrop-blur-sm">
+        <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink-950/80 px-3 py-1.5 text-center text-xs whitespace-nowrap text-bone/80 backdrop-blur-sm [@media(pointer:coarse)]:hidden">
           {t('viewer.hint')}
         </p>
       )}

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useLocalized } from '@/shared/i18n/useLocalized'
@@ -11,6 +11,8 @@ import { ExternalLinks } from './ExternalLinks'
 import { LegalNote } from './LegalNote'
 import { TeamLogo } from './TeamLogo'
 import { Img } from '@/shared/ui/Img'
+import { Reveal } from '@/shared/ui/Reveal'
+import { InlineText } from '@/shared/ui/InlineText'
 
 /**
  * "Beyond the clan": every team except the ones in #clan plus Klaptuk's own YouTube activity
@@ -66,16 +68,46 @@ export function TeamsSection({ teams, projects = [], posters = [], excludeIds = 
         className="relative mt-12 flex flex-col gap-10 before:absolute before:top-5 before:bottom-0 before:left-[5px] before:hidden before:w-px lg:before:block before:bg-linear-to-b before:from-ink-600 before:via-ink-700 before:to-transparent lg:gap-14"
       >
         {chapters.map((chapter) => (
-          <li key={chapter.id} className="group relative lg:pl-10">
-            <span
-              aria-hidden="true"
-              className="absolute top-10 left-0 hidden size-[11px] rounded-full border-2 border-ink-500 bg-ink-950 transition-all duration-300 group-hover:border-gold-400 group-hover:bg-gold-400 group-hover:shadow-[0_0_0_5px_rgb(242_201_76/0.15)] lg:block"
-            />
-            <ChapterPanel chapter={chapter} />
-          </li>
+          <TimelineItem key={chapter.id}>
+            <Reveal variant="right">
+              <ChapterPanel chapter={chapter} />
+            </Reveal>
+          </TimelineItem>
         ))}
       </ol>
     </Section>
+  )
+}
+
+/** A chapter on the spine; its dot lights up gold while the card crosses the middle of the viewport. */
+function TimelineItem({ children }) {
+  const ref = useRef(null)
+  const [lit, setLit] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    // A thin band around the screen's center line: the card is "lit" while it overlaps it.
+    const observer = new IntersectionObserver(([entry]) => setLit(entry.isIntersecting), {
+      rootMargin: '-45% 0px -45% 0px',
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <li ref={ref} className="relative lg:pl-10">
+      <span
+        aria-hidden="true"
+        className={cn(
+          'absolute top-10 left-0 hidden size-[11px] rounded-full border-2 transition-all duration-500 ease-(--ease-soft) lg:block',
+          lit
+            ? 'border-gold-400 bg-gold-400 shadow-[0_0_0_5px_rgb(242_201_76/0.15)]'
+            : 'border-ink-500 bg-ink-950',
+        )}
+      />
+      {children}
+    </li>
   )
 }
 
@@ -127,7 +159,7 @@ function ChapterPanel({ chapter }) {
           {pick(chapter.quote)}
         </blockquote>
       )}
-      {chapter.text && <p className="relative text-[0.95rem] leading-relaxed text-pretty text-bone/80">{pick(chapter.text)}</p>}
+      {chapter.text && <p className="relative text-[0.95rem] leading-relaxed text-pretty text-bone/80"><InlineText text={pick(chapter.text)} /></p>}
 
       {stats && (stats.projects > 0 || stats.posters > 0) && (
         <div className="relative flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-ink-700 pt-5">

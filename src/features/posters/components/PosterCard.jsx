@@ -11,6 +11,8 @@ import { Img } from '@/shared/ui/Img'
  * the scrap shows a typographic placeholder: title first, a big faint initial
  * so neighbouring tiles look different, and the format in small print.
  * Click opens an enlarged view with details (assist, commission, versions).
+ * Every tile is the same 2:3 box (Klaptuk's call: an even grid), the image fills it from the center.
+ * Only the tile is cropped: the modal and the fullscreen viewer show the whole original.
  */
 export function PosterCard({ poster }) {
   const { t } = useTranslation()
@@ -35,13 +37,13 @@ export function PosterCard({ poster }) {
           edges={['top', 'right', 'bottom', 'left']}
           depth={5}
           className={cn(
-            !image && 'aspect-[2/3]',
+            'aspect-[2/3]',
             'transition-transform duration-300 ease-(--ease-soft) group-hover:-translate-y-1.5',
           )}
           innerClassName={cn('relative overflow-hidden', !image && 'flex flex-col justify-between p-4 sm:p-5')}
         >
           {image ? (
-            <Img src={image.url} alt={pick(image.alt) || title} loading="lazy" className="block h-auto w-full" loadingClassName="aspect-[2/3]" />
+            <Img src={image.url} alt={pick(image.alt) || title} loading="lazy" className="block size-full object-cover object-center" />
           ) : (
             <>
               <span

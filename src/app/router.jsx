@@ -15,7 +15,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       // Old multi-page URLs now point at sections of the one-page site.
-      ...['about', 'voice', 'posters'].map((id) => ({ path: id, element: <Navigate to={`/#${id}`} replace /> })),
+      ...['voice', 'posters'].map((id) => ({ path: id, element: <Navigate to={`/#${id}`} replace /> })),
+      { path: 'about', element: <Navigate to="/" replace /> },
       { path: 'p/:slug', element: <CustomPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

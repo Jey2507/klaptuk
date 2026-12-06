@@ -1,3 +1,5 @@
+import { matchesTypes } from '@/shared/lib/type-groups'
+
 /** "2024", "2024–2025" or "2023 – present". */
 export function formatYears({ yearFrom, yearTo }, ongoingLabel) {
   if (yearTo === null) return `${yearFrom} – ${ongoingLabel}`
@@ -12,11 +14,12 @@ export function signatureRole(project) {
 
 const text = (field) => [field?.uk, field?.en].filter(Boolean).join(' ').toLowerCase()
 
-export function filterProjects(projects, { query = '', team = '', type = '', leadOnly = false }) {
+/** `types`: the item types of the active format group (see shared/lib/type-groups), null = any format. */
+export function filterProjects(projects, { query = '', team = '', types = null, leadOnly = false }) {
   const q = query.trim().toLowerCase()
   return projects.filter((p) => {
     if (team && !p.teams.includes(team)) return false
-    if (type && p.type !== type) return false
+    if (!matchesTypes(p, types)) return false
     if (leadOnly && !p.roles.some((r) => r.lead)) return false
     if (q) {
       const haystack = [text(p.title), ...p.roles.map((r) => text(r.name))].join(' ')

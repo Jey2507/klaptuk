@@ -22,9 +22,9 @@ const SHEET_STYLE = { '--sheet-full': toPolygon(2, 3), '--sheet-torn': toPolygon
  * The handwritten "Клаптик" paper from Klaptuk's logo (cut out of the flag),
  * laid on a second, darker torn scrap. Used as the big name in the hero.
  *
- * At rest it looks like a whole, straight-edged sheet: a rectangle of the same paper under
+ * At rest it looks like a whole, straight-edged, level sheet: a rectangle of the same paper under
  * the logo fills its torn gaps. On hover that rectangle's clip-path shrinks to the logo's own
- * outline, so the sheet "tears" into the real scrap.
+ * outline, so the sheet "tears" into the real scrap, and the sheet tilts.
  */
 export function BrandMark({ size = 'md', className, alt = 'Клаптик' }) {
   const s = SIZES[size]
@@ -41,7 +41,7 @@ export function BrandMark({ size = 'md', className, alt = 'Клаптик' }) {
         className={cn('absolute! opacity-80', s.back)}
       />
       <span
-        className="group relative inline-block rotate-3 drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-(--ease-soft) hover:rotate-0"
+        className="group relative inline-block rotate-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-(--ease-soft) hover:rotate-3"
         style={SHEET_STYLE}
       >
         <span

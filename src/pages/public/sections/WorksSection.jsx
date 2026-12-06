@@ -4,16 +4,18 @@ import { PostersPanel } from '@/features/posters/components/PostersPanel'
 import { countPosterImages } from '@/features/posters/hooks'
 import { VoicePanel } from '@/features/projects/components/VoicePanel'
 import { cn } from '@/shared/lib/cn'
+import { scrollToTarget } from '@/shared/lib/smooth-scroll'
 import { useHashTab } from '@/shared/lib/useHashTab'
 import { AnimatedHeight } from '@/shared/ui/AnimatedHeight'
 import { Icon } from '@/shared/ui/Icon'
+import { Reveal } from '@/shared/ui/Reveal'
 import { Section } from '@/shared/ui/Section'
 import { SectionHeading } from '@/shared/ui/SectionHeading'
 
 /** Tab ids double as URL hashes, so /#voice and /#posters open the right tab. */
 const WORK_TABS = ['voice', 'posters']
 
-const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
+const scrollToWorks = () => scrollToTarget(document.getElementById('works'))
 
 /**
  * Voice work and posters share one section: two big switches (left/right)
@@ -37,11 +39,12 @@ export function WorksSection({ projects, posters, teams }) {
       <SectionHeading eyebrow={t('works.eyebrow')} title={t('works.title')} />
 
       <div role="tablist" className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
-        {tabs.map((item) => {
+        {tabs.map((item, i) => {
           const active = tab === item.id
           return (
+            // The two switches come in from their own sides.
+            <Reveal key={item.id} variant={i === 0 ? 'left' : 'right'} className="grid">
             <button
-              key={item.id}
               type="button"
               role="tab"
               aria-selected={active}
@@ -71,6 +74,7 @@ export function WorksSection({ projects, posters, teams }) {
                 <span className="block text-sm text-muted">{item.caption}</span>
               </span>
             </button>
+            </Reveal>
           )
         })}
       </div>

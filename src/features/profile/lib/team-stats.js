@@ -12,7 +12,6 @@ export function workStats(teamIds, projects, posters, coverCount = COVER_COUNT) 
   return {
     projects: groupProjects.length,
     characters: groupProjects.reduce((sum, p) => sum + (p.roles?.length ?? 0), 0),
-    leadRoles: groupProjects.reduce((sum, p) => sum + (p.roles ?? []).filter((r) => r.lead).length, 0),
     covers: groupProjects
       .filter((p) => p.cover?.url)
       .sort((a, b) => b.yearFrom - a.yearFrom || (a.order ?? 0) - (b.order ?? 0))

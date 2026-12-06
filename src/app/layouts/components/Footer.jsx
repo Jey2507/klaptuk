@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { scrollToTarget } from '@/shared/lib/smooth-scroll'
 import { Container } from '@/shared/ui/Container'
 import { Icon } from '@/shared/ui/Icon'
 
@@ -7,7 +8,7 @@ const WIKI_URL = 'https://uk.wikipedia.org/wiki/Користувач:Klaptuk'
 /** Copyright with the legal note in small print under it, and a back-to-top button (the page is long). */
 export function Footer() {
   const { t } = useTranslation()
-  const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const toTop = () => scrollToTarget(0)
 
   return (
     <footer className="border-t border-ink-700">

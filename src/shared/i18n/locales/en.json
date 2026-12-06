@@ -1,7 +1,6 @@
 {
   "nav": {
-    "showreel": "Showreel",
-    "about": "About",
+    "showreel": "Voice",
     "voice": "Voice work",
     "posters": "Posters",
     "teams": "Teams",
@@ -9,7 +8,7 @@
     "menu": "Menu",
     "close": "Close",
     "home": "Back home",
-    "clan": "Clan"
+    "clan": "Clan Kaizoku"
   },
   "lang": {
     "switch": "Language",
@@ -20,33 +19,19 @@
     "role": "Voice actor · translator · poster designer",
     "ctaContact": "Get in touch",
     "logoAlt": "Klaptuk logo",
-    "ctaListen": "Hear my voice",
-    "stats": {
-      "projects_one": "voiced project",
-      "projects_other": "voiced projects",
-      "posters_one": "poster",
-      "posters_other": "posters",
-      "years_one": "year of voice acting",
-      "years_other": "years of voice acting"
-    }
+    "ctaListen": "Hear my voice"
   },
   "showreel": {
-    "eyebrow": "Voice samples",
+    "eyebrow": "Voice",
     "title": "Hear how it sounds",
     "description": "Dubbing, narration and translations: a few of the best pieces.",
     "play": "Play"
-  },
-  "about": {
-    "eyebrow": "About",
-    "title": "A few words about me"
   },
   "voice": {
     "eyebrow": "Filmography",
     "title": "Voice work",
     "description": "Anime, animated films, live action and documentaries dubbed with Clan Kaizoku, Tortuga and Cat&Owl.",
     "search": "Search by title or character",
-    "allTeams": "All teams",
-    "allTypes": "All formats",
     "leadOnly": "Lead roles only",
     "empty": "Nothing found. Try different filters.",
     "count_one": "{{count}} project",
@@ -54,7 +39,8 @@
     "ongoing": "present",
     "showAll": "Show all ({{count}})",
     "showLess": "Show less",
-    "characters": "Voiced characters"
+    "characters": "Voiced characters",
+    "clearTeam": "Remove filter: {{team}}"
   },
   "roles": {
     "protagonist": "lead",
@@ -80,8 +66,6 @@
     "commission": "Commissioned",
     "source": "Telegram",
     "previews": "Besides posters, I design title previews for the Clan Kaizoku Telegram channel. There are more than 300 of them.",
-    "all": "All",
-    "other": "Other",
     "showAll": "Show all ({{count}})",
     "showLess": "Show less",
     "versions_one": "{{count}} version",
@@ -89,6 +73,7 @@
     "original": "Original",
     "klaptuk": "Klaptuk's version",
     "alternative": "Alternative version",
+    "version": "Version {{n}}",
     "noOriginal": "Original not added yet",
     "flip": "Flip the poster",
     "showOriginal": "Show original",
@@ -103,12 +88,12 @@
   },
   "teams": {
     "eyebrow": "Teams",
-    "title": "Beyond the Clan",
+    "title": "Other teams",
     "since": "since {{year}}",
     "showWorks": "See the work",
     "legal": "Legal note",
     "youtubeTitle": "Own YouTube channel",
-    "text": "Teams and channels where my voice is heard too.",
+    "text": "Besides Clan Kaizoku, there are other things I have done or still do.",
     "timeline": "Timeline",
     "status": {
       "active": "Active",
@@ -150,12 +135,12 @@
     "postersCount_other": "{{count}} posters"
   },
   "clan": {
-    "eyebrow": "Clan",
+    "eyebrow": "Clan Kaizoku",
     "posters_one": "poster",
     "posters_other": "posters",
     "since": "in the Clan since",
-    "leadRoles_one": "lead role",
-    "leadRoles_other": "lead roles",
+    "projects_one": "voiced project",
+    "projects_other": "voiced projects",
     "characters_one": "voiced character",
     "characters_other": "voiced characters"
   },
@@ -164,5 +149,9 @@
     "description": "Klaptuk (Shøsetsuma): voicing anime, films and series in Ukrainian since 2020. Clan Kaizoku, Tortuga, Cat&Owl. Voice samples, dubbed projects and posters.",
     "page": "{{title}} · Klaptuk",
     "notFound": "Page not found · Klaptuk"
+  },
+  "filters": {
+    "all": "All",
+    "other": "Other"
   }
 }

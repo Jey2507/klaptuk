@@ -1,21 +1,19 @@
 import { useTranslation } from 'react-i18next'
-import { useLocalized } from '@/shared/i18n/useLocalized'
 import { cn } from '@/shared/lib/cn'
+import { FilterChips } from '@/shared/ui/FilterChips'
 import { Icon } from '@/shared/ui/Icon'
 
 // One look for every "on" filter: gold outline with a light tint (no solid gold blocks).
 const ACTIVE = 'border-gold-400 bg-gold-400/10 font-semibold text-gold-300'
 const IDLE = 'border-ink-600 text-muted hover:border-gold-500/60 hover:text-bone'
 
-const pill = 'rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-200'
-
 /**
- * Row 1: search + lead-only switch. Row 2: team chips | format select, result count on the right.
+ * Row 1: search + lead-only switch. Row 2: format chips (same as the posters tab), result count on the right.
+ * `teamName` is set only when a team card's "see the work" link filtered the list: it shows as a removable chip.
  * `count` is shown only while `showCount` (i.e. something is filtered).
  */
-export function ProjectFilters({ filters, onChange, teams, types, count, showCount }) {
+export function ProjectFilters({ filters, onChange, teamName, typeOptions, group, count, showCount }) {
   const { t } = useTranslation()
-  const { pick } = useLocalized()
   const set = (patch) => onChange({ ...filters, ...patch })
 
   return (
@@ -62,51 +60,22 @@ export function ProjectFilters({ filters, onChange, teams, types, count, showCou
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={cn(pill, filters.team ? IDLE : ACTIVE)} onClick={() => set({ team: '' })}>
-          {t('voice.allTeams')}
-        </button>
-        {teams.map((team) => (
-          <button
-            key={team.id}
-            type="button"
-            className={cn(pill, filters.team === team.id ? ACTIVE : IDLE)}
-            onClick={() => set({ team: filters.team === team.id ? '' : team.id })}
-          >
-            {pick(team.name)}
-          </button>
-        ))}
+        {teamName && (
+          <>
+            <button
+              type="button"
+              onClick={() => set({ team: '' })}
+              aria-label={t('voice.clearTeam', { team: teamName })}
+              className={cn('inline-flex animate-fade-in items-center gap-1.5 rounded-full border py-1.5 pr-2.5 pl-3.5 text-sm transition-colors duration-200', ACTIVE)}
+            >
+              {teamName}
+              <Icon name="close" className="size-3.5" />
+            </button>
+            <span aria-hidden="true" className="mx-1 h-6 w-px bg-ink-700" />
+          </>
+        )}
 
-        {/* Separates the format filter from the team chips: different dimension. */}
-        <span aria-hidden="true" className="mx-1 hidden h-6 w-px bg-ink-700 sm:block" />
-
-        <label className="relative inline-flex">
-          <span className="sr-only">{t('voice.allTypes')}</span>
-          <select
-            value={filters.type}
-            onChange={(e) => set({ type: e.target.value })}
-            className={cn(
-              pill,
-              'cursor-pointer appearance-none pr-9 focus-visible:border-gold-400 focus-visible:outline-none',
-              filters.type ? ACTIVE : cn('bg-transparent', IDLE),
-            )}
-          >
-            <option value="" className="bg-ink-900 text-bone">
-              {t('voice.allTypes')}
-            </option>
-            {types.map((type) => (
-              <option key={type} value={type} className="bg-ink-900 text-bone">
-                {t(`types.${type}`)}
-              </option>
-            ))}
-          </select>
-          <Icon
-            name="chevronDown"
-            className={cn(
-              'pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 transition-colors duration-200',
-              filters.type ? 'text-gold-300' : 'text-muted',
-            )}
-          />
-        </label>
+        <FilterChips options={typeOptions} value={group} onChange={(key) => set({ group: key })} />
 
         <p className="ml-auto text-sm text-muted tabular-nums" aria-live="polite">
           {showCount && <span className="animate-fade-in">{t('voice.count', { count })}</span>}

@@ -78,34 +78,36 @@ Data model notes:
 - Poster: `count` = number of versions, `images[]` empty until uploaded via admin, `projectId` links to a project.
   `original { url, source, ref }` = the original title poster, shown ONLY in the poster modal next to Klaptuk's
   version (desktop: side by side, original left; mobile: flip card, Klaptuk front, original back). The tile in
-  the grid always shows Klaptuk's version. Images are never cropped (natural aspect ratio). Any image in the
+  the grid always shows Klaptuk's version. Grid tiles are a uniform 2:3 crop from the center (Klaptuk asked for an even
+  grid); the modal and fullscreen viewer always show the uncropped original. Any image in the
   modal opens `shared/ui/ImageViewer` (fullscreen, wheel/pinch/double-tap zoom, drag to pan). Filled by `scripts/fetch-posters.mjs` (project cover first, then
   AniList / en.wikipedia), `null` when unsure. Klaptuk must be able to replace it in the admin.
 - Previews (300+) are intentionally NOT a gallery: only a text callout in `PostersPanel` and a stat.
-- Profile `showreel[{ youtubeId, title{uk,en}, note?{uk,en} }]`: voice samples after #about, first = main video.
+- Profile `showreel[{ youtubeId, title{uk,en}, note?{uk,en} }]`: voice samples right after the hero, first = main video.
   Lite embed (thumbnail until click). Edited in `/admin/showreel` (paste any YouTube link,
   `parseYouTubeId` in `features/profile/lib/youtube.js`), saved via `contentSource.updateProfile` (in-memory
   until Supabase, then upsert into `profile`).
 - Team: `since` = year Klaptuk joined (shown as "з 2020 року"), `story{uk,en}` = his part in the team (column added in `0003_team_story.sql`), `logo { url, source } | null` (first letter on a
   scrap until uploaded in the admin), optional `disclaimer` (collapsed "Правова примітка"). Per-team counts are computed, "Дивитись роботи" links to
-  `/#voice` with router `state.team`, which `VoicePanel` applies as its team filter.
+  `/#voice` with router `state.team`, which `VoicePanel` applies as its team filter (shown as a removable chip; there are no team chips).
 - Profile `contacts[{ kind, role{uk,en}, label, url }]`: `role` is the small line on the button
   (Написати / Канал / YouTube) so two Telegram links are not confused; the first contact is the gold primary.
-- Profile stats with `value: null` are computed from data (projects count, posters count); their labels are then
-  declined via `hero.stats.<key>` in the locales (61 постер, 44 проєкти). Poster counts everywhere are VERSIONS
-  (`countPosterImages`), not entries: hero, tab, filter chips and "Показати всі" must show the same number.
+- Profile `bio{uk,en}` is shown in the hero under the name. Klaptuk asked for no separate "about" section and no
+  hero tagline or stats row (the site already speaks in his name), so `tagline` and `stats` stay in the data unused.
+  Poster counts everywhere are VERSIONS (`countPosterImages`), not entries: tab, filter chips and "Показати всі"
+  must show the same number.
 - Site copy is written in the FIRST person (Klaptuk speaks: "я озвучую"), never Wikipedia-style third person.
 
 ## Layout
 
 The public site is ONE page (`HomePage`) with anchored sections, in order:
-hero (`#top`), `#about` (bio as a taped note with a signature), `#showreel`, `#clan`, `#works`, `#teams`, `#contacts`.
+hero (`#top`: role, name, bio, CTAs, portraits), `#showreel`, `#clan`, `#works`, `#teams`, `#contacts`.
 `#clan` (`ClanSection`) = profile `clan { title, teamIds }` (Kaizoku + Tortuga): first team's `description` is its quote,
-`story` is Klaptuk's part. `#teams` ("Поза Кланом") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube),
-newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Клан, Команди). Voice filters list only teams that have projects.
+`story` is Klaptuk's part. `#teams` ("Інші команди") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube),
+newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Голос, Клан Кайзоку, Команди). Voice and poster tabs share the same format chips with counts (`FilterChips` + `buildTypeGroups` in shared: rare formats and untyped items go under "Інше").
 `#works` (`pages/public/sections/WorksSection.jsx`) holds two big tab buttons, left "Озвучення" and right
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
-open the right tab. Scroll spy highlights the current nav item. Old URLs /about, /voice, /posters redirect.
+open the right tab. Scroll spy highlights the current nav item. Old URLs /voice, /posters redirect to their tabs, /about to the home page.
 Long lists collapse with "Показати всі"; collapsing scrolls smoothly back to the top of `#works`.
 Only custom pages from the admin get their own route (/p/:slug) and an extra nav item.
 
@@ -114,6 +116,12 @@ Only custom pages from the admin get their own route (/p/:slug) and an extra nav
 Everything that opens, closes or switches animates: `AnimatedHeight` for lists and tab panels, `animate-fade-up`
 for appearing items/panels, grid-rows transition for the mobile menu, 200-300ms color transitions on hover.
 Easing token `--ease-soft`; `prefers-reduced-motion` disables it all (index.css). Keep new UI consistent.
+Blocks below the hero enter on scroll via `shared/ui/Reveal` (`variant`: up, left, right, zoom, fade; `delay` staggers
+siblings; one shared IntersectionObserver, CSS in index.css `[data-reveal]`). Vary the motion per block, never put
+translate/scale/transition utilities on the Reveal element itself (wrap instead). Wheel scrolling on the public site is
+smoothed by Lenis (`shared/lib/smooth-scroll.js`, started in `PublicLayout`, off for reduced motion, native on touch,
+ignored inside `<dialog>`); programmatic scrolls go through `scrollToTarget()`, never `scrollIntoView`/`window.scrollTo`.
+Keep scroll paint cheap: no `filter`/`backdrop-filter` animations on things inside scraps (their drop-shadow repaints).
 
 ## Design system
 
@@ -125,7 +133,7 @@ Easing token `--ease-soft`; `prefers-reduced-motion` disables it all (index.css)
   by Klaptuk. `public/brand/logo-*.webp|png` = full logo (`<Logo>`, contacts, favicon, OG).
   `logo-mark.webp` = the paper cut out of the flag. The top header bar = small flag `<Logo>` + text name.
   The big name in the hero (h1) = `<BrandMark size="xl">` (mark on a grey torn scrap, no flag colors).
-- `<Scrap>` (torn paper) is the signature accent: bio, poster tiles, character photos, header mark, 404.
+- `<Scrap>` (torn paper) is the signature accent: hero name, poster tiles, character photos, header mark, 404.
   Avoid big tilted text-scrap collages (rejected as noisy). Use `shadow={false}` for tiny scraps in tight spots.
 - External links are always visible buttons (`<LinkButton>`, icon + service name), never small text links.
 - Depth, kept quiet: public cards add the `surface` utility (lit top edge + soft shadow). Sections are divided by a

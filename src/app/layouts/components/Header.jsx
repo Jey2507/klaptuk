@@ -16,7 +16,6 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
  * tabs of the #works section, opened via the URL hash.
  */
 const NAV = [
-  { id: "about", section: "about" },
   { id: "showreel", section: "showreel" },
   { id: "clan", section: "clan" },
   { id: "voice", section: "works" },

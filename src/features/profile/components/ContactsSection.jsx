@@ -4,6 +4,7 @@ import { cn } from '@/shared/lib/cn'
 import { linkIcon } from '@/shared/lib/link-icon'
 import { Icon } from '@/shared/ui/Icon'
 import { Logo } from '@/shared/ui/Logo'
+import { Reveal } from '@/shared/ui/Reveal'
 import { Section } from '@/shared/ui/Section'
 
 /** Platform tint for secondary buttons: icon color plus hover border/background. Static strings for Tailwind. */
@@ -22,6 +23,7 @@ export function ContactsSection({ contacts }) {
 
   return (
     <Section id="contacts" compact glow={{ tint: 'blue', side: 'center' }}>
+      <Reveal variant="zoom">
       <div className="surface flex flex-col items-center gap-8 rounded-2xl border border-ink-700 bg-ink-900/90 backdrop-blur-sm px-6 py-10 text-center sm:px-12 lg:flex-row lg:gap-10 lg:text-left">
         <Logo size="lg" alt="" className="size-32 shrink-0 rounded-xl ring-1 ring-white/10 sm:size-40 lg:size-48" />
         <div className="w-full min-w-0 flex-1">
@@ -84,6 +86,7 @@ export function ContactsSection({ contacts }) {
           </div>
         </div>
       </div>
+      </Reveal>
     </Section>
   )
 }

@@ -5,6 +5,7 @@ import { LinkButton } from '@/shared/ui/LinkButton'
 import { formatYears } from '../lib/project-utils'
 import { CharacterThumb } from './CharacterThumb'
 import { Img } from '@/shared/ui/Img'
+import { Reveal } from '@/shared/ui/Reveal'
 
 /**
  * One voiced project: cover on the left, info and links in the middle,
@@ -24,7 +25,7 @@ export function ProjectRow({ project, teamsById }) {
   ].filter(Boolean)
 
   return (
-    <li className="flex animate-fade-up gap-4 border-b border-ink-700/70 py-6 last:border-b-0 sm:gap-6">
+    <Reveal as="li" className="flex gap-4 border-b border-ink-700/70 py-6 last:border-b-0 sm:gap-6">
       <div className="w-20 shrink-0 sm:w-24">
         <div className="aspect-[2/3] overflow-hidden rounded-md border border-ink-700 bg-ink-800">
           {project.cover ? (
@@ -62,6 +63,6 @@ export function ProjectRow({ project, teamsById }) {
           </div>
         )}
       </div>
-    </li>
+    </Reveal>
   )
 }

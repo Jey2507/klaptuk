@@ -16,9 +16,14 @@ const label = 'text-xs font-semibold tracking-wider text-gold-400 uppercase'
  */
 const desktopPosterWidth = (n) =>
   `min(26rem, calc((92dvh - 17rem) * 2 / 3), calc((100vw - 5.5rem - ${(n - 1) * 2}rem) / ${n}))`
-/* On mobile the alternatives sit under the flip card as a thumbnail row (~9rem tall), so the card shrinks. */
+/*
+ * Mobile carousel slide width. The content box is 100vw minus the dialog margin (1.5rem) and padding (2.5rem).
+ * With alternatives, 5rem is left free so the neighbours peek from both edges, and the dots row (~2rem) is reserved.
+ */
 const mobilePosterWidth = (hasAlternatives) =>
-  `min(20rem, calc((92dvh - ${hasAlternatives ? 28 : 19}rem) * 2 / 3), 100%)`
+  hasAlternatives
+    ? 'min(18rem, calc((92dvh - 21rem) * 2 / 3), calc(100vw - 9rem))'
+    : 'min(20rem, calc((92dvh - 19rem) * 2 / 3), calc(100vw - 4rem))'
 
 /**
  * Same plain frame for both posters, so the comparison is 1:1 (no torn scrap in the modal).
@@ -85,45 +90,135 @@ function OriginalPoster({ image, onOpen }) {
 const pill =
   'inline-flex items-center gap-2 rounded-md border border-ink-600 bg-ink-800/60 px-3.5 py-2 text-sm font-semibold transition-colors duration-200 hover:border-gold-400 hover:text-gold-300'
 
-/** Mobile: one card, Klaptuk's poster on the front, the original on the back. Tap to flip. */
-function FlipCard({ poster, title, klaptuk, original, width, onOpen }) {
+const SLIDE_GAP = '0.75rem'
+const SWIPE_MIN = 40
+
+/**
+ * Mobile: Klaptuk's versions as a carousel. The active one sits in the center, its neighbours peek from the
+ * edges; tap a neighbour or swipe to bring it to the center. The active card flips to show the original.
+ */
+function VersionCarousel({ poster, title, versions, original, width, onOpen }) {
   const { t } = useTranslation()
+  const [active, setActive] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  const touch = useRef(null)
   const canFlip = Boolean(original)
-  const visible = flipped ? original : klaptuk
+  const current = versions[active] ?? null
+  const visible = flipped ? original : current
+  const many = versions.length > 1
+
+  const go = (i) => {
+    if (i < 0 || i >= versions.length || i === active) return
+    setFlipped(false)
+    setActive(i)
+  }
+
+  const caption = flipped ? t('posters.original') : active === 0 ? t('posters.klaptuk') : t('posters.alternative')
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <span className={label}>{flipped ? t('posters.original') : t('posters.klaptuk')}</span>
-      <button
-        type="button"
-        disabled={!canFlip}
-        onClick={() => setFlipped((v) => !v)}
-        aria-label={t('posters.flip')}
-        aria-pressed={flipped}
-        style={{ width }}
-        className="perspective-[1200px] disabled:cursor-default"
+    <div className="flex w-full flex-col items-center gap-3">
+      <span className={label}>{caption}</span>
+      <div
+        /* overflow-clip, not hidden: a hidden box can still be scrolled by focus, which fights the transform. */
+        className="w-full overflow-clip"
+        onTouchStart={(e) => {
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        }}
+        onTouchEnd={(e) => {
+          const start = touch.current
+          touch.current = null
+          if (!start || !many) return
+          const dx = e.changedTouches[0].clientX - start.x
+          const dy = e.changedTouches[0].clientY - start.y
+          if (Math.abs(dx) > SWIPE_MIN && Math.abs(dx) > Math.abs(dy)) go(active + (dx < 0 ? 1 : -1))
+        }}
       >
-        <div
-          className={cn(
-            'relative grid transition-transform duration-700 ease-(--ease-soft) transform-3d',
-            flipped && 'rotate-y-180',
-          )}
+        <ul
+          className="flex items-center transition-transform duration-500 ease-(--ease-soft)"
+          style={{
+            gap: SLIDE_GAP,
+            paddingInline: `calc(50% - ${width} / 2)`,
+            transform: `translateX(calc(-${active} * (${width} + ${SLIDE_GAP})))`,
+          }}
         >
-          <div className="col-start-1 row-start-1 self-center backface-hidden">
-            <KlaptukPoster poster={poster} title={title} image={klaptuk} />
-          </div>
-          <div className="col-start-1 row-start-1 self-center rotate-y-180 backface-hidden">
-            <OriginalPoster image={original} />
-          </div>
+          {versions.map((image, i) => {
+            const isActive = i === active
+            const front =
+              i === 0 ? (
+                <KlaptukPoster poster={poster} title={title} image={image} />
+              ) : (
+                <div className={frame}>
+                  <PosterImage image={image} />
+                </div>
+              )
+            return (
+              <li
+                key={image?.src ?? 'placeholder'}
+                style={{ width }}
+                className={cn(
+                  'shrink-0 transition-[opacity,scale] duration-500 ease-(--ease-soft)',
+                  !isActive && 'scale-90 opacity-45',
+                )}
+              >
+                {/* One stable tree for active and inactive slides, so images never remount (and reload) on switch. */}
+                <button
+                  type="button"
+                  disabled={isActive && !canFlip}
+                  onClick={() => (isActive ? setFlipped((v) => !v) : go(i))}
+                  aria-label={isActive ? t('posters.flip') : t('posters.version', { n: i + 1 })}
+                  aria-pressed={isActive ? flipped : undefined}
+                  className="block w-full perspective-[1200px] disabled:cursor-default"
+                >
+                  <div
+                    className={cn(
+                      'relative grid transition-transform duration-700 ease-(--ease-soft) transform-3d',
+                      isActive && flipped && 'rotate-y-180',
+                    )}
+                  >
+                    <div className="col-start-1 row-start-1 self-center backface-hidden">{front}</div>
+                    {canFlip && (
+                      <div className="col-start-1 row-start-1 self-center rotate-y-180 backface-hidden">
+                        <OriginalPoster image={original} />
+                      </div>
+                    )}
+                  </div>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+      {many && (
+        <div className="flex items-center gap-1">
+          {versions.map((image, i) => (
+            <button
+              key={image?.src ?? 'placeholder'}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={t('posters.version', { n: i + 1 })}
+              aria-current={i === active}
+              className="grid size-6 place-items-center"
+            >
+              <span
+                className={cn(
+                  'block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-(--ease-soft)',
+                  i === active ? 'w-5 bg-gold-400' : 'w-1.5 bg-ink-600',
+                )}
+              />
+            </button>
+          ))}
         </div>
-      </button>
+      )}
       {(canFlip || visible) && (
         <div className="flex flex-wrap justify-center gap-2">
           {canFlip && (
             <button type="button" onClick={() => setFlipped((v) => !v)} className={pill}>
               <Icon name="flip" className="size-4" />
-              {flipped ? t('posters.showKlaptuk') : t('posters.showOriginal')}
+              {/* Both labels share one grid cell, so the button keeps the longer width and the row never re-wraps. */}
+              <span className="grid">
+                <span className={cn('col-start-1 row-start-1', flipped && 'invisible')}>{t('posters.showOriginal')}</span>
+                <span className={cn('col-start-1 row-start-1', !flipped && 'invisible')}>{t('posters.showKlaptuk')}</span>
+              </span>
             </button>
           )}
           {visible && (
@@ -192,26 +287,14 @@ export function PosterModal({ poster, onClose }) {
         </header>
 
         <div className="flex flex-col items-center gap-5 sm:hidden">
-          <FlipCard
+          <VersionCarousel
             poster={poster}
             title={title}
-            klaptuk={klaptuk}
+            versions={[klaptuk, ...alternatives]}
             original={original}
             width={mobilePosterWidth(alternatives.length > 0)}
             onOpen={setViewing}
           />
-          {alternatives.length > 0 && (
-            <div className="flex w-full flex-col gap-2">
-              <span className={label}>{t('posters.alternative')}</span>
-              <ul className="grid grid-cols-4 items-start gap-2">
-                {alternatives.map((image) => (
-                  <li key={image.src} className={frame}>
-                    <PosterImage image={image} onOpen={setViewing} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
 
         <div className="hidden justify-center gap-8 sm:flex">

@@ -1,18 +1,22 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
+import { buildTypeGroups, OTHER_GROUP } from '@/shared/lib/type-groups'
+import { useLocalized } from '@/shared/i18n/useLocalized'
 import { AnimatedHeight } from '@/shared/ui/AnimatedHeight'
 import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
 import { filterProjects, groupByYear } from '../lib/project-utils'
 import { ProjectFilters } from './ProjectFilters'
 import { ProjectRow } from './ProjectRow'
 
-const EMPTY_FILTERS = { query: '', team: '', type: '', leadOnly: false }
+// `group` is a format group key (shared/lib/type-groups); `team` is only set by "see the work" links.
+const EMPTY_FILTERS = { query: '', team: '', group: '', leadOnly: false }
 const COLLAPSED_COUNT = 8
 
 /** Voice work list with filters. `onCollapse` lets the parent scroll back up. */
 export function VoicePanel({ projects, teams, onCollapse }) {
   const { t } = useTranslation()
+  const { pick } = useLocalized()
   const location = useLocation()
   // A team card links here with router state { team }; WorksSection remounts this panel
   // for every such navigation, so reading it once on mount is enough.
@@ -20,8 +24,18 @@ export function VoicePanel({ projects, teams, onCollapse }) {
   const [expanded, setExpanded] = useState(false)
 
   const teamsById = useMemo(() => Object.fromEntries(teams.map((team) => [team.id, team])), [teams])
-  const types = useMemo(() => [...new Set(projects.map((p) => p.type).filter(Boolean))], [projects])
-  const filtered = useMemo(() => filterProjects(projects, filters), [projects, filters])
+  // Format chips count within the team that came from a team card, so the numbers match the list.
+  const inTeam = useMemo(() => (filters.team ? projects.filter((p) => p.teams.includes(filters.team)) : projects), [projects, filters.team])
+  const typeGroups = useMemo(() => buildTypeGroups(inTeam), [inTeam])
+  const activeGroup = typeGroups.find((g) => g.key === filters.group)
+  const filtered = useMemo(
+    () => filterProjects(projects, { ...filters, types: activeGroup?.types ?? null }),
+    [projects, filters, activeGroup],
+  )
+  const typeOptions = [
+    { key: '', label: t('filters.all'), count: inTeam.length },
+    ...typeGroups.map((g) => ({ key: g.key, label: g.key === OTHER_GROUP ? t('filters.other') : t(`types.${g.key}`), count: g.count })),
+  ]
 
   // While filtering, show every match; otherwise collapse the long list.
   const isFiltering = JSON.stringify(filters) !== JSON.stringify(EMPTY_FILTERS)
@@ -42,8 +56,9 @@ export function VoicePanel({ projects, teams, onCollapse }) {
         <ProjectFilters
           filters={filters}
           onChange={setFilters}
-          teams={teams}
-          types={types}
+          teamName={filters.team ? pick(teamsById[filters.team]?.name) || filters.team : ''}
+          typeOptions={typeOptions}
+          group={activeGroup?.key ?? ''}
           count={filtered.length}
           showCount={isFiltering}
         />

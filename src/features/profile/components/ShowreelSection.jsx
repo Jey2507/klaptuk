@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { cn } from '@/shared/lib/cn'
+import { Reveal } from '@/shared/ui/Reveal'
 import { Section } from '@/shared/ui/Section'
 import { SectionHeading } from '@/shared/ui/SectionHeading'
 import { youtubeThumb as thumb } from '../lib/youtube'
 import { Img } from '@/shared/ui/Img'
 
 /**
- * Voice samples right after the about section: one big YouTube player and, when there are
+ * Voice samples right after the hero: one big YouTube player and, when there are
  * several videos, a playlist next to it. The iframe is created only after a click
  * (thumbnail + play button before that), so the page does not load YouTube on open.
  * Data: profile.showreel = [{ youtubeId, title{uk,en}, note?{uk,en} }], first = main.
@@ -32,7 +33,7 @@ export function ShowreelSection({ videos = [] }) {
       <SectionHeading eyebrow={t('showreel.eyebrow')} title={t('showreel.title')} description={t('showreel.description')} />
 
       <div className={cn('mt-12 grid grid-cols-[minmax(0,1fr)] gap-6', videos.length > 1 && 'lg:grid-cols-[minmax(0,1fr)_20rem]')}>
-        <div>
+        <Reveal variant="zoom">
           <div
             key={active.youtubeId}
             className="relative aspect-video animate-fade-up overflow-hidden rounded-lg border border-ink-700 bg-ink-900 shadow-2xl shadow-black/40"
@@ -71,11 +72,11 @@ export function ShowreelSection({ videos = [] }) {
               {active.note && <p className="mt-1 text-muted">{pick(active.note)}</p>}
             </>
           )}
-        </div>
+        </Reveal>
 
         {videos.length > 1 && (
           // On desktop the list is exactly as tall as the player and scrolls when there are many videos.
-          <div className="min-w-0 lg:relative">
+          <Reveal variant="right" delay={150} className="min-w-0 lg:relative">
             <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:pr-1 lg:pb-0">
               {videos.map((video) => {
                 const current = video.youtubeId === active.youtubeId
@@ -112,7 +113,7 @@ export function ShowreelSection({ videos = [] }) {
                 )
               })}
             </ul>
-          </div>
+          </Reveal>
         )}
       </div>
     </Section>
