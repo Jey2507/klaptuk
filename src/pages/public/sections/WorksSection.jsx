@@ -82,7 +82,7 @@ export function WorksSection({ projects, posters, teams }) {
       <AnimatedHeight className="mt-10">
         <div id="works-panel" role="tabpanel" key={panelKey} className="animate-fade-up">
           {tab === 'voice' ? (
-            <VoicePanel projects={projects} teams={teams} onCollapse={scrollToWorks} />
+            <VoicePanel projects={projects} posters={posters} teams={teams} onCollapse={scrollToWorks} />
           ) : (
             <PostersPanel posters={posters} onCollapse={scrollToWorks} />
           )}

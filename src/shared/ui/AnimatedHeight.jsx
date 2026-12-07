@@ -19,7 +19,7 @@ export function AnimatedHeight({ className, children }) {
 
   return (
     <div
-      className={cn('overflow-clip transition-[height] duration-500 ease-(--ease-soft)', className)}
+      className={cn('overflow-y-clip transition-[height] duration-500 ease-(--ease-soft)', className)}
       style={{ height }}
     >
       <div ref={inner}>{children}</div>

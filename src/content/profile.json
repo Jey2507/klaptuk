@@ -139,6 +139,15 @@
       },
       "label": "Клаптик",
       "url": "https://www.youtube.com/c/Клаптик"
+    },
+    {
+      "kind": "monobank",
+      "role": {
+        "uk": "Підтримати",
+        "en": "Support"
+      },
+      "label": "Банка monobank",
+      "url": "https://send.monobank.ua/jar/7JG4226GiV"
     }
   ],
   "showreel": [

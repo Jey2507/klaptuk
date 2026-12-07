@@ -63,12 +63,7 @@ export default function HomePage() {
         visual={<FeaturedCharacters picks={profile.heroCharacters ?? []} projects={projects} />}
       />
       <ShowreelSection videos={profile.showreel} />
-      <ClanSection
-        clan={profile.clan}
-        teams={teams}
-        projects={projects}
-        posters={posters}
-      />
+      <ClanSection clan={profile.clan} teams={teams} />
       <WorksSection projects={projects} posters={posters} teams={voiceTeams} />
       <TeamsSection
         teams={teams}

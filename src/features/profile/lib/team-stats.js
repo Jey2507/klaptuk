@@ -11,7 +11,6 @@ export function workStats(teamIds, projects, posters, coverCount = COVER_COUNT) 
   const projectIds = new Set(groupProjects.map((p) => p.id))
   return {
     projects: groupProjects.length,
-    characters: groupProjects.reduce((sum, p) => sum + (p.roles?.length ?? 0), 0),
     covers: groupProjects
       .filter((p) => p.cover?.url)
       .sort((a, b) => b.yearFrom - a.yearFrom || (a.order ?? 0) - (b.order ?? 0))

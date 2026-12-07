@@ -42,7 +42,7 @@ src/
     pages/              Custom pages ("вкладки") built from blocks
     auth/               Email+password login, useAuth, RequireAdmin (session + row in `admins`)
   shared/               Domain-agnostic building blocks
-    ui/                 Section, SectionHeading, Scrap, Logo, BrandMark, LinkButton, AnimatedHeight, ShowMoreButton, ...
+    ui/                 Section, SectionHeading, Scrap, Logo, BrandMark, LinkButton, AnimatedHeight, ShowMoreButton, SearchField, ...
     lib/                cn, torn-edge, useScrollSpy, useHashTab, supabase client, query-client, link-icon
     api/                content-source.js: the ONLY place that knows where data comes from
     i18n/               i18next setup, locales, useLocalized
@@ -67,7 +67,7 @@ from the DB and projects/posters are insert-only, so a re-run never wipes admin 
 Data model notes:
 - Project: `id` (slug), `title{uk,en}`, `type`, `yearFrom`, `yearTo` (null = ongoing), `teams[]`,
   `roles[{ name{uk,en}, lead, kind: protagonist|antagonist|narrator|character|supporting, image? }]`, `notes`,
-  `links[]` (Telegram / YouTube / toloka.to), `cover? { url, source: anilist|wikipedia|upload, ref }`, `order`.
+  `links[]` (Telegram / YouTube / toloka.to), `cover? { url, source: anilist|wikipedia|upload, ref }`, `posterY` (vertical framing of the card image, object-position y 0-100, null = center, `0005_project_poster_y.sql`, set in the project editor "Кадр на картці"), `order`.
 - `role.image` = photo of the voiced character, `project.cover` = title art. Filled by
   `scripts/fetch-media.mjs` (AniList for anime, en.wikipedia page image for films), hotlinked for now.
   Klaptuk must be able to replace/add both in the admin (upload to Storage). Script order:
@@ -82,7 +82,7 @@ Data model notes:
   grid); the modal and fullscreen viewer always show the uncropped original. Any image in the
   modal opens `shared/ui/ImageViewer` (fullscreen, wheel/pinch/double-tap zoom, drag to pan). Filled by `scripts/fetch-posters.mjs` (project cover first, then
   AniList / en.wikipedia), `null` when unsure. Klaptuk must be able to replace it in the admin.
-- Previews (300+) are intentionally NOT a gallery: only a text callout in `PostersPanel` and a stat.
+- Previews (300+) are intentionally NOT a gallery: only a text callout ("300+") in `ClanSection`, under the story text on the left.
 - Profile `showreel[{ youtubeId, title{uk,en}, note?{uk,en} }]`: voice samples right after the hero, first = main video.
   Lite embed (thumbnail until click). Edited in `/admin/showreel` (paste any YouTube link,
   `parseYouTubeId` in `features/profile/lib/youtube.js`), saved via `contentSource.updateProfile` (in-memory
@@ -103,8 +103,8 @@ Data model notes:
 The public site is ONE page (`HomePage`) with anchored sections, in order:
 hero (`#top`: role, name, bio, CTAs, portraits), `#showreel`, `#clan`, `#works`, `#teams`, `#contacts`.
 `#clan` (`ClanSection`) = profile `clan { title, teamIds }` (Kaizoku + Tortuga): first team's `description` is its quote,
-`story` is Klaptuk's part. `#teams` ("Інші команди") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube),
-newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Голос, Клан Кайзоку, Команди). Voice and poster tabs share the same format chips with counts (`FilterChips` + `buildTypeGroups` in shared: rare formats and untyped items go under "Інше").
+`story` is Klaptuk's part (left column, then the 300+ previews note); the right column holds the team cards (logo, links, "Дивитись роботи"), no stats or covers. `#teams` ("Інші команди") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube),
+newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Голос, Клан Кайзоку, Команди). Voice and poster tabs share the same search field (`SearchField`; posters search by title, all matches shown while searching) and format chips with counts (`FilterChips` + `buildTypeGroups` in shared: rare formats and untyped items go under "Інше").
 `#works` (`pages/public/sections/WorksSection.jsx`) holds two big tab buttons, left "Озвучення" and right
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
 open the right tab. Scroll spy highlights the current nav item. Old URLs /voice, /posters redirect to their tabs, /about to the home page.
@@ -140,9 +140,15 @@ Keep scroll paint cheap: no `filter`/`backdrop-filter` animations on things insi
   hairline that fades at the edges (`Section`). `Section glow={{ tint, side, grid }}` adds a faint hero-like glow;
   only on #showreel (gold), #clan (blue) and #contacts (blue halo centered behind the card). Do not add it to every section.
   Contact buttons tint icon and hover border with the platform color (`--color-telegram`, `--color-youtube`).
-- Cards: `rounded-lg border-ink-700 bg-ink-900`. Voice work = rows with cover, info, links, and on the right
-  "Озвучені персонажі" scraps (photo or first letter). Character names appear ONLY there, never duplicated as text.
-- Sticky elements need ancestors without `overflow: hidden`: `AnimatedHeight` uses `overflow-clip` for that reason.
+- Cards: `rounded-lg border-ink-700 bg-ink-900`. Voice work = `ProjectCard` grid (3 per row on xl, year heading (`YearMarker`: above the group below xl, from xl it follows the scroll and glides from above the group to the left of the grid)
+  for each group): Klaptuk's poster version (else the title cover) fills the card, title and meta over its
+  darkened bottom, the title itself is the project link (`shared/ui/ConfirmLink`: asks "go there?" in a small dialog first, no link buttons on the card); the character scraps (photo or first letter) are a loose 2x2 pile in the bottom-right corner,
+  opposite the text, sticking out of the right edge (`-right-3`, grid has `pr-6` so AnimatedHeight does not clip it, hover scale included),
+  each scrap nudged and tilted differently, over a corner shade; names on a dark pill, no role line (lead = gold scrap);
+  "Озвучені персонажі" is a small caption hanging from the card's bottom border (right, white top line as wide as the text).
+  2 columns only from md (narrower cards leave no room for text next to the pile), single column capped at max-w-sm.
+  Character names appear ONLY there, never duplicated as text.
+- Sticky elements need ancestors without `overflow: hidden`: `AnimatedHeight` uses `overflow-y-clip` for that reason (x stays visible, the voice year hangs outside the grid).
 - Poster tiles have no external links under them; the tile opens `PosterModal` (details + Telegram source).
 
 ## Roadmap

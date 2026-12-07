@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useDeleteProject, useProjects, useSaveProject } from '@/features/projects/hooks'
 import { useProfile, useTeams } from '@/features/profile/hooks'
+import { usePosters } from '@/features/posters/hooks'
 import { uniqueSlug } from '@/shared/lib/slugify'
 import { linkIcon, serviceLabel } from '@/shared/lib/link-icon'
 import { cn } from '@/shared/lib/cn'
@@ -44,6 +45,7 @@ const EMPTY = {
   links: [],
   featured: false,
   cover: null,
+  posterY: null,
   order: 0,
 }
 
@@ -64,6 +66,7 @@ const toDraft = (p) => ({
   notesEn: p.notes?.en ?? '',
   links: (p.links ?? []).map((l) => ({ key: key(), url: l.url })),
   cover: p.cover ?? null,
+  posterY: p.posterY ?? null,
   roles: (p.roles ?? []).map((r) => ({
     key: key(),
     nameUk: r.name.uk ?? '',
@@ -101,6 +104,7 @@ const fromDraft = (d) => {
       .map((url) => ({ label: linkLabel(url), url })),
     featured: d.featured,
     cover: d.cover,
+    posterY: d.posterY,
     order: d.order,
   }
 }
@@ -131,6 +135,7 @@ function ProjectEditor({ project, projects }) {
   const remove = useDeleteProject()
   const { data: teams = [] } = useTeams()
   const { data: profile } = useProfile()
+  const { data: posters = [] } = usePosters()
   const isNew = !project
   const [draft, setDraft] = useState(() => toDraft(project ?? EMPTY))
   const [saved, setSaved] = useState(false)
@@ -157,6 +162,10 @@ function ProjectEditor({ project, projects }) {
 
   // Hero portraits point at a role by project id + Ukrainian name, so renaming such a role unlinks it.
   const heroNames = new Set((profile?.heroCharacters ?? []).filter((h) => h.projectId === project?.id).map((h) => h.character))
+
+  // The card shows Klaptuk's poster version when there is one, else the title cover (same as VoicePanel).
+  const cardImage =
+    posters.find((p) => project && p.projectId === project.id && p.images?.[0]?.url)?.images[0].url ?? draft.cover?.url
 
   const submit = (event) => {
     event.preventDefault()
@@ -199,7 +208,7 @@ function ProjectEditor({ project, projects }) {
           back={<BackLink to="/admin/projects">Усі проєкти</BackLink>}
           heading={isNew ? 'Новий проєкт' : project.title.uk}
           title="Обкладинка"
-          hint="Зліва в рядку проєкту на сайті."
+          hint="Фон картки проєкту на сайті, якщо для нього ще немає постера Клаптика."
         >
           <SingleImagePicker
             value={draft.cover}
@@ -276,6 +285,13 @@ function ProjectEditor({ project, projects }) {
           </FormSection>
 
           <FormSection
+            title="Кадр на картці"
+            description="Картка на сайті майже квадратна, тож високий постер обрізається. Перетягніть зображення вгору чи вниз або скористайтеся повзунком, щоб у кадрі було головне."
+          >
+            <PosterFramer image={cardImage} value={draft.posterY} onChange={(v) => set('posterY', v)} />
+          </FormSection>
+
+          <FormSection
             title="Озвучені персонажі"
             description="Праворуч у рядку проєкту, у цьому ж порядку. Фото персонажа бажано вертикальне."
           >
@@ -314,6 +330,86 @@ function ProjectEditor({ project, projects }) {
 }
 
 /* ------------------------------------------------------------------ */
+
+const clampPercent = (v) => Math.round(Math.min(100, Math.max(0, v)))
+
+/**
+ * Live preview of the site card (same 20:21 crop and bottom shade) with the vertical framing:
+ * drag the image or use the slider. `value` = object-position y in %, null = centered.
+ */
+function PosterFramer({ image, value, onChange }) {
+  const y = value ?? 50
+  const drag = useRef(null)
+
+  if (!image) {
+    return <p className="text-sm text-muted">Спершу додайте обкладинку або завантажте постер Клаптика для цього проєкту.</p>
+  }
+
+  const onPointerDown = (e) => {
+    const img = e.currentTarget.querySelector('img')
+    const frame = e.currentTarget.getBoundingClientRect()
+    // Pixels of the image hidden above + below the frame: going from 0% to 100% moves the image by that much.
+    const hidden = (img.naturalHeight / img.naturalWidth) * frame.width - frame.height
+    if (!(hidden > 1)) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { startY: e.clientY, startValue: y, hidden }
+  }
+  const onPointerMove = (e) => {
+    if (!drag.current) return
+    const { startY, startValue, hidden } = drag.current
+    // Dragging the image down reveals its top, so y goes down.
+    onChange(clampPercent(startValue - ((e.clientY - startY) / hidden) * 100))
+  }
+  const endDrag = () => {
+    drag.current = null
+  }
+
+  return (
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+      <div
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="relative aspect-[20/21] w-64 shrink-0 cursor-grab touch-none overflow-hidden rounded-2xl border border-ink-700 bg-ink-800 select-none active:cursor-grabbing"
+      >
+        <img
+          src={image}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute inset-0 size-full object-cover"
+          style={{ objectPosition: `50% ${y}%` }}
+        />
+        {/* Where the title and meta sit on the real card. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ink-950 from-45% via-ink-950/90 to-transparent" />
+      </div>
+
+      <div className="flex w-full max-w-sm flex-col gap-3">
+        <label className="flex flex-col gap-2 text-sm">
+          <span className="flex justify-between text-muted">
+            <span>Верх</span>
+            <span className="text-bone tabular-nums">{y}%</span>
+            <span>Низ</span>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={y}
+            onChange={(e) => onChange(Number(e.target.value))}
+            className="w-full accent-gold-400"
+          />
+        </label>
+        <button type="button" disabled={value === null} onClick={() => onChange(null)} className={secondaryButton}>
+          По центру
+        </button>
+        <p className="text-xs leading-relaxed text-muted">
+          Нижню частину картки закриває назва, тож важливе краще тримати у верхніх двох третинах.
+        </p>
+      </div>
+    </div>
+  )
+}
 
 const moveItem = (list, i, dir) => {
   const next = [...list]

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { FilterChips } from '@/shared/ui/FilterChips'
 import { Icon } from '@/shared/ui/Icon'
+import { SearchField } from '@/shared/ui/SearchField'
 
 // One look for every "on" filter: gold outline with a light tint (no solid gold blocks).
 const ACTIVE = 'border-gold-400 bg-gold-400/10 font-semibold text-gold-300'
@@ -19,17 +20,7 @@ export function ProjectFilters({ filters, onChange, teamName, typeOptions, group
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <label className="relative block w-full sm:flex-1">
-          <span className="sr-only">{t('voice.search')}</span>
-          <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
-          <input
-            type="search"
-            value={filters.query}
-            onChange={(e) => set({ query: e.target.value })}
-            placeholder={t('voice.search')}
-            className="w-full rounded-md border border-ink-600 bg-ink-900 py-2.5 pr-4 pl-10 placeholder:text-muted focus:border-gold-400 focus:outline-none"
-          />
-        </label>
+        <SearchField value={filters.query} onChange={(query) => set({ query })} label={t('voice.search')} className="sm:flex-1" />
 
         <button
           type="button"

@@ -4,17 +4,18 @@ import { useLocation } from 'react-router'
 import { buildTypeGroups, OTHER_GROUP } from '@/shared/lib/type-groups'
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { AnimatedHeight } from '@/shared/ui/AnimatedHeight'
+import { YearMarker } from './YearMarker'
 import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
 import { filterProjects, groupByYear } from '../lib/project-utils'
 import { ProjectFilters } from './ProjectFilters'
-import { ProjectRow } from './ProjectRow'
+import { ProjectCard } from './ProjectCard'
 
 // `group` is a format group key (shared/lib/type-groups); `team` is only set by "see the work" links.
 const EMPTY_FILTERS = { query: '', team: '', group: '', leadOnly: false }
 const COLLAPSED_COUNT = 8
 
 /** Voice work list with filters. `onCollapse` lets the parent scroll back up. */
-export function VoicePanel({ projects, teams, onCollapse }) {
+export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
   const { t } = useTranslation()
   const { pick } = useLocalized()
   const location = useLocation()
@@ -24,6 +25,15 @@ export function VoicePanel({ projects, teams, onCollapse }) {
   const [expanded, setExpanded] = useState(false)
 
   const teamsById = useMemo(() => Object.fromEntries(teams.map((team) => [team.id, team])), [teams])
+  // Klaptuk's own poster version for a project (first uploaded image), used as the row backdrop.
+  const posterByProject = useMemo(() => {
+    const map = {}
+    for (const poster of posters) {
+      const url = poster.images?.[0]?.url
+      if (poster.projectId && url && !map[poster.projectId]) map[poster.projectId] = url
+    }
+    return map
+  }, [posters])
   // Format chips count within the team that came from a team card, so the numbers match the list.
   const inTeam = useMemo(() => (filters.team ? projects.filter((p) => p.teams.includes(filters.team)) : projects), [projects, filters.team])
   const typeGroups = useMemo(() => buildTypeGroups(inTeam), [inTeam])
@@ -70,11 +80,12 @@ export function VoicePanel({ projects, teams, onCollapse }) {
         ) : (
           <div className="mt-8 flex flex-col gap-10">
             {groups.map(([year, items]) => (
-              <div key={year} className="grid gap-2 md:grid-cols-[5rem_1fr] md:gap-8">
-                <h3 className="text-2xl font-bold text-gold-400 tabular-nums md:sticky md:top-24 md:self-start md:pt-6">{year}</h3>
-                <ul className="surface rounded-lg border border-ink-700 bg-ink-900 px-4 sm:px-6">
-                  {items.map((project) => (
-                    <ProjectRow key={project.id} project={project} teamsById={teamsById} />
+              <div key={year} className="relative">
+                <YearMarker year={year} />
+                {/* pr-6: room for the character scraps that stick out of the rightmost cards, hover scale included (AnimatedHeight clips). */}
+                <ul className="grid items-start justify-items-center gap-x-8 gap-y-8 pr-6 md:grid-cols-2 md:justify-items-stretch xl:grid-cols-3">
+                  {items.map((project, i) => (
+                    <ProjectCard key={project.id} project={project} teamsById={teamsById} poster={posterByProject[project.id]} index={i} />
                   ))}
                 </ul>
               </div>

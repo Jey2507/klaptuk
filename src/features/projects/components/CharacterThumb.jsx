@@ -1,23 +1,23 @@
-import { useTranslation } from 'react-i18next'
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { cn } from '@/shared/lib/cn'
 import { Icon } from '@/shared/ui/Icon'
 import { Scrap } from '@/shared/ui/Scrap'
 import { Img } from '@/shared/ui/Img'
 
-const TILTS = [-4, 3, -2, 4]
+const TILTS = [-6, 4, 3, -5]
 
 /**
  * A voiced character on a small torn scrap: photo if there is one,
- * otherwise the first letter (or a mic for "supporting characters").
+ * otherwise the first letter (or a mic for "supporting characters"). A lead role is
+ * marked by the gold scrap and name only (no role line: the pile has no room for it).
+ * Sized so a 2x2 pile fits in the bottom-right corner of a voice card.
  */
-export function CharacterThumb({ role, index = 0, seed }) {
-  const { t } = useTranslation()
+export function CharacterThumb({ role, index = 0, seed, captionClassName }) {
   const { pick } = useLocalized()
   const name = pick(role.name)
 
   return (
-    <figure className="flex w-[4.75rem] flex-col items-center gap-1.5 text-center">
+    <figure className="flex w-[4.5rem] flex-col items-center gap-1.5 text-center">
       <Scrap
         seed={seed}
         tone={role.lead ? 'gold' : 'light'}
@@ -35,9 +35,8 @@ export function CharacterThumb({ role, index = 0, seed }) {
           </span>
         )}
       </Scrap>
-      <figcaption className="text-xs leading-tight">
+      <figcaption className={cn('text-[0.7rem] leading-tight', captionClassName)}>
         <span className={cn('block', role.lead ? 'font-semibold text-gold-300' : 'text-bone/80')}>{name}</span>
-        {role.lead && <span className="mt-0.5 block text-[0.65rem] text-muted">{t(`roles.${role.kind}`)}</span>}
       </figcaption>
     </figure>
   )

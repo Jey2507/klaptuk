@@ -24,7 +24,7 @@
   "showreel": {
     "eyebrow": "Voice",
     "title": "Hear how it sounds",
-    "description": "Dubbing, narration and translations: a few of the best pieces.",
+    "description": "Voice acting, narration and translations: a few of the best pieces.",
     "play": "Play"
   },
   "voice": {
@@ -61,6 +61,8 @@
   "posters": {
     "eyebrow": "Graphics",
     "title": "Posters",
+    "search": "Search by title",
+    "empty": "Nothing found. Try different filters.",
     "description": "Ukrainian localized posters for Clan Kaizoku and Tortuga releases.",
     "assist": "Poster assist",
     "commission": "Commissioned",
@@ -107,7 +109,7 @@
     "offer": [
       "Voice acting",
       "Translation",
-      "Posters and previews"
+      "Graphic design"
     ],
     "offerLabel": "What you can order"
   },
@@ -135,14 +137,7 @@
     "postersCount_other": "{{count}} posters"
   },
   "clan": {
-    "eyebrow": "Clan Kaizoku",
-    "posters_one": "poster",
-    "posters_other": "posters",
-    "since": "in the Clan since",
-    "projects_one": "voiced project",
-    "projects_other": "voiced projects",
-    "characters_one": "voiced character",
-    "characters_other": "voiced characters"
+    "eyebrow": "Clan Kaizoku"
   },
   "seo": {
     "title": "Klaptuk · voice actor, translator, poster designer",
@@ -153,5 +148,10 @@
   "filters": {
     "all": "All",
     "other": "Other"
+  },
+  "confirmLink": {
+    "title": "Open this link ({{service}})?",
+    "cancel": "Cancel",
+    "go": "Open"
   }
 }
