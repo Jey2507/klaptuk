@@ -4,7 +4,7 @@ Personal portfolio site for **Клаптик** (Roman, alias Shøsetsuma): Ukrai
 (Clan Kaizoku, Tortuga, Cat&Owl). Public site + an admin panel where he edits his own content.
 
 Content was imported from his Wikipedia user page: https://uk.wikipedia.org/wiki/Користувач:Klaptuk
-(CC BY-SA 4.0, attribution lives in the footer).
+(CC BY-SA 4.0; Klaptuk is the author, the footer only carries his own rights note at his request).
 
 ## Rules
 
