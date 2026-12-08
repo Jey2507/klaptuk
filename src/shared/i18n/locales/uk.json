@@ -47,7 +47,8 @@
   "roles": {
     "protagonist": "головний герой",
     "antagonist": "головний антагоніст",
-    "narrator": "оповідач"
+    "narrator": "оповідач",
+    "lead": "головна роль"
   },
   "types": {
     "anime": "Аніме",

@@ -84,8 +84,8 @@ export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
         {groups.length === 0 ? (
           <p className="animate-fade-in py-16 text-center text-muted">{t('voice.empty')}</p>
         ) : isList ? (
-          // Same order as the grid: newest year first.
-          <ProjectTable projects={groups.flatMap(([, items]) => items)} teamsById={teamsById} />
+          // Same year groups as the grid, newest first.
+          <ProjectTable groups={groups} teamsById={teamsById} />
         ) : (
           <div className="mt-8 flex flex-col gap-10">
             {groups.map(([year, items]) => (

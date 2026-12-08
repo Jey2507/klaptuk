@@ -45,7 +45,8 @@
   "roles": {
     "protagonist": "lead",
     "antagonist": "main antagonist",
-    "narrator": "narrator"
+    "narrator": "narrator",
+    "lead": "lead role"
   },
   "types": {
     "anime": "Anime",

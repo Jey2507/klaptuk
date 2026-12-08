@@ -7,6 +7,13 @@ export function formatYears({ yearFrom, yearTo }, ongoingLabel) {
   return `${yearFrom}–${yearTo}`
 }
 
+/** Hover hint for a lead role ("Головний герой", "Оповідач", ...), null for other roles. */
+export function leadHint(role, t) {
+  if (!role.lead) return null
+  const label = t(`roles.${role.kind}`, { defaultValue: t("roles.lead") })
+  return label.charAt(0).toUpperCase() + label.slice(1)
+}
+
 /** The role to show first: a lead role if there is one. */
 export function signatureRole(project) {
   return project.roles.find((r) => r.lead) ?? project.roles[0] ?? null
