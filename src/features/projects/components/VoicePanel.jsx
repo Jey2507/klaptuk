@@ -9,6 +9,8 @@ import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
 import { filterProjects, groupByYear } from '../lib/project-utils'
 import { ProjectFilters } from './ProjectFilters'
 import { ProjectCard } from './ProjectCard'
+import { ProjectTable } from './ProjectTable'
+import { useViewMode } from '@/shared/lib/useViewMode'
 
 // `group` is a format group key (shared/lib/type-groups); `team` is only set by "see the work" links.
 const EMPTY_FILTERS = { query: '', team: '', group: '', leadOnly: false }
@@ -23,6 +25,7 @@ export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
   // for every such navigation, so reading it once on mount is enough.
   const [filters, setFilters] = useState(() => (location.state?.team ? { ...EMPTY_FILTERS, team: location.state.team } : EMPTY_FILTERS))
   const [expanded, setExpanded] = useState(false)
+  const [view, setView] = useViewMode()
 
   const teamsById = useMemo(() => Object.fromEntries(teams.map((team) => [team.id, team])), [teams])
   // Klaptuk's own poster version for a project (first uploaded image), used as the row backdrop.
@@ -47,9 +50,10 @@ export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
     ...typeGroups.map((g) => ({ key: g.key, label: g.key === OTHER_GROUP ? t('filters.other') : t(`types.${g.key}`), count: g.count })),
   ]
 
-  // While filtering, show every match; otherwise collapse the long list.
+  // While filtering (or in the list view, which is for counting), show every match; otherwise collapse the long grid.
   const isFiltering = JSON.stringify(filters) !== JSON.stringify(EMPTY_FILTERS)
-  const canCollapse = !isFiltering && filtered.length > COLLAPSED_COUNT
+  const isList = view === 'list'
+  const canCollapse = !isList && !isFiltering && filtered.length > COLLAPSED_COUNT
   const visible = canCollapse && !expanded ? filtered.slice(0, COLLAPSED_COUNT) : filtered
   const groups = groupByYear(visible)
 
@@ -71,12 +75,17 @@ export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
           group={activeGroup?.key ?? ''}
           count={filtered.length}
           showCount={isFiltering}
+          view={view}
+          onViewChange={setView}
         />
       </div>
 
       <AnimatedHeight>
         {groups.length === 0 ? (
           <p className="animate-fade-in py-16 text-center text-muted">{t('voice.empty')}</p>
+        ) : isList ? (
+          // Same order as the grid: newest year first.
+          <ProjectTable projects={groups.flatMap(([, items]) => items)} teamsById={teamsById} />
         ) : (
           <div className="mt-8 flex flex-col gap-10">
             {groups.map(([year, items]) => (

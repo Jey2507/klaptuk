@@ -3,6 +3,7 @@ import { cn } from '@/shared/lib/cn'
 import { FilterChips } from '@/shared/ui/FilterChips'
 import { Icon } from '@/shared/ui/Icon'
 import { SearchField } from '@/shared/ui/SearchField'
+import { ViewToggle } from '@/shared/ui/ViewToggle'
 
 // One look for every "on" filter: gold outline with a light tint (no solid gold blocks).
 const ACTIVE = 'border-gold-400 bg-gold-400/10 font-semibold text-gold-300'
@@ -11,9 +12,9 @@ const IDLE = 'border-ink-600 text-muted hover:border-gold-500/60 hover:text-bone
 /**
  * Row 1: search + lead-only switch. Row 2: format chips (same as the posters tab), result count on the right.
  * `teamName` is set only when a team card's "see the work" link filtered the list: it shows as a removable chip.
- * `count` is shown only while `showCount` (i.e. something is filtered).
+ * `count` is shown only while `showCount` (i.e. something is filtered). `view`: tiles or list (ViewToggle, far right).
  */
-export function ProjectFilters({ filters, onChange, teamName, typeOptions, group, count, showCount }) {
+export function ProjectFilters({ filters, onChange, teamName, typeOptions, group, count, showCount, view, onViewChange }) {
   const { t } = useTranslation()
   const set = (patch) => onChange({ ...filters, ...patch })
 
@@ -71,6 +72,7 @@ export function ProjectFilters({ filters, onChange, teamName, typeOptions, group
         <p className="ml-auto text-sm text-muted tabular-nums" aria-live="polite">
           {showCount && <span className="animate-fade-in">{t('voice.count', { count })}</span>}
         </p>
+        <ViewToggle value={view} onChange={onViewChange} />
       </div>
     </div>
   )

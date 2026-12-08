@@ -7,7 +7,10 @@ import { FilterChips } from '@/shared/ui/FilterChips'
 import { SearchField } from '@/shared/ui/SearchField'
 import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
 import { Reveal } from '@/shared/ui/Reveal'
+import { ViewToggle } from '@/shared/ui/ViewToggle'
+import { useViewMode } from '@/shared/lib/useViewMode'
 import { PosterCard } from './PosterCard'
+import { PosterTable } from './PosterTable'
 
 const COLLAPSED_COUNT = 10
 
@@ -20,13 +23,15 @@ export function PostersPanel({ posters, onCollapse }) {
   const [query, setQuery] = useState('')
   const q = useDeferredValue(query).trim().toLowerCase()
   const [expanded, setExpanded] = useState(false)
+  const [view, setView] = useViewMode()
+  const isList = view === 'list'
 
   // Counts are poster versions (images), the same number the tab shows.
   const groups = useMemo(() => buildTypeGroups(posters, { weight: (p) => p.count ?? 1 }), [posters])
   const activeTypes = groups.find((g) => g.key === group)?.types
   const filtered = posters.filter((p) => matchesTypes(p, activeTypes) && (!q || text(p.title).includes(q)))
-  // While searching, show every match (like the voice tab); otherwise collapse the long list.
-  const canCollapse = !q && filtered.length > COLLAPSED_COUNT
+  // While searching (or in the list view, which is for counting), show every match; otherwise collapse the long grid.
+  const canCollapse = !isList && !q && filtered.length > COLLAPSED_COUNT
   const visible = canCollapse && !expanded ? filtered.slice(0, COLLAPSED_COUNT) : filtered
 
   const toggle = () => {
@@ -49,6 +54,7 @@ export function PostersPanel({ posters, onCollapse }) {
         <p className="ml-auto text-sm text-muted tabular-nums" aria-live="polite">
           {q && <span className="animate-fade-in">{t('works.postersCount', { count: countPosterImages(filtered) })}</span>}
         </p>
+        <ViewToggle value={view} onChange={setView} />
       </div>
 
       <AnimatedHeight className="-mx-3 px-3 pt-3">
@@ -56,14 +62,19 @@ export function PostersPanel({ posters, onCollapse }) {
           Each tile spans two subgrid rows (image, caption): same-size 2:3 tiles on one baseline per row,
           and the captions below them start on one line.
         */}
-        {filtered.length === 0 && <p className="animate-fade-in py-16 text-center text-muted">{t('posters.empty')}</p>}
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-8 pb-4 sm:grid-cols-3 lg:grid-cols-5">
-          {visible.map((poster, i) => (
-            <Reveal as="li" key={poster.id} delay={(i % 5) * 70} className="row-span-2 grid grid-rows-subgrid gap-y-3">
-              <PosterCard poster={poster} />
-            </Reveal>
-          ))}
-        </ul>
+        {filtered.length === 0 ? (
+          <p className="animate-fade-in py-16 text-center text-muted">{t('posters.empty')}</p>
+        ) : isList ? (
+          <PosterTable posters={filtered} />
+        ) : (
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-8 pb-4 sm:grid-cols-3 lg:grid-cols-5">
+            {visible.map((poster, i) => (
+              <Reveal as="li" key={poster.id} delay={(i % 5) * 70} className="row-span-2 grid grid-rows-subgrid gap-y-3">
+                <PosterCard poster={poster} />
+              </Reveal>
+            ))}
+          </ul>
+        )}
       </AnimatedHeight>
 
       {canCollapse && (

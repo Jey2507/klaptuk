@@ -109,6 +109,10 @@ newest first, all chapters open at once, no year column (the eyebrow carries the
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
 open the right tab. Scroll spy highlights the current nav item. Old URLs /voice, /posters redirect to their tabs, /about to the home page.
 Long lists collapse with "Показати всі"; collapsing scrolls smoothly back to the top of `#works`.
+Both tabs have a tiles/list switch (`shared/ui/ViewToggle`, right of the filter chips; one choice for both tabs, kept in
+localStorage by `useViewMode`). Klaptuk asked for the list to count titles: `ProjectTable` / `PosterTable` are numbered
+tables with every match (never collapsed) and a total in the footer; the voice table lists character names as text
+(the "names only on the card" rule is for the tile view).
 Only custom pages from the admin get their own route (/p/:slug) and an extra nav item.
 
 ## Motion

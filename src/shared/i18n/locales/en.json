@@ -133,7 +133,22 @@
     "voiceCount_one": "{{count}} project",
     "voiceCount_other": "{{count}} projects",
     "postersCount_one": "{{count}} poster",
-    "postersCount_other": "{{count}} posters"
+    "postersCount_other": "{{count}} posters",
+    "view": {
+      "label": "View",
+      "grid": "Tiles",
+      "list": "List"
+    },
+    "list": {
+      "number": "#",
+      "title": "Title",
+      "year": "Year",
+      "format": "Format",
+      "teams": "Teams",
+      "characters": "Characters",
+      "versions": "Versions",
+      "total": "Total"
+    }
   },
   "clan": {
     "eyebrow": "Clan Kaizoku"

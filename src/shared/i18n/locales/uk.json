@@ -141,7 +141,22 @@
     "postersCount_one": "{{count}} постер",
     "postersCount_few": "{{count}} постери",
     "postersCount_many": "{{count}} постерів",
-    "postersCount_other": "{{count}} постера"
+    "postersCount_other": "{{count}} постера",
+    "view": {
+      "label": "Вигляд",
+      "grid": "Плиткою",
+      "list": "Списком"
+    },
+    "list": {
+      "number": "№",
+      "title": "Назва",
+      "year": "Рік",
+      "format": "Формат",
+      "teams": "Команди",
+      "characters": "Персонажі",
+      "versions": "Версії",
+      "total": "Разом"
+    }
   },
   "clan": {
     "eyebrow": "Клан Кайзоку"
