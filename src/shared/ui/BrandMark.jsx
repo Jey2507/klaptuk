@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { cn } from '@/shared/lib/cn'
 import { Scrap } from './Scrap'
 
@@ -11,10 +12,23 @@ const SIZES = {
  * The handwritten "Клаптик" paper from Klaptuk's logo (cut out of the flag),
  * laid on a second, darker torn scrap. Used as the big name in the hero.
  *
- * The logo's own torn paper outline is shown as is. On hover it tilts slightly to the right.
+ * The logo's own torn paper outline is shown as is.
+ *
+ * Easter egg (Klaptuk's idea): each hover tilts the paper the other way (right, left, right...),
+ * and every 10th hover turns it upside down; the next 10 turn it back.
  */
+const FLIP_EVERY = 10
+const TILT = 3
+
 export function BrandMark({ size = 'md', className, alt = 'Клаптик' }) {
   const s = SIZES[size]
+  const [hovers, setHovers] = useState(0)
+  const [hovered, setHovered] = useState(false)
+  const upsideDown = Math.floor(hovers / FLIP_EVERY) % 2 === 1
+  // The hover that flips it shows the flip alone, no tilt on top.
+  const flipping = hovers > 0 && hovers % FLIP_EVERY === 0
+  const tilt = hovered && !flipping ? (hovers % 2 === 1 ? TILT : -TILT) : 0
+  const rotation = (upsideDown ? 180 : 0) + tilt
 
   return (
     <span className={cn('relative inline-flex items-center justify-center', s.box, className)}>
@@ -28,7 +42,17 @@ export function BrandMark({ size = 'md', className, alt = 'Клаптик' }) {
         className={cn('absolute! opacity-80', s.back)}
       />
       <span
-        className="relative inline-block rotate-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-(--ease-soft) hover:rotate-3"
+        onPointerEnter={() => {
+          setHovers((n) => n + 1)
+          setHovered(true)
+        }}
+        onPointerLeave={() => setHovered(false)}
+        style={{ rotate: `${rotation}deg` }}
+        className={cn(
+          'relative inline-block drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] transition-transform',
+          // The flip overshoots a little, like a flicked sheet of paper.
+          flipping ? 'duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)]' : 'duration-500 ease-(--ease-soft)',
+        )}
       >
         <img src="/brand/logo-mark.webp" alt={alt} width="480" height="229" className={cn('relative block w-auto', s.img)} />
       </span>
