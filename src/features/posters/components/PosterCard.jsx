@@ -5,6 +5,7 @@ import { cn } from '@/shared/lib/cn'
 import { Scrap } from '@/shared/ui/Scrap'
 import { PosterModal } from './PosterModal'
 import { Img } from '@/shared/ui/Img'
+import { ConfirmLink } from '@/shared/ui/ConfirmLink'
 
 /**
  * Poster on a torn scrap. Until images are uploaded through the admin,
@@ -13,6 +14,7 @@ import { Img } from '@/shared/ui/Img'
  * Click opens an enlarged view with details (assist, commission, versions).
  * Every tile is the same 2:3 box (Klaptuk's call: an even grid), the image fills it from the center.
  * Only the tile is cropped: the modal and the fullscreen viewer show the whole original.
+ * The caption links to the poster's Telegram post (`sourceUrl`) after a confirmation, like the voice cards.
  */
 export function PosterCard({ poster }) {
   const { t } = useTranslation()
@@ -70,7 +72,22 @@ export function PosterCard({ poster }) {
         </Scrap>
       </button>
 
-      {image ? <figcaption className="text-sm leading-snug font-semibold">{title}</figcaption> : <span aria-hidden="true" />}
+      {image ? (
+        <figcaption className="text-sm leading-snug font-semibold">
+          {poster.sourceUrl ? (
+            <ConfirmLink
+              url={poster.sourceUrl}
+              className="underline decoration-bone/30 underline-offset-4 transition-colors duration-200 hover:text-gold-300 hover:decoration-gold-400"
+            >
+              {title}
+            </ConfirmLink>
+          ) : (
+            title
+          )}
+        </figcaption>
+      ) : (
+        <span aria-hidden="true" />
+      )}
 
       {open && <PosterModal poster={poster} onClose={() => setOpen(false)} />}
     </figure>

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocalized } from '@/shared/i18n/useLocalized'
+import { linkIcon, serviceLabel } from '@/shared/lib/link-icon'
+import { ConfirmLink } from '@/shared/ui/ConfirmLink'
+import { Icon } from '@/shared/ui/Icon'
 import { countPosterImages } from '../hooks'
 import { PosterModal } from './PosterModal'
 
@@ -8,8 +11,8 @@ const TH = 'px-3 py-3 font-semibold'
 
 /**
  * Plain numbered list of posters (the "list" view), for counting: every match at once,
- * versions per row and their total in the footer (the same number the tab shows).
- * The title opens the same modal as a tile.
+ * the versions total in the footer (the same number the tab shows), no per-row count.
+ * The title opens the same modal as a tile; the link column goes to the Telegram post (with a confirmation).
  */
 export function PosterTable({ posters }) {
   const { t } = useTranslation()
@@ -24,8 +27,8 @@ export function PosterTable({ posters }) {
           <tr>
             <th scope="col" className={`${TH} w-12 pl-4 text-right`}>{t('works.list.number')}</th>
             <th scope="col" className={TH}>{t('works.list.title')}</th>
-            <th scope="col" className={`${TH} hidden sm:table-cell`}>{t('works.list.format')}</th>
-            <th scope="col" className={`${TH} pr-4 text-right`}>{t('works.list.versions')}</th>
+            <th scope="col" className={TH}>{t('works.list.link')}</th>
+            <th scope="col" className={`${TH} hidden pr-4 sm:table-cell`}>{t('works.list.format')}</th>
           </tr>
         </thead>
         <tbody>
@@ -45,8 +48,18 @@ export function PosterTable({ posters }) {
                   </button>
                   {type && <p className="mt-0.5 text-xs text-muted sm:hidden">{type}</p>}
                 </td>
-                <td className="hidden px-3 py-2.5 text-muted sm:table-cell">{type}</td>
-                <td className="py-2.5 pr-4 pl-3 text-right tabular-nums">{poster.count ?? 1}</td>
+                <td className="px-3 py-2.5">
+                  {poster.sourceUrl && (
+                    <ConfirmLink
+                      url={poster.sourceUrl}
+                      className="inline-flex items-center gap-1.5 text-bone/80 transition-colors duration-200 hover:text-gold-300"
+                    >
+                      <Icon name={linkIcon(poster.sourceUrl)} className="size-4 shrink-0" />
+                      {serviceLabel(poster.sourceUrl)}
+                    </ConfirmLink>
+                  )}
+                </td>
+                <td className="hidden py-2.5 pr-4 pl-3 text-muted sm:table-cell">{type}</td>
               </tr>
             )
           })}

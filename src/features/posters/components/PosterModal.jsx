@@ -4,7 +4,6 @@ import { cn } from '@/shared/lib/cn'
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { Icon } from '@/shared/ui/Icon'
 import { ImageViewer } from '@/shared/ui/ImageViewer'
-import { LinkButton } from '@/shared/ui/LinkButton'
 import { Img } from '@/shared/ui/Img'
 
 const label = 'text-xs font-semibold tracking-wider text-gold-400 uppercase'
@@ -316,14 +315,13 @@ export function PosterModal({ poster, onClose }) {
           ))}
         </div>
 
-        {(poster.count > 1 || poster.assist || poster.commission || poster.sourceUrl) && (
-          <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-700 pt-4">
+        {(poster.count > 1 || poster.assist || poster.commission) && (
+          <footer className="border-t border-ink-700 pt-4">
             <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] text-bone/80">
               {poster.count > 1 && <li>{t('posters.versions', { count: poster.count })}</li>}
               {poster.assist && <li>{t('posters.assist')}</li>}
               {poster.commission && <li>{t('posters.commission')}</li>}
             </ul>
-            {poster.sourceUrl && <LinkButton url={poster.sourceUrl} label={t('posters.source')} />}
           </footer>
         )}
       </div>

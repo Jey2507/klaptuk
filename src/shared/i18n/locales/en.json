@@ -143,6 +143,7 @@
     "list": {
       "number": "#",
       "title": "Title",
+      "link": "Link",
       "year": "Year",
       "format": "Format",
       "teams": "Teams",

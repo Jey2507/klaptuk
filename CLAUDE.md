@@ -112,7 +112,7 @@ Long lists collapse with "Показати всі"; collapsing scrolls smoothly 
 Both tabs have a tiles/list switch (`shared/ui/ViewToggle`, right of the filter chips; one choice for both tabs, kept in
 localStorage by `useViewMode`). Klaptuk asked for the list to count titles: `ProjectTable` / `PosterTable` are numbered
 tables with every match (never collapsed) and a total in the footer; the voice table lists character names as text
-(the "names only on the card" rule is for the tile view).
+(the "names only on the card" rule is for the tile view); the poster table has a link column (Telegram post) instead of per-row version counts.
 Only custom pages from the admin get their own route (/p/:slug) and an extra nav item.
 
 ## Motion
@@ -153,7 +153,7 @@ Keep scroll paint cheap: no `filter`/`backdrop-filter` animations on things insi
   2 columns only from md (narrower cards leave no room for text next to the pile), single column capped at max-w-sm.
   Character names appear ONLY there, never duplicated as text.
 - Sticky elements need ancestors without `overflow: hidden`: `AnimatedHeight` uses `overflow-y-clip` for that reason (x stays visible, the voice year hangs outside the grid).
-- Poster tiles have no external links under them; the tile opens `PosterModal` (details + Telegram source).
+- Poster tiles: the image opens `PosterModal` (details only, no links), the caption under it is a `ConfirmLink` to `sourceUrl` (plain text without one).
 
 ## Roadmap
 
