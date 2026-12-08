@@ -163,7 +163,9 @@ Keep scroll paint cheap: no `filter`/`backdrop-filter` animations on things insi
    JSON-LD and `public/og.png` (1200x630) in index.html. `vite.config.js` fills `%SITE_URL%` and emits robots.txt and
    sitemap.xml from `SITE_URL` or Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Deployed on Vercel from `main`.
    Public pages read Supabase via plain PostgREST `fetch` (content-source.js); the supabase-js client loads only in /admin.
-6. Custom domain (last step): DNS records at the registrar, HTTPS on the host, then put the final URL into
-   Supabase Auth (Site URL + redirect URLs) and `SITE_URL` in Vercel env (canonical/OG URLs and the sitemap follow),
-   redirect the old *.vercel.app domain. Then Google Search Console: verify the domain, submit `/sitemap.xml`.
-   Ask Klaptuk to link the site from his Telegram, YouTube and Wikipedia pages (links matter more than tags).
+6. ~~Custom domain~~ (done): **https://klaptuk.com**, registered at Cloudflare (Cloudflare Registrar, so DNS stays
+   in Cloudflare: `@` and `www` are CNAMEs to Vercel's per-project `*.vercel-dns-017.com` target, proxy OFF / "DNS only",
+   otherwise Vercel cannot issue the certificate). `www` and `klaptuk.vercel.app` 308-redirect to the apex.
+   `SITE_URL=https://klaptuk.com` is set in Vercel env, Supabase Auth Site URL + redirect URLs point to the domain.
+7. ~~Google Search Console~~ (done): Domain property verified by a `google-site-verification` TXT record in
+   Cloudflare (keep it), sitemap submitted, home page indexing requested. Still to do: ask Klaptuk to link the site from his Telegram, YouTube and Wikipedia pages (links matter more than tags).
