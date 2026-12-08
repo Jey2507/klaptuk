@@ -19,7 +19,8 @@ export function AnimatedHeight({ className, children }) {
 
   return (
     <div
-      className={cn('overflow-y-clip transition-[height] duration-500 ease-(--ease-soft)', className)}
+      // box-content: the measured height is the content's, so padding passed in className is added, not clipped.
+      className={cn('box-content overflow-y-clip transition-[height] duration-500 ease-(--ease-soft)', className)}
       style={{ height }}
     >
       <div ref={inner}>{children}</div>
