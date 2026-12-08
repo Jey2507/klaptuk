@@ -87,6 +87,9 @@
   "activities": [
     {
       "id": "youtube-translations",
+      "image": {
+        "url": "/media/teams/klaptuk-youtube.png"
+      },
       "period": {
         "uk": "до квітня 2023",
         "en": "until April 2023"

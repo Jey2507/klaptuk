@@ -36,7 +36,7 @@ export function WorksSection({ projects, posters, teams }) {
 
   return (
     <Section id="works">
-      <SectionHeading eyebrow={t('works.eyebrow')} title={t('works.title')} />
+      <SectionHeading eyebrow={t('works.eyebrow')} title={t('works.title')} description={t('works.description')} />
 
       <div role="tablist" className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5">
         {tabs.map((item, i) => {

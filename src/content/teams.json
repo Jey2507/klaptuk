@@ -119,7 +119,11 @@
       "uk": "ДокКульт / Docult",
       "en": "DocULT"
     },
-    "logo": null,
+    "logo": {
+      "url": "/media/teams/docult.png",
+      "source": "upload",
+      "kind": "avatar"
+    },
     "since": 2022,
     "role": {
       "uk": "Диктор каналу",

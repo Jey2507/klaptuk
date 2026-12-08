@@ -9,7 +9,7 @@ import { SectionHeading } from '@/shared/ui/SectionHeading'
 import { workStats } from '../lib/team-stats'
 import { ExternalLinks } from './ExternalLinks'
 import { LegalNote } from './LegalNote'
-import { TeamLogo } from './TeamLogo'
+import { ChannelAvatar, TeamLogo } from './TeamLogo'
 import { Img } from '@/shared/ui/Img'
 import { Reveal } from '@/shared/ui/Reveal'
 import { InlineText } from '@/shared/ui/InlineText'
@@ -47,6 +47,7 @@ export function TeamsSection({ teams, projects = [], posters = [], excludeIds = 
       order: 100 + i,
       status: activity.status,
       icon: 'youtube',
+      image: activity.image,
       eyebrow: pick(activity.period),
       title: activity.title,
       subtitle: t('teams.youtubeTitle'),
@@ -139,6 +140,8 @@ function ChapterPanel({ chapter }) {
       <header className="relative flex items-center gap-4">
         {team ? (
           <TeamLogo team={team} name={name} className="size-16 text-2xl" />
+        ) : chapter.image?.url ? (
+          <ChannelAvatar logo={{ kind: 'avatar', ...chapter.image }} className="size-16" />
         ) : (
           <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-md border border-ink-600 text-gold-400">
             <Icon name={chapter.icon} className="size-7" />
@@ -155,7 +158,7 @@ function ChapterPanel({ chapter }) {
       </header>
 
       {chapter.quote && (
-        <blockquote className="relative border-l-2 border-gold-400 pl-5 leading-relaxed text-pretty text-bone/90">
+        <blockquote className="relative border-l-2 border-gold-400 pl-5 leading-relaxed italic text-pretty text-bone/90">
           {pick(chapter.quote)}
         </blockquote>
       )}

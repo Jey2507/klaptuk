@@ -82,13 +82,13 @@ Data model notes:
   grid); the modal and fullscreen viewer always show the uncropped original. Any image in the
   modal opens `shared/ui/ImageViewer` (fullscreen, wheel/pinch/double-tap zoom, drag to pan). Filled by `scripts/fetch-posters.mjs` (project cover first, then
   AniList / en.wikipedia), `null` when unsure. Klaptuk must be able to replace it in the admin.
-- Previews (300+) are intentionally NOT a gallery: only a text callout ("300+") in `ClanSection`, under the story text on the left.
+- Previews (500+) are intentionally NOT a gallery: only a text callout ("500+") in `ClanSection`, under the story text on the left.
 - Profile `showreel[{ youtubeId, title{uk,en}, note?{uk,en} }]`: voice samples right after the hero, first = main video.
   Lite embed (thumbnail until click). Edited in `/admin/showreel` (paste any YouTube link,
   `parseYouTubeId` in `features/profile/lib/youtube.js`), saved via `contentSource.updateProfile` (in-memory
   until Supabase, then upsert into `profile`).
-- Team: `since` = year Klaptuk joined (shown as "з 2020 року"), `story{uk,en}` = his part in the team (column added in `0003_team_story.sql`), `logo { url, source } | null` (first letter on a
-  scrap until uploaded in the admin), optional `disclaimer` (collapsed "Правова примітка"). Per-team counts are computed, "Дивитись роботи" links to
+- Team: `since` = year Klaptuk joined (shown as "з 2020 року"), `story{uk,en}` = his part in the team (column added in `0003_team_story.sql`), `logo { url, source, kind? } | null` (first letter on a
+  scrap until uploaded; line-art logos are recolored white, `kind: "avatar"` = full-color channel avatar in a circle, e.g. DocULT), optional `disclaimer` (collapsed "Правова примітка"). Per-team counts are computed, "Дивитись роботи" links to
   `/#voice` with router `state.team`, which `VoicePanel` applies as its team filter (shown as a removable chip; there are no team chips).
 - Profile `contacts[{ kind, role{uk,en}, label, url }]`: `role` is the small line on the button
   (Написати / Канал / YouTube) so two Telegram links are not confused; the first contact is the gold primary.
@@ -103,8 +103,8 @@ Data model notes:
 The public site is ONE page (`HomePage`) with anchored sections, in order:
 hero (`#top`: role, name, bio, CTAs, portraits), `#showreel`, `#clan`, `#works`, `#teams`, `#contacts`.
 `#clan` (`ClanSection`) = profile `clan { title, teamIds }` (Kaizoku + Tortuga): first team's `description` is its quote,
-`story` is Klaptuk's part (left column, then the 300+ previews note); the right column holds the team cards (logo, links, "Дивитись роботи"), no stats or covers. `#teams` ("Інші команди") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube),
-newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Голос, Клан Кайзоку, Команди). Voice and poster tabs share the same search field (`SearchField`; posters search by title, all matches shown while searching) and format chips with counts (`FilterChips` + `buildTypeGroups` in shared: rare formats and untyped items go under "Інше").
+`story` is Klaptuk's part (left column, then the 500+ previews note); the right column holds the team cards (logo, links, "Дивитись роботи"), no stats or covers. `#teams` ("Інші проєкти", nav "Проєкти") is a timeline of the other teams (Cat&Owl, DocULT) and `profile.activities` (own YouTube, optional `image { url }` avatar, else a YouTube icon),
+newest first, all chapters open at once, no year column (the eyebrow carries the date, status pill next to it). Eyebrows match the nav item names (Голос, Клан Кайзоку, Проєкти). Quotes (`blockquote`) are italic. Voice and poster tabs share the same search field (`SearchField`; posters search by title, all matches shown while searching) and format chips with counts (`FilterChips` + `buildTypeGroups` in shared: rare formats and untyped items go under "Інше").
 `#works` (`pages/public/sections/WorksSection.jsx`) holds two big tab buttons, left "Озвучення" and right
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
 open the right tab. Scroll spy highlights the current nav item. Old URLs /voice, /posters redirect to their tabs, /about to the home page.

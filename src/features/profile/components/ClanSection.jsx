@@ -34,14 +34,14 @@ export function ClanSection({ clan, teams = [] }) {
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
         <Reveal variant="left">
           {main.description && (
-            <blockquote className="border-l-2 border-gold-400 pl-5 text-lg leading-relaxed text-pretty text-bone/90">
+            <blockquote className="border-l-2 border-gold-400 pl-5 text-lg leading-relaxed italic text-pretty text-bone/90">
               {pick(main.description)}
             </blockquote>
           )}
           {main.story && <p className="mt-6 max-w-[65ch] leading-relaxed text-pretty text-bone/80"><InlineText text={pick(main.story)} /></p>}
           {/* Previews are described, not shown as a gallery. */}
           <p className="mt-6 flex max-w-[65ch] items-baseline gap-3 border-t border-ink-700 pt-6 text-[0.95rem] leading-relaxed text-bone/80">
-            <span className="shrink-0 text-xl font-bold text-gold-400">300+</span>
+            <span className="shrink-0 text-xl font-bold text-gold-400">500+</span>
             {t('posters.previews')}
           </p>
         </Reveal>

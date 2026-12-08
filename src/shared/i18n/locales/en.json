@@ -3,7 +3,7 @@
     "showreel": "Voice",
     "voice": "Voice work",
     "posters": "Posters",
-    "teams": "Teams",
+    "teams": "Projects",
     "contacts": "Contact",
     "menu": "Menu",
     "close": "Close",
@@ -23,8 +23,8 @@
   },
   "showreel": {
     "eyebrow": "Voice",
-    "title": "Hear how it sounds",
-    "description": "Voice acting, narration and translations: a few of the best pieces.",
+    "title": "Maybe you have heard me somewhere?)",
+    "description": "Listen to my range of voices.",
     "play": "Play"
   },
   "voice": {
@@ -68,7 +68,7 @@
     "assist": "Poster assist",
     "commission": "Commissioned",
     "source": "Telegram",
-    "previews": "Besides posters, I design title previews for the Clan Kaizoku Telegram channel. There are more than 300 of them.",
+    "previews": "Besides posters, I design previews for the Clan Kaizoku Telegram channel. There are more than 500 of them.",
     "showAll": "Show all ({{count}})",
     "showLess": "Show less",
     "versions_one": "{{count}} version",
@@ -90,8 +90,8 @@
     "hint": "Scroll, pinch or double-click to zoom"
   },
   "teams": {
-    "eyebrow": "Teams",
-    "title": "Other teams",
+    "eyebrow": "Projects",
+    "title": "Other projects",
     "since": "since {{year}}",
     "showWorks": "See the work",
     "legal": "Legal note",
@@ -128,7 +128,7 @@
   },
   "works": {
     "eyebrow": "Work",
-    "title": "Voice work and posters",
+    "title": "My work list",
     "voice": "Voice work",
     "posters": "Posters",
     "voiceCount_one": "{{count}} project",
@@ -149,7 +149,8 @@
       "characters": "Characters",
       "versions": "Versions",
       "total": "Total"
-    }
+    },
+    "description": "Everything I have worked on during my time in fan dubbing is gathered here. Most fan dubbers say they cannot remember everything they have worked on. So I wrote all of mine down and kept it here)"
   },
   "clan": {
     "eyebrow": "Clan Kaizoku"
