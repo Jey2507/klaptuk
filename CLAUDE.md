@@ -151,7 +151,9 @@ Keep scroll paint cheap: no `filter`/`backdrop-filter` animations on things insi
   only on #showreel (gold), #clan (blue) and #contacts (blue halo centered behind the card). Do not add it to every section.
   Contact buttons tint icon and hover border with the platform color (`--color-telegram`, `--color-youtube`).
 - Cards: `rounded-lg border-ink-700 bg-ink-900`. Voice work = `ProjectCard` grid (3 per row on xl, year heading (`YearMarker`: above the group below xl, from xl it follows the scroll and glides from above the group to the left of the grid)
-  for each group): Klaptuk's poster version (else the title cover) fills the card, title and meta over its
+  for each group): the image fills the card (`cardImage` in `features/projects/lib/project-utils.js`, shared with the admin
+  "Кадр на картці" preview): a cover Klaptuk set by hand (`source` upload/url/poster) wins, then his poster version, then
+  an imported cover (anilist/wikipedia), title and meta over its
   darkened bottom, the title itself is the project link (`shared/ui/ConfirmLink`: asks "go there?" in a small dialog first, no link buttons on the card); the character scraps (photo or first letter) are a loose 2x2 pile in the bottom-right corner,
   opposite the text, sticking out of the right edge (`-right-3`, grid has `pr-6` so AnimatedHeight does not clip it, hover scale included),
   each scrap nudged and tilted differently, over a corner shade; names on a dark pill, no role line (lead = gold scrap);

@@ -6,9 +6,10 @@ import { Img } from '@/shared/ui/Img'
 import { ConfirmLink } from '@/shared/ui/ConfirmLink'
 import { Reveal } from '@/shared/ui/Reveal'
 import { CharacterThumb } from './CharacterThumb'
+import { cardImage } from '../lib/project-utils'
 
 /**
- * One voiced project as a card: the poster (Klaptuk's own version, else the title cover)
+ * One voiced project as a card: the image (a cover set by hand, else Klaptuk's poster version, else the imported cover)
  * fills the card, with meta and title over its darkened bottom; the title links to the
  * project's channel after a confirmation dialog. The characters
  * Klaptuk voiced (names live only there) are a loose 2x2 pile of scraps in the bottom-right
@@ -31,7 +32,7 @@ export function ProjectCard({ project, teamsById, poster, index = 0 }) {
   // Format on one line, teams on their own: together they wrapped mid-name in narrow cards.
   const meta = [project.type && t(`types.${project.type}`)].filter(Boolean)
   const teams = project.teams.map((id) => pick(teamsById[id]?.name) || id).join(' × ')
-  const image = poster ?? project.cover?.url
+  const image = cardImage(project, poster)
   const hasRoles = project.roles.length > 0
   // Every project has one link (Telegram, YouTube or Толока): the title itself leads there.
   const link = project.links[0]

@@ -1,6 +1,19 @@
 import { matchesTypes } from '@/shared/lib/type-groups'
 
 /** "2024", "2024–2025" or "2023 – present". */
+// Cover sources Klaptuk set himself in the admin (upload, pasted link, picked poster), as opposed to imported ones.
+const MANUAL_COVER = new Set(['upload', 'url', 'poster'])
+
+/**
+ * The card background: a cover Klaptuk set by hand wins, then his poster version, then an imported cover.
+ * `coverUrl` overrides `project.cover.url` (the admin passes a local preview of a not yet uploaded file).
+ */
+export function cardImage(project, posterUrl, coverUrl = project.cover?.url) {
+  const cover = project.cover
+  const manual = cover && (cover.file || MANUAL_COVER.has(cover.source))
+  return (manual && coverUrl) || posterUrl || coverUrl || null
+}
+
 export function formatYears({ yearFrom, yearTo }, ongoingLabel) {
   if (yearTo === null) return `${yearFrom} – ${ongoingLabel}`
   if (yearTo === yearFrom) return String(yearFrom)

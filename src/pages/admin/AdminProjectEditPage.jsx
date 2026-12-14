@@ -24,6 +24,8 @@ import { asideFrame, dangerButton, errorText, inputClass, primaryButton, seconda
 import { useUnsavedGuard } from './components/useUnsavedGuard'
 import { PosterImagePicker } from './components/PosterImagePicker'
 import { Loader } from '@/shared/ui/Loader'
+import { previewUrl } from '@/shared/lib/image'
+import { cardImage } from '@/features/projects/lib/project-utils'
 
 const KINDS = [
   { value: 'protagonist', label: 'Головний герой' },
@@ -163,9 +165,10 @@ function ProjectEditor({ project, projects }) {
   // Hero portraits point at a role by project id + Ukrainian name, so renaming such a role unlinks it.
   const heroNames = new Set((profile?.heroCharacters ?? []).filter((h) => h.projectId === project?.id).map((h) => h.character))
 
-  // The card shows Klaptuk's poster version when there is one, else the title cover (same as VoicePanel).
-  const cardImage =
-    posters.find((p) => project && p.projectId === project.id && p.images?.[0]?.url)?.images[0].url ?? draft.cover?.url
+  // Same choice as the site card (ProjectCard); a just-picked file has no url yet, so it is previewed locally.
+  const posterImage = posters.find((p) => project && p.projectId === project.id && p.images?.[0]?.url)?.images[0].url
+  const coverImage = draft.cover?.file ? previewUrl(draft.cover.file) : draft.cover?.url
+  const framedImage = cardImage(draft, posterImage, coverImage)
 
   const submit = (event) => {
     event.preventDefault()
@@ -208,7 +211,7 @@ function ProjectEditor({ project, projects }) {
           back={<BackLink to="/admin/projects">Усі проєкти</BackLink>}
           heading={isNew ? 'Новий проєкт' : project.title.uk}
           title="Обкладинка"
-          hint="Фон картки проєкту на сайті, якщо для нього ще немає постера Клаптика."
+          hint="Фон картки проєкту на сайті. Завантажена чи вибрана вручну обкладинка показується замість постера Клаптика."
         >
           <SingleImagePicker
             value={draft.cover}
@@ -288,7 +291,7 @@ function ProjectEditor({ project, projects }) {
             title="Кадр на картці"
             description="Картка на сайті майже квадратна, тож високий постер обрізається. Перетягніть зображення вгору чи вниз або скористайтеся повзунком, щоб у кадрі було головне."
           >
-            <PosterFramer image={cardImage} value={draft.posterY} onChange={(v) => set('posterY', v)} />
+            <PosterFramer image={framedImage} value={draft.posterY} onChange={(v) => set('posterY', v)} />
           </FormSection>
 
           <FormSection
