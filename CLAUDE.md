@@ -109,10 +109,15 @@ newest first, all chapters open at once, no year column (the eyebrow carries the
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
 open the right tab. Scroll spy highlights the current nav item. Old URLs /voice, /posters redirect to their tabs, /about to the home page.
 Long lists collapse with "Показати всі"; collapsing scrolls smoothly back to the top of `#works`.
+Under the panel a card offers the other tab ("Поглянути постери?" / "Переглянути озвучення?", Klaptuk asked for it:
+on a phone the tabs are out of sight at the bottom); it switches the tab and scrolls back to the top of `#works`.
 Both tabs have a tiles/list switch (`shared/ui/ViewToggle`, right of the filter chips; one choice for both tabs, kept in
 localStorage by `useViewMode`). Klaptuk asked for the list to count titles: `ProjectTable` / `PosterTable` are numbered
 tables with every match (never collapsed) and a total in the footer; the voice table lists character names as text
 (the "names only on the card" rule is for the tile view); the poster table has a link column (Telegram post) instead of per-row version counts.
+Crashes show `pages/public/ErrorPage` (router `errorElement` on the public and admin roots, without the layout): text
+exactly as Klaptuk asked, "Помилочка, перезавантажте сторінку бум ласка", plus a reload button. `shared/lib/translate-guard.js`
+(imported first in main.jsx) keeps browser page translation from crashing React (NotFoundError on insertBefore/removeChild).
 Only custom pages from the admin get their own route (/p/:slug) and an extra nav item.
 
 ## Motion

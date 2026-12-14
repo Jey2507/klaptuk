@@ -5,6 +5,7 @@ import { PublicLayout } from './layouts/PublicLayout'
 import HomePage from '@/pages/public/HomePage'
 import CustomPage from '@/pages/public/CustomPage'
 import NotFoundPage from '@/pages/public/NotFoundPage'
+import ErrorPage from '@/pages/public/ErrorPage'
 
 // The admin is code-split: visitors never download it.
 const admin = (load) => async () => ({ Component: (await load()).default })
@@ -12,16 +13,19 @@ const admin = (load) => async () => ({ Component: (await load()).default })
 export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: <HomePage /> },
       // Old multi-page URLs now point at sections of the one-page site.
       ...['voice', 'posters'].map((id) => ({ path: id, element: <Navigate to={`/#${id}`} replace /> })),
       { path: 'about', element: <Navigate to="/" replace /> },
-      { path: 'p/:slug', element: <CustomPage /> },      { path: '*', element: <NotFoundPage /> },
+      { path: 'p/:slug', element: <CustomPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
   {
     path: 'admin',
+    errorElement: <ErrorPage />,
     // Shown while the lazy admin chunk loads on a direct visit.
     hydrateFallbackElement: <PageLoader />,
     children: [

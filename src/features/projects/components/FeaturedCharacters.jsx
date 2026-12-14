@@ -37,9 +37,9 @@ export function FeaturedCharacters({ picks, projects }) {
             {/* Solid dark base + tall gradient keeps text readable on bright art (yellow, light green). */}
             <figcaption
               title={pick(project.title)}
-              className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950 from-35% via-ink-950/75 to-transparent px-2.5 pt-12 pb-2.5"
+              className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950 from-35% via-ink-950/75 to-transparent px-2 pt-12 pb-2 sm:px-2.5 sm:pb-2.5"
             >
-              <span className="block text-sm leading-tight font-semibold text-bone [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
+              <span className="block text-xs leading-tight font-semibold text-bone hyphens-auto [overflow-wrap:anywhere] sm:text-sm [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
                 {pick(role.name)}
               </span>
               {/* Only the character name by default; the project title slides in on hover (grid-rows trick). */}

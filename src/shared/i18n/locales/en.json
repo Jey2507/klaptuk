@@ -118,6 +118,10 @@
     "rights": "All rights to the content belong to their owners. If you are an owner and want something removed, please contact me.",
     "top": "Back to top"
   },
+  "error": {
+    "title": "Oops, something broke. Please reload the page",
+    "reload": "Reload"
+  },
   "notFound": {
     "title": "This scrap got lost",
     "text": "The page does not exist or has moved."
@@ -135,6 +139,10 @@
     "voiceCount_other": "{{count}} projects",
     "postersCount_one": "{{count}} poster",
     "postersCount_other": "{{count}} posters",
+    "next": {
+      "voice": "See my voice work?",
+      "posters": "See my posters?"
+    },
     "view": {
       "label": "View",
       "grid": "Tiles",

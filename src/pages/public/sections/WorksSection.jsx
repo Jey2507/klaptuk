@@ -34,6 +34,14 @@ export function WorksSection({ projects, posters, teams }) {
     { id: 'posters', icon: 'image', title: t('works.posters'), caption: t('works.postersCount', { count: countPosterImages(posters) }) },
   ]
 
+  const switchTab = (id) => navigate({ hash: id }, { replace: true, state: { keepScroll: true }, preventScrollReset: true })
+  // At the bottom of a long list the tabs are far away: offer the other tab right there.
+  const other = tabs.find((item) => item.id !== tab)
+  const openOther = () => {
+    switchTab(other.id)
+    scrollToWorks()
+  }
+
   return (
     <Section id="works">
       <SectionHeading eyebrow={t('works.eyebrow')} title={t('works.title')} description={t('works.description')} />
@@ -50,7 +58,7 @@ export function WorksSection({ projects, posters, teams }) {
               aria-selected={active}
               aria-controls="works-panel"
               // Header links scroll to #works; the tabs themselves only switch, so the page stays put.
-              onClick={() => !active && navigate({ hash: item.id }, { replace: true, state: { keepScroll: true }, preventScrollReset: true })}
+              onClick={() => !active && switchTab(item.id)}
               className={cn(
                 'group flex items-center gap-4 rounded-xl border p-5 text-left transition-all duration-300 ease-(--ease-soft) focus-visible:outline-offset-4 sm:p-6',
                 item.id === 'posters' && 'sm:flex-row-reverse sm:text-right',
@@ -88,6 +96,23 @@ export function WorksSection({ projects, posters, teams }) {
           )}
         </div>
       </AnimatedHeight>
+
+      <div className="mt-12 flex justify-center pb-2">
+        <button
+          type="button"
+          onClick={openOther}
+          className="group surface flex w-full max-w-sm items-center gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4 text-left transition-colors duration-300 ease-(--ease-soft) hover:border-gold-400/40 hover:bg-ink-800"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-ink-800 text-muted transition-colors duration-300 group-hover:text-gold-300">
+            <Icon name={other.icon} className="size-5" />
+          </span>
+          <span className="flex-1">
+            <span key={other.id} className="block animate-fade-up font-semibold text-bone">{t(`works.next.${other.id}`)}</span>
+            <span className="block text-sm text-muted">{other.caption}</span>
+          </span>
+          <Icon name="arrowUp" className="size-5 shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-gold-300" />
+        </button>
+      </div>
     </Section>
   )
 }
