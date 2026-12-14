@@ -11,10 +11,26 @@ import { ProjectFilters } from './ProjectFilters'
 import { ProjectCard } from './ProjectCard'
 import { ProjectTable } from './ProjectTable'
 import { useViewMode } from '@/shared/lib/useViewMode'
+import { fillRows, useGridColumns } from '@/shared/lib/useGridColumns'
 
 // `group` is a format group key (shared/lib/type-groups); `team` is only set by "see the work" links.
 const EMPTY_FILTERS = { query: '', team: '', group: '', leadOnly: false }
 const COLLAPSED_COUNT = 8
+// Mirrors the card grid classes below (md:grid-cols-2 xl:grid-cols-3).
+const GRID_COLUMNS = { base: 1, md: 2, xl: 3 }
+
+/** About `min` projects, but every year group shows whole rows (no half-empty last row). */
+function collapseGroups(groups, min, cols) {
+  const out = []
+  let shown = 0
+  for (const [year, items] of groups) {
+    if (shown >= min) break
+    const take = fillRows(items.length, min - shown, cols)
+    out.push([year, items.slice(0, take)])
+    shown += take
+  }
+  return out
+}
 
 /** Voice work list with filters. `onCollapse` lets the parent scroll back up. */
 export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
@@ -26,6 +42,7 @@ export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
   const [filters, setFilters] = useState(() => (location.state?.team ? { ...EMPTY_FILTERS, team: location.state.team } : EMPTY_FILTERS))
   const [expanded, setExpanded] = useState(false)
   const [view, setView] = useViewMode()
+  const cols = useGridColumns(GRID_COLUMNS)
 
   const teamsById = useMemo(() => Object.fromEntries(teams.map((team) => [team.id, team])), [teams])
   // Klaptuk's own poster version for a project (first uploaded image), used as the row backdrop.
@@ -54,8 +71,8 @@ export function VoicePanel({ projects, posters = [], teams, onCollapse }) {
   const isFiltering = JSON.stringify(filters) !== JSON.stringify(EMPTY_FILTERS)
   const isList = view === 'list'
   const canCollapse = !isList && !isFiltering && filtered.length > COLLAPSED_COUNT
-  const visible = canCollapse && !expanded ? filtered.slice(0, COLLAPSED_COUNT) : filtered
-  const groups = groupByYear(visible)
+  const allGroups = groupByYear(filtered)
+  const groups = canCollapse && !expanded ? collapseGroups(allGroups, COLLAPSED_COUNT, cols) : allGroups
 
   const toggle = () => {
     if (expanded) onCollapse?.()

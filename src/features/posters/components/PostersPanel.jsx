@@ -9,10 +9,13 @@ import { ShowMoreButton } from '@/shared/ui/ShowMoreButton'
 import { Reveal } from '@/shared/ui/Reveal'
 import { ViewToggle } from '@/shared/ui/ViewToggle'
 import { useViewMode } from '@/shared/lib/useViewMode'
+import { fillRows, useGridColumns } from '@/shared/lib/useGridColumns'
 import { PosterCard } from './PosterCard'
 import { PosterTable } from './PosterTable'
 
 const COLLAPSED_COUNT = 10
+// Mirrors the tile grid classes below (grid-cols-2 sm:grid-cols-3 lg:grid-cols-5).
+const GRID_COLUMNS = { base: 2, sm: 3, lg: 5 }
 
 const text = (field) => [field?.uk, field?.en].filter(Boolean).join(' ').toLowerCase()
 
@@ -25,6 +28,7 @@ export function PostersPanel({ posters, onCollapse }) {
   const [expanded, setExpanded] = useState(false)
   const [view, setView] = useViewMode()
   const isList = view === 'list'
+  const cols = useGridColumns(GRID_COLUMNS)
 
   // Counts are poster versions (images), the same number the tab shows.
   const groups = useMemo(() => buildTypeGroups(posters, { weight: (p) => p.count ?? 1 }), [posters])
@@ -32,7 +36,7 @@ export function PostersPanel({ posters, onCollapse }) {
   const filtered = posters.filter((p) => matchesTypes(p, activeTypes) && (!q || text(p.title).includes(q)))
   // While searching (or in the list view, which is for counting), show every match; otherwise collapse the long grid.
   const canCollapse = !isList && !q && filtered.length > COLLAPSED_COUNT
-  const visible = canCollapse && !expanded ? filtered.slice(0, COLLAPSED_COUNT) : filtered
+  const visible = canCollapse && !expanded ? filtered.slice(0, fillRows(filtered.length, COLLAPSED_COUNT, cols)) : filtered
 
   const toggle = () => {
     if (expanded) onCollapse?.()

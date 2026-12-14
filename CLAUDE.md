@@ -108,7 +108,8 @@ newest first, all chapters open at once, no year column (the eyebrow carries the
 `#works` (`pages/public/sections/WorksSection.jsx`) holds two big tab buttons, left "Озвучення" and right
 "Постери"; the active tab lives in the URL hash (`/#voice`, `/#posters`, see `useHashTab`), so header links
 open the right tab. Scroll spy highlights the current nav item. Old URLs /voice, /posters redirect to their tabs, /about to the home page.
-Long lists collapse with "Показати всі"; collapsing scrolls smoothly back to the top of `#works`.
+Long lists collapse with "Показати всі"; collapsing scrolls smoothly back to the top of `#works`. Collapsed grids show
+whole rows only (`useGridColumns` + `fillRows`, per year group in voice): keep their `GRID_COLUMNS` in sync with the grid classes.
 Under the panel a card offers the other tab ("Поглянути постери?" / "Переглянути озвучення?", Klaptuk asked for it:
 on a phone the tabs are out of sight at the bottom); it switches the tab and scrolls back to the top of `#works`.
 Both tabs have a tiles/list switch (`shared/ui/ViewToggle`, right of the filter chips; one choice for both tabs, kept in
