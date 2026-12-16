@@ -21,8 +21,13 @@ const control =
  * Fullscreen image viewer: the image fits the screen, then zooms with the wheel, pinch, double click/tap
  * or the +/- buttons, and pans by dragging. Esc or X closes it. Rendered in a portal as its own modal
  * dialog, so it stacks above another open dialog.
+ *
+ * Optional game hooks (the "Де лого?" posters):
+ * - `onTap({ x, y }, rect)`: a single tap or click on the image, `x`/`y` in percent of it, `rect` its size on screen now;
+ * - `overlay(scale)`: rendered over the image in the same transformed layer, so it pans and zooms with it;
+ * - `toolbar`: extra content on the left of the top bar, `footer`: content at the bottom (replaces the hint).
  */
-export function ImageViewer({ src, alt, onClose }) {
+export function ImageViewer({ src, alt, onClose, onTap, overlay, toolbar, footer }) {
   const { t } = useTranslation()
   const dialogRef = useRef(null)
   const stageRef = useRef(null)
@@ -33,6 +38,14 @@ export function ImageViewer({ src, alt, onClose }) {
   const pointers = useRef(new Map())
   const gesture = useRef(null)
   const lastTap = useRef(null)
+  const multiTouch = useRef(false)
+  // The image's layout box in the stage, for the overlay layer (same box, same transform).
+  const [box, setBox] = useState(null)
+
+  const measure = useCallback(() => {
+    const img = imgRef.current
+    if (img?.naturalWidth) setBox({ left: img.offsetLeft, top: img.offsetTop, width: img.offsetWidth, height: img.offsetHeight })
+  }, [])
 
   /** Keeps the zoomed image covering the stage: no panning past its edges. */
   const setView = useCallback((next) => {
@@ -86,10 +99,13 @@ export function ImageViewer({ src, alt, onClose }) {
 
   // Re-clamp when the window is resized or rotated.
   useEffect(() => {
-    const onResize = () => setView(viewRef.current)
+    const onResize = () => {
+      measure()
+      setView(viewRef.current)
+    }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
-  }, [setView])
+  }, [setView, measure])
 
   const startGesture = () => {
     const pts = [...pointers.current.values()]
@@ -105,7 +121,10 @@ export function ImageViewer({ src, alt, onClose }) {
     if (e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
     pointers.current.set(e.pointerId, toStage(e.clientX, e.clientY))
-    if (pointers.current.size === 1) lastTap.current = { ...lastTap.current, down: { x: e.clientX, y: e.clientY } }
+    if (pointers.current.size === 1) {
+      multiTouch.current = false
+      lastTap.current = { ...lastTap.current, down: { x: e.clientX, y: e.clientY } }
+    } else multiTouch.current = true // a pinch never ends in a tap
     startGesture()
     setDragging(true)
   }
@@ -135,8 +154,15 @@ export function ImageViewer({ src, alt, onClose }) {
 
     // Double tap / double click: zoom in at that point, or back to fit.
     const down = lastTap.current?.down
-    const isTap = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8
+    const isTap = down && !multiTouch.current && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8
     if (!isTap) return (lastTap.current = null)
+    if (onTap) {
+      // The stage holds the pointer capture, so the event target is the stage: check the image bounds instead.
+      const r = imgRef.current.getBoundingClientRect()
+      const x = ((e.clientX - r.left) / r.width) * 100
+      const y = ((e.clientY - r.top) / r.height) * 100
+      if (x >= 0 && x <= 100 && y >= 0 && y <= 100) onTap({ x, y }, r)
+    }
     const now = performance.now()
     if (lastTap.current?.at && now - lastTap.current.at < DOUBLE_TAP_MS) {
       lastTap.current = null
@@ -178,16 +204,30 @@ export function ImageViewer({ src, alt, onClose }) {
           src={src}
           alt={alt}
           draggable={false}
+          onLoad={measure}
           style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
           className={cn(
             'block h-auto max-h-full w-auto max-w-full min-w-0 object-contain will-change-transform',
             !dragging && 'transition-transform duration-200 ease-(--ease-soft)',
           )}
         />
+        {overlay && box && (
+          // Same box and transform as the image (transform-origin is the box center for both).
+          <div
+            className={cn(
+              'pointer-events-none absolute will-change-transform',
+              !dragging && 'transition-transform duration-200 ease-(--ease-soft)',
+            )}
+            style={{ ...box, transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+          >
+            {overlay(view.scale)}
+          </div>
+        )}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-end gap-1 bg-linear-to-b from-ink-950/80 to-transparent p-3 sm:p-4">
-        <div className="pointer-events-auto flex items-center gap-1 rounded-lg border border-ink-700 bg-ink-900/85 p-1 backdrop-blur-sm">
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-end gap-2 bg-linear-to-b from-ink-950/80 to-transparent p-3 sm:p-4">
+        {toolbar && <div className="pointer-events-auto mr-auto min-w-0">{toolbar}</div>}
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1 rounded-lg border border-ink-700 bg-ink-900/85 p-1 backdrop-blur-sm">
           <button type="button" onClick={() => zoomAt(view.scale / STEP)} disabled={!zoomed} aria-label={t('viewer.zoomOut')} className={control}>
             <Icon name="zoomOut" className="size-5" />
           </button>
@@ -210,7 +250,11 @@ export function ImageViewer({ src, alt, onClose }) {
         </div>
       </div>
 
-      {!zoomed && (
+      {footer ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-4">
+          <div className="pointer-events-auto">{footer}</div>
+        </div>
+      ) : !zoomed && (
         <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink-950/80 px-3 py-1.5 text-center text-xs whitespace-nowrap text-bone/80 backdrop-blur-sm [@media(pointer:coarse)]:hidden">
           {t('viewer.hint')}
         </p>

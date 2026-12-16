@@ -6,6 +6,8 @@ import { Scrap } from '@/shared/ui/Scrap'
 import { PosterModal } from './PosterModal'
 import { Img } from '@/shared/ui/Img'
 import { ConfirmLink } from '@/shared/ui/ConfirmLink'
+import { isHunt, useHuntProgress } from '../lib/logo-hunt'
+import { HuntMark } from './LogoHunt'
 
 /**
  * Poster on a torn scrap. Until images are uploaded through the admin,
@@ -23,6 +25,8 @@ export function PosterCard({ poster }) {
   const image = poster.images?.[0]
   const title = pick(poster.title)
   const initial = title?.trim().charAt(0) ?? ''
+  const hunt = isHunt(poster) ? poster.logoHunt : null
+  const { done } = useHuntProgress(poster)
 
   return (
     // A two-row subgrid of the poster list: the image row aligns to the bottom, the caption row to the top.
@@ -31,17 +35,16 @@ export function PosterCard({ poster }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        aria-label={title}
+        aria-label={hunt ? `${title}. ${t('hunt.tileLabel', { level: t(`hunt.level.${hunt.level}`) })}` : title}
         className="relative block self-end cursor-zoom-in rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
       >
+        {/* The lift is on a wrapper, so the game mark (outside the clipped poster) rises with the tile. */}
+        <div className="relative transition-transform duration-300 ease-(--ease-soft) group-hover:-translate-y-1.5">
         <Scrap
           seed={`poster-${poster.id}`}
           edges={['top', 'right', 'bottom', 'left']}
           depth={5}
-          className={cn(
-            'aspect-[2/3]',
-            'transition-transform duration-300 ease-(--ease-soft) group-hover:-translate-y-1.5',
-          )}
+          className="aspect-[2/3]"
           innerClassName={cn('relative overflow-hidden', !image && 'flex flex-col justify-between p-4 sm:p-5')}
         >
           {image ? (
@@ -70,6 +73,13 @@ export function PosterCard({ poster }) {
             </span>
           )}
         </Scrap>
+        {hunt && (
+          // Positioned by a wrapper: Scrap's own `relative` would win over an `absolute` passed to it.
+          <span className="absolute -top-2 -left-2">
+            <HuntMark level={hunt.level} done={done} seed={`hunt-${poster.id}`} className="size-9 sm:size-10" glyphClassName="text-xl sm:text-2xl" />
+          </span>
+        )}
+        </div>
       </button>
 
       {image ? (

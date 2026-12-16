@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { useLocalized } from '@/shared/i18n/useLocalized'
 import { Icon } from '@/shared/ui/Icon'
 import { ImageViewer } from '@/shared/ui/ImageViewer'
 import { Img } from '@/shared/ui/Img'
+import { hitLogo, huntLogos, isHunt, useHuntProgress } from '../lib/logo-hunt'
+import { HuntMark, HuntPanel, LogoMarks } from './LogoHunt'
 
 const label = 'text-xs font-semibold tracking-wider text-gold-400 uppercase'
 
@@ -31,10 +33,29 @@ const mobilePosterWidth = (hasAlternatives) =>
 const frame = 'w-full overflow-hidden rounded-md border border-ink-700 bg-ink-950'
 const placeholder = 'aspect-[2/3]'
 
+/**
+ * "Де лого?" state of the open poster, for the images deep in the layout (both layouts, the carousel):
+ * `logosOf(index)` = hidden logos of Klaptuk's version `index`, `progress` from useHuntProgress, `revealed` = step two.
+ */
+const HuntContext = createContext(null)
+
+/** Found (and, after "show", all) logos over a version of Klaptuk's poster. */
+function PosterMarks({ index }) {
+  const hunt = useContext(HuntContext)
+  const logos = hunt && index != null ? hunt.logosOf(index) : []
+  if (!logos.length) return null
+  return <LogoMarks logos={logos} isFound={(j) => hunt.progress.isFound(index, j)} reveal={hunt.revealed} />
+}
+
 /** An image in the modal. With `onOpen` it is a button that opens the fullscreen viewer. */
 function PosterImage({ image, onOpen }) {
   const { t } = useTranslation()
-  const img = <Img src={image.src} alt={image.alt} className="block h-auto w-full" loadingClassName="aspect-[2/3]" />
+  const img = (
+    <span className="relative block">
+      <Img src={image.src} alt={image.alt} className="block h-auto w-full" loadingClassName="aspect-[2/3]" />
+      <PosterMarks index={image.index} />
+    </span>
+  )
   if (!onOpen) return img
   return (
     <button
@@ -240,10 +261,19 @@ export function PosterModal({ poster, onClose }) {
   const [viewing, setViewing] = useState(null)
   const title = pick(poster.title)
 
+  const hunt = isHunt(poster) ? poster.logoHunt : null
+  const logos = huntLogos(poster)
+  const progress = useHuntProgress(poster)
+  const [huntOpen, setHuntOpen] = useState(false)
+  const [revealed, setRevealed] = useState(false)
+  const [misses, setMisses] = useState([])
+  const huntContext = hunt ? { logosOf: (i) => logos[i] ?? [], progress, revealed } : null
+
+  // `index` = version number in poster.images (the original has none: no logos there).
   const [first, ...rest] = poster.images ?? []
-  const klaptuk = first ? { src: first.url, alt: pick(first.alt) || title } : null
+  const klaptuk = first ? { src: first.url, alt: pick(first.alt) || title, index: 0 } : null
   const original = poster.original ? { src: poster.original.url, alt: `${title} (${t('posters.original')})` } : null
-  const alternatives = rest.map((image, i) => ({ src: image.url, alt: pick(image.alt) || `${title} (${i + 2})` }))
+  const alternatives = rest.map((image, i) => ({ src: image.url, alt: pick(image.alt) || `${title} (${i + 2})`, index: i + 1 }))
   const desktopWidth = desktopPosterWidth(2 + alternatives.length)
 
   useEffect(() => {
@@ -258,6 +288,25 @@ export function PosterModal({ poster, onClose }) {
     }
   }, [])
 
+  const viewingLogos = hunt && viewing?.index != null ? (logos[viewing.index] ?? []) : []
+  const playing = viewingLogos.length > 0
+
+  /** A tap in the fullscreen viewer: circle the logo under it, or ripple a miss. */
+  const tap = (point, rect) => {
+    const j = hitLogo(viewingLogos, point, rect)
+    if (j < 0) {
+      const id = performance.now()
+      setMisses((list) => [...list, { id, ...point }])
+      setTimeout(() => setMisses((list) => list.filter((m) => m.id !== id)), 650)
+      return
+    }
+    // The last logo of the poster opens Klaptuk's note right away.
+    if (progress.find(viewing.index, j) && progress.foundCount + 1 >= progress.total) setHuntOpen(true)
+  }
+
+  const viewerFound = playing ? progress.foundIn(viewing.index) : 0
+  const viewerDone = playing && viewerFound >= viewingLogos.length
+
   return (
     <dialog
       ref={ref}
@@ -267,8 +316,9 @@ export function PosterModal({ poster, onClose }) {
         onClose()
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-auto max-h-[92dvh] w-[calc(100vw-1.5rem)] animate-fade-up sm:w-fit sm:max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-lg border border-ink-700 bg-ink-900 p-0 text-bone backdrop:animate-fade-in backdrop:bg-ink-950/85 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[92dvh] w-[calc(100vw-1.5rem)] animate-fade-up sm:w-fit sm:max-w-[calc(100vw-1.5rem)] soft-scrollbar overflow-y-auto overscroll-contain [scrollbar-gutter:stable] rounded-lg border border-ink-700 bg-ink-900 p-0 text-bone backdrop:animate-fade-in backdrop:bg-ink-950/85 backdrop:backdrop-blur-sm"
     >
+      <HuntContext.Provider value={huntContext}>
       <div className="flex flex-col gap-5 p-5 sm:gap-6 sm:p-8">
         <header className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
@@ -315,6 +365,17 @@ export function PosterModal({ poster, onClose }) {
           ))}
         </div>
 
+        {hunt && (
+          <HuntPanel
+            hunt={hunt}
+            progress={progress}
+            open={huntOpen}
+            onToggle={() => setHuntOpen((v) => !v)}
+            revealed={revealed}
+            onReveal={() => setRevealed((v) => !v)}
+          />
+        )}
+
         {(poster.count > 1 || poster.assist || poster.commission) && (
           <footer className="border-t border-ink-700 pt-4">
             <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] text-bone/80">
@@ -326,7 +387,61 @@ export function PosterModal({ poster, onClose }) {
         )}
       </div>
 
-      {viewing && <ImageViewer src={viewing.src} alt={viewing.alt} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <ImageViewer
+          src={viewing.src}
+          alt={viewing.alt}
+          onClose={() => setViewing(null)}
+          {...(playing && {
+            onTap: tap,
+            overlay: (scale) => (
+              <LogoMarks
+                logos={viewingLogos}
+                isFound={(j) => progress.isFound(viewing.index, j)}
+                reveal={revealed}
+                misses={misses}
+                scale={scale}
+              />
+            ),
+            toolbar: (
+              <div className="inline-flex items-center gap-2.5 rounded-lg border border-ink-700 bg-ink-900/85 py-1.5 pr-3.5 pl-2 text-sm font-semibold backdrop-blur-sm">
+                <HuntMark level={hunt.level} done={viewerDone} seed="hunt-viewer" className="size-8" glyphClassName="text-lg" />
+                <span className="hidden sm:inline">{t('hunt.button')}</span>
+                {/* Keyed by the count, so every find pops. */}
+                <span key={viewerFound} className="inline-block animate-pop text-gold-400 tabular-nums">
+                  {viewerFound}/{viewingLogos.length}
+                </span>
+              </div>
+            ),
+            footer: viewerDone ? (
+              <div className="flex animate-fade-up flex-wrap items-center justify-center gap-3 rounded-lg border border-gold-400/40 bg-ink-900/90 px-4 py-3 text-sm backdrop-blur-sm">
+                <span className="font-semibold text-gold-300">{t('hunt.allFoundHere')}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHuntOpen(true)
+                    setViewing(null)
+                    // The note opens at the bottom of the modal: bring it into view once it has grown.
+                    setTimeout(() => {
+                      const dialog = ref.current
+                      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                      dialog?.scrollTo({ top: dialog.scrollHeight, behavior: still ? 'auto' : 'smooth' })
+                    }, 350)
+                  }}
+                  className="rounded-md bg-gold-400 px-3 py-1.5 font-semibold text-ink-950 transition-colors duration-200 hover:bg-gold-300"
+                >
+                  {t('hunt.readNote')}
+                </button>
+              </div>
+            ) : (
+              <p className="rounded-full bg-ink-950/80 px-3 py-1.5 text-center text-xs text-bone/80 backdrop-blur-sm">
+                {t('hunt.viewerHint')}
+              </p>
+            ),
+          })}
+        />
+      )}
+      </HuntContext.Provider>
     </dialog>
   )
 }

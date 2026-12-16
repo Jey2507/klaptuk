@@ -82,6 +82,16 @@ Data model notes:
   grid); the modal and fullscreen viewer always show the uncropped original. Any image in the
   modal opens `shared/ui/ImageViewer` (fullscreen, wheel/pinch/double-tap zoom, drag to pan). Filled by `scripts/fetch-posters.mjs` (project cover first, then
   AniList / en.wikipedia), `null` when unsure. Klaptuk must be able to replace it in the admin.
+- "Де лого?" mini-game (Klaptuk hides small Clan Kaizoku logos in posters): `logoHunt { level: easy|medium|hard, note{uk,en} } | null`
+  (`0006_poster_logo_hunt.sql`) turns it on, `images[i].logos[{ x, y, r }]` are the spots per version, in percent of the image
+  (x, r of its width, y of its height). Set in the poster editor ("Позначити лого" opens `LogoSpotEditor`). Rules, hit test and
+  visitor progress (localStorage `klaptuk:logo-hunt`) live in `features/posters/lib/logo-hunt.js`, UI in `LogoHunt.jsx`
+  (`HuntMark`: torn scrap with a black "?", green/yellow/red by level, white for the explainer, a check when all found).
+  Tiles show the mark, the poster chips get a "Де лого?" filter. Visitors play in `ImageViewer` (its `onTap`/`overlay`/`toolbar`/`footer`
+  props): a hit draws a red loop and a "1/3" counter, a miss ripples, the last find offers Klaptuk's note. In the modal the
+  "Де лого?" button opens the note inline, and "Показати, де лого" is a separate second step on purpose (no spoiler by curiosity).
+  The white "?" on the posters tab (`HuntExplainer`, only when some poster has the game) explains it, Klaptuk's Lorenzo meme
+  (`public/media/logo-hunt/lorenzo.webp`) closes that text.
 - Previews (500+) are intentionally NOT a gallery: only a text callout ("500+") in `ClanSection`, under the story text on the left.
 - Profile `showreel[{ youtubeId, title{uk,en}, note?{uk,en} }]`: voice samples right after the hero, first = main video.
   Lite embed (thumbnail until click). Edited in `/admin/showreel` (paste any YouTube link,

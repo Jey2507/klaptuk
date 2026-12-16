@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { PostersPanel } from '@/features/posters/components/PostersPanel'
+import { HuntExplainer, HuntExplainerToggle } from '@/features/posters/components/HuntExplainer'
+import { isHunt } from '@/features/posters/lib/logo-hunt'
 import { countPosterImages } from '@/features/posters/hooks'
 import { VoicePanel } from '@/features/projects/components/VoicePanel'
 import { cn } from '@/shared/lib/cn'
@@ -28,6 +31,15 @@ export function WorksSection({ projects, posters, teams }) {
   const location = useLocation()
   // "See the work" on a team card passes state.team: remount the panel so it starts with that filter.
   const panelKey = location.state?.team ? `${tab}-${location.key}` : tab
+  // The "?" on the posters tab explains the "Де лого?" game; shown once at least one poster has it.
+  const hasHunt = posters.some(isHunt)
+  const [explainer, setExplainer] = useState(false)
+  // Leaving the posters tab closes the explainer (reset during render, no effect needed).
+  const [explainerTab, setExplainerTab] = useState(tab)
+  if (explainerTab !== tab) {
+    setExplainerTab(tab)
+    setExplainer(false)
+  }
 
   const tabs = [
     { id: 'voice', icon: 'mic', title: t('works.voice'), caption: t('works.voiceCount', { count: projects.length }) },
@@ -51,7 +63,7 @@ export function WorksSection({ projects, posters, teams }) {
           const active = tab === item.id
           return (
             // The two switches come in from their own sides.
-            <Reveal key={item.id} variant={i === 0 ? 'left' : 'right'} className="grid">
+            <Reveal key={item.id} variant={i === 0 ? 'left' : 'right'} className="relative grid">
             <button
               type="button"
               role="tab"
@@ -82,10 +94,26 @@ export function WorksSection({ projects, posters, teams }) {
                 <span className="block text-sm text-muted">{item.caption}</span>
               </span>
             </button>
+            {item.id === 'posters' && hasHunt && (
+              <HuntExplainerToggle
+                open={explainer}
+                // Clickable only on the open posters tab; on the voice tab a click falls through to the tab itself.
+                disabled={!active}
+                onToggle={() => setExplainer((v) => !v)}
+                // In the empty part of the card: right on phones, left on wider screens (the card is mirrored there).
+                className="absolute top-1/2 right-5 -translate-y-1/2 sm:right-auto sm:left-7"
+              />
+            )}
             </Reveal>
           )
         })}
       </div>
+
+      {hasHunt && (
+        <AnimatedHeight>
+          {explainer && <HuntExplainer onClose={() => setExplainer(false)} />}
+        </AnimatedHeight>
+      )}
 
       <AnimatedHeight className="mt-10">
         <div id="works-panel" role="tabpanel" key={panelKey} className="animate-fade-up">

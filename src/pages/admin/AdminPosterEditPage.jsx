@@ -12,11 +12,13 @@ import {
   FormSection,
   LeaveDialog,
   SaveBar,
+  Segmented,
   ToggleChip,
   TypeSelect,
 } from './components/form'
 import { DropZone, IconButton, ImagePreview, SingleImagePicker, Tag } from './components/media'
 import { useUnsavedGuard } from './components/useUnsavedGuard'
+import { LogoSpotEditor } from './components/LogoSpotEditor'
 import { asideFrame, dangerButton, errorText, inputClass, primaryButton, secondaryButton } from './components/form-styles'
 import { Loader } from '@/shared/ui/Loader'
 
@@ -34,6 +36,15 @@ const EMPTY = {
   order: 0,
 }
 
+/** inputClass without its fixed height, for multi-line text. */
+const textareaClass = `${inputClass.replace('h-10 ', '')} py-2.5 leading-relaxed`
+
+const HUNT_LEVELS = [
+  { value: 'easy', label: 'Легко (зелений)' },
+  { value: 'medium', label: 'Середньо (жовтий)' },
+  { value: 'hard', label: 'Складно (червоний)' },
+]
+
 /** Form state: strings instead of nulls, so inputs stay controlled. */
 const toDraft = (p) => ({
   ...p,
@@ -41,6 +52,11 @@ const toDraft = (p) => ({
   titleEn: p.title.en ?? '',
   sourceUrl: p.sourceUrl ?? '',
   projectId: p.projectId ?? '',
+  huntOn: Boolean(p.logoHunt),
+  hadHunt: p.logoHunt !== undefined,
+  huntLevel: p.logoHunt?.level ?? 'medium',
+  huntNoteUk: p.logoHunt?.note?.uk ?? '',
+  huntNoteEn: p.logoHunt?.note?.en ?? '',
 })
 
 const fromDraft = ({ titleUk, titleEn, ...d }) => ({
@@ -54,6 +70,12 @@ const fromDraft = ({ titleUk, titleEn, ...d }) => ({
   sourceUrl: d.sourceUrl.trim() || null,
   images: d.images,
   original: d.original,
+  // Sent only once the game was ever on, so saving still works before 0006_poster_logo_hunt.sql is applied.
+  ...((d.huntOn || d.hadHunt) && {
+    logoHunt: d.huntOn
+      ? { level: d.huntLevel, note: { uk: d.huntNoteUk.trim() || null, en: d.huntNoteEn.trim() || null } }
+      : null,
+  }),
   order: d.order,
 })
 
@@ -146,7 +168,48 @@ function PosterEditor({ poster, posters }) {
 
         <div className="flex min-w-0 flex-col gap-6 xl:h-full xl:overflow-y-auto xl:overscroll-contain xl:pr-3 xl:pb-2 xl:[scrollbar-width:thin]">
           <FormSection title="Зображення" description="Версії Клаптика. Перша показується на сайті, решта у вікні постера.">
-            <ImageList images={draft.images} onChange={(images) => set('images', images)} />
+            <ImageList
+              images={draft.images}
+              hunt={draft.huntOn}
+              title={draft.titleUk}
+              onChange={(images) => set('images', images)}
+            />
+          </FormSection>
+
+          <FormSection
+            title="Міні-гра «Де лого?»"
+            description="Постер отримає клаптик зі знаком питання. Глядачі тицяють по постеру на весь екран, знайдене лого обводиться червоним."
+          >
+            <ToggleChip label="Увімкнути гру для цього постера" checked={draft.huntOn} onChange={(v) => set('huntOn', v)} />
+            {draft.huntOn && (
+              <div className="flex animate-fade-up flex-col gap-5">
+                <FieldGroup label="Складність" hint="Колір клаптика на сайті.">
+                  <Segmented label="Складність" options={HUNT_LEVELS} value={draft.huntLevel} onChange={(v) => set('huntLevel', v)} />
+                </FieldGroup>
+                <div className="grid gap-5 lg:grid-cols-2">
+                  <Field label="Текст «Де лого?» українською" hint="Цікаве про постер і схований лого. Відкривається під кнопкою «Де лого?».">
+                    <textarea
+                      rows={5}
+                      value={draft.huntNoteUk}
+                      onChange={(e) => set('huntNoteUk', e.target.value)}
+                      className={textareaClass}
+                    />
+                  </Field>
+                  <Field label="Текст англійською" hint="Порожньо = на англ. версії сайту буде український.">
+                    <textarea
+                      rows={5}
+                      value={draft.huntNoteEn}
+                      onChange={(e) => set('huntNoteEn', e.target.value)}
+                      className={textareaClass}
+                    />
+                  </Field>
+                </div>
+                <p className="text-sm text-muted">
+                  Де саме сховано лого, позначте кнопкою «Позначити лого» під кожною версією вище. Лого може бути кілька, у
+                  кожній версії свої.
+                </p>
+              </div>
+            )}
           </FormSection>
 
           <FormSection title="Опис">
@@ -230,7 +293,8 @@ function PosterEditor({ poster, posters }) {
   )
 }
 
-function ImageList({ images, onChange }) {
+function ImageList({ images, hunt, title, onChange }) {
+  const [marking, setMarking] = useState(null)
   const add = (files) => onChange([...images, ...files.map((file) => ({ file }))])
   const removeAt = (i) => onChange(images.filter((_, j) => j !== i))
   const move = (i, dir) => {
@@ -248,6 +312,7 @@ function ImageList({ images, onChange }) {
             <span className="absolute top-2 left-2 flex gap-1">
               {i === 0 && <Tag gold>Головна</Tag>}
               {image.file && <Tag>Нове</Tag>}
+              {hunt && image.logos?.length > 0 && <Tag>Лого: {image.logos.length}</Tag>}
             </span>
           </div>
           <div className="flex items-center justify-between">
@@ -269,6 +334,11 @@ function ImageList({ images, onChange }) {
             </div>
             <IconButton label="Прибрати" icon="close" danger onClick={() => removeAt(i)} />
           </div>
+          {hunt && (
+            <button type="button" onClick={() => setMarking(i)} className={cn(secondaryButton, 'w-full')}>
+              {image.logos?.length ? `Лого: ${image.logos.length}` : 'Позначити лого'}
+            </button>
+          )}
         </li>
       ))}
       <li>
@@ -279,6 +349,23 @@ function ImageList({ images, onChange }) {
           </span>
         </DropZone>
       </li>
+      {marking != null && images[marking] && (
+        <LogoSpotEditor
+          image={images[marking]}
+          title={title}
+          onClose={() => setMarking(null)}
+          onSave={(logos) => {
+            const index = marking
+            onChange(
+              images.map((image, j) => {
+                if (j !== index) return image
+                const rest = Object.fromEntries(Object.entries(image).filter(([key]) => key !== 'logos'))
+                return logos.length ? { ...rest, logos } : rest
+              }),
+            )
+          }}
+        />
+      )}
     </ul>
   )
 }

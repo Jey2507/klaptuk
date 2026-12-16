@@ -7,6 +7,9 @@ const TONES = {
   light: 'bg-paper text-paper-ink',
   gold: 'bg-gold-400 text-ink-950',
   stone: 'bg-ink-600 text-bone',
+  // Difficulty marks of the "Де лого?" poster game only.
+  green: 'bg-emerald-400 text-ink-950',
+  red: 'bg-red-400 text-ink-950',
 }
 
 /**

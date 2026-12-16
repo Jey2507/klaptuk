@@ -89,6 +89,35 @@
     "reset": "Fit to screen",
     "hint": "Scroll, pinch or double-click to zoom"
   },
+  "hunt": {
+    "button": "Where's the logo?",
+    "filter": "Where's the logo?",
+    "tileLabel": "\"Where's the logo?\" mini-game, difficulty: {{level}}",
+    "levelLabel": "Difficulty",
+    "foundLabel": "Found",
+    "level": {
+      "easy": "easy",
+      "medium": "medium",
+      "hard": "hard"
+    },
+    "howTo": "Open the poster full screen and tap wherever you see the logo. I'll circle what you find in red.",
+    "viewerHint": "Tap wherever you see the logo",
+    "reveal": "Show where the logo is",
+    "hide": "Hide the hint",
+    "allFound": "All logos found!",
+    "allFoundHere": "All logos on this poster found!",
+    "readNote": "Read about the poster",
+    "explainer": {
+      "toggle": "What does the question mark on posters mean?",
+      "title": "\"Where's the logo?\" mini-game",
+      "text": [
+        "Posters with this mark hide a mini-game. I like to hide a small Clan Kaizoku logo in my posters.",
+        "It started when a website took my poster for the first season of Shkilnyi Harmyder and erased the logo, which simply sat on a white background. Once I started hiding the logo, nobody noticed it anymore when posting the posters on websites, yet it stayed there like an invisible watermark.",
+        "So if you see this mark on the site, try to find the logo in the poster! The color of the mark tells the difficulty:"
+      ],
+      "memeAlt": "Meme: an anime character with a paper bag on his head circled in red, an arrow leads to a \"Lorenzo cookies\" price tag"
+    }
+  },
   "teams": {
     "eyebrow": "Projects",
     "title": "Other projects",

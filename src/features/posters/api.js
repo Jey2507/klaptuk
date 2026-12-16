@@ -15,7 +15,14 @@ export async function savePoster({ poster, previous }) {
   const uploader = createUploader(`posters/${poster.id}`)
   try {
     const images = []
-    for (const image of poster.images) images.push(isPendingFile(image) ? await uploader.upload(image.file) : image)
+    for (const image of poster.images) {
+      if (!isPendingFile(image)) images.push(image)
+      else {
+        // Keep what was set on the picked file before saving (hidden logos, alt text).
+        const { file, ...rest } = image
+        images.push({ ...rest, ...(await uploader.upload(file)) })
+      }
+    }
 
     let original = poster.original
     if (isPendingFile(original)) original = { ...(await uploader.upload(original.file)), source: 'upload', ref: null }

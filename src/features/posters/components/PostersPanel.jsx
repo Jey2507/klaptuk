@@ -12,6 +12,10 @@ import { useViewMode } from '@/shared/lib/useViewMode'
 import { fillRows, useGridColumns } from '@/shared/lib/useGridColumns'
 import { PosterCard } from './PosterCard'
 import { PosterTable } from './PosterTable'
+import { isHunt } from '../lib/logo-hunt'
+
+/** Chip key of the "Де лого?" filter, next to the format groups. */
+const HUNT_GROUP = 'logo-hunt'
 
 const COLLAPSED_COUNT = 10
 // Mirrors the tile grid classes below (grid-cols-2 sm:grid-cols-3 lg:grid-cols-5).
@@ -32,8 +36,10 @@ export function PostersPanel({ posters, onCollapse }) {
 
   // Counts are poster versions (images), the same number the tab shows.
   const groups = useMemo(() => buildTypeGroups(posters, { weight: (p) => p.count ?? 1 }), [posters])
+  const hunts = posters.filter(isHunt)
   const activeTypes = groups.find((g) => g.key === group)?.types
-  const filtered = posters.filter((p) => matchesTypes(p, activeTypes) && (!q || text(p.title).includes(q)))
+  const inGroup = (p) => (group === HUNT_GROUP ? isHunt(p) : matchesTypes(p, activeTypes))
+  const filtered = posters.filter((p) => inGroup(p) && (!q || text(p.title).includes(q)))
   // While searching (or in the list view, which is for counting), show every match; otherwise collapse the long grid.
   const canCollapse = !isList && !q && filtered.length > COLLAPSED_COUNT
   const visible = canCollapse && !expanded ? filtered.slice(0, fillRows(filtered.length, COLLAPSED_COUNT, cols)) : filtered
@@ -53,6 +59,7 @@ export function PostersPanel({ posters, onCollapse }) {
           options={[
             { key: '', label: t('filters.all'), count: countPosterImages(posters) },
             ...groups.map((g) => ({ key: g.key, label: g.key === OTHER_GROUP ? t('filters.other') : t(`types.${g.key}`), count: g.count })),
+            ...(hunts.length ? [{ key: HUNT_GROUP, label: t('hunt.filter'), count: countPosterImages(hunts) }] : []),
           ]}
         />
         <p className="ml-auto text-sm text-muted tabular-nums" aria-live="polite">
@@ -61,7 +68,8 @@ export function PostersPanel({ posters, onCollapse }) {
         <ViewToggle value={view} onChange={setView} />
       </div>
 
-      <AnimatedHeight className="-mx-3 px-3 pt-3">
+      {/* pt-5: room for the hunt mark (-top-2) plus the hover lift and its shadow; -mt-2 keeps the grid where it was. */}
+      <AnimatedHeight className="-mx-3 -mt-2 px-3 pt-5">
         {/*
           Each tile spans two subgrid rows (image, caption): same-size 2:3 tiles on one baseline per row,
           and the captions below them start on one line.
