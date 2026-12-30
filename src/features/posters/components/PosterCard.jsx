@@ -30,7 +30,7 @@ export function PosterCard({ poster }) {
 
   return (
     // A two-row subgrid of the poster list: the image row aligns to the bottom, the caption row to the top.
-    <figure className="group row-span-2 grid grid-rows-subgrid gap-y-3">
+    <figure data-saveable className="group row-span-2 grid grid-rows-subgrid gap-y-3">
       <button
         type="button"
         onClick={() => setOpen(true)}

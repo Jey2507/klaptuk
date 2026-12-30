@@ -284,3 +284,12 @@
   animation-duration: 0.35s;
   animation-timing-function: var(--ease-soft);
 }
+
+/* iOS long-press menu on images is off on the public site, except posters (see PublicLayout). */
+[data-protect-images] img {
+  -webkit-touch-callout: none;
+}
+[data-protect-images] [data-saveable] img,
+[data-saveable] img {
+  -webkit-touch-callout: default;
+}

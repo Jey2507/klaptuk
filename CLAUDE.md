@@ -88,10 +88,9 @@ Data model notes:
   visitor progress (localStorage `klaptuk:logo-hunt`) live in `features/posters/lib/logo-hunt.js`, UI in `LogoHunt.jsx`
   (`HuntMark`: torn scrap with a black "?", green/yellow/red by level, white for the explainer, a check when all found).
   Tiles show the mark, the poster chips get a "Де лого?" filter. Visitors play in `ImageViewer` (its `onTap`/`overlay`/`toolbar`/`footer`
-  props): a hit draws a red loop and a "1/3" counter, a miss ripples, the last find offers Klaptuk's note. In the modal the
+  props): a hit draws a red loop and a "1/3" counter, a miss ripples, the last find shows Klaptuk's note right in the viewer footer plus "Шукати ще", which opens the next version with logos left (`nextHunt`: other versions first, then the following posters; `PosterModal` keeps the poster in state to switch), or "Всьо здибали, файно є!" when all are found. A gold "Шукати" (`HuntPlayButton`) starts the game without guessing that the poster must be enlarged: in the modal panel (this poster) and in the explainer (first unfinished poster, `PosterModal huntIndex` opens it straight in the viewer). In the modal the
   "Де лого?" button opens the note inline, and "Показати, де лого" is a separate second step on purpose (no spoiler by curiosity).
-  The white "?" on the posters tab (`HuntExplainer`, only when some poster has the game) explains it, Klaptuk's Lorenzo meme
-  (`public/media/logo-hunt/lorenzo.webp`) closes that text.
+  The white "?" on the posters tab (`HuntExplainer`, only when some poster has the game) explains it (no image, the Lorenzo meme was removed at Klaptuk's request).
 - Previews (500+) are intentionally NOT a gallery: only a text callout ("500+") in `ClanSection`, under the story text on the left.
 - Profile `showreel[{ youtubeId, title{uk,en}, note?{uk,en} }]`: voice samples right after the hero, first = main video.
   Lite embed (thumbnail until click). Edited in `/admin/showreel` (paste any YouTube link,
@@ -126,6 +125,9 @@ Both tabs have a tiles/list switch (`shared/ui/ViewToggle`, right of the filter 
 localStorage by `useViewMode`). Klaptuk asked for the list to count titles: `ProjectTable` / `PosterTable` are numbered
 tables with every match (never collapsed) and a total in the footer; the voice table lists character names as text
 (the "names only on the card" rule is for the tile view); the poster table has a link column (Telegram post) instead of per-row version counts.
+Images on the public site have no right-click / long-press menu (Klaptuk asked: nothing to save by holding), except posters:
+the `contextmenu` block lives in `PublicLayout`, plus `-webkit-touch-callout` CSS for iOS; poster tiles, `PosterModal` and the
+poster `ImageViewer` (`saveable`) opt out with `data-saveable`. Mark any new place where saving is fine the same way.
 Crashes show `pages/public/ErrorPage` (router `errorElement` on the public and admin roots, without the layout): text
 exactly as Klaptuk asked, "Помилочка, перезавантажте сторінку бум ласка", plus a reload button. `shared/lib/translate-guard.js`
 (imported first in main.jsx) keeps browser page translation from crashing React (NotFoundError on insertBefore/removeChild).

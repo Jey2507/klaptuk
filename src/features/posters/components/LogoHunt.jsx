@@ -99,7 +99,7 @@ export function LogoMarks({ logos, isFound, reveal = false, misses = [], scale =
  * progress, Klaptuk's note and a second step that shows the circles. Two steps on purpose:
  * opening the note out of curiosity must not spoil the game.
  */
-export function HuntPanel({ hunt, progress, open, onToggle, revealed, onReveal }) {
+export function HuntPanel({ hunt, progress, open, onToggle, revealed, onReveal, onPlay }) {
   const { t } = useTranslation()
   const { pick } = useLocalized()
   const note = pick(hunt.note)
@@ -150,19 +150,40 @@ export function HuntPanel({ hunt, progress, open, onToggle, revealed, onReveal }
             {!done && total > 0 && <p className="text-sm text-muted">{t('hunt.howTo')}</p>}
             {note && <p className="whitespace-pre-line">{note}</p>}
             {total > 0 && !done && (
-              <button
-                type="button"
-                onClick={onReveal}
-                aria-pressed={revealed}
-                className="inline-flex items-center gap-2 self-start rounded-md border border-red-400/50 px-3.5 py-2 text-sm font-semibold text-red-300 transition-colors duration-200 hover:border-red-400 hover:bg-red-400/10"
-              >
-                <Icon name="search" className="size-4" />
-                {revealed ? t('hunt.hide') : t('hunt.reveal')}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                {onPlay && <HuntPlayButton onClick={onPlay} />}
+                <button
+                  type="button"
+                  onClick={onReveal}
+                  aria-pressed={revealed}
+                  className="inline-flex items-center gap-2 rounded-md border border-red-400/50 px-3.5 py-2 text-sm font-semibold text-red-300 transition-colors duration-200 hover:border-red-400 hover:bg-red-400/10"
+                >
+                  <Icon name="eye" className="size-4" />
+                  {revealed ? t('hunt.hide') : t('hunt.reveal')}
+                </button>
+              </div>
             )}
           </div>
         )}
       </AnimatedHeight>
     </section>
+  )
+}
+
+/** Gold "Шукати" button: opens a poster in the fullscreen viewer, where the game is played. */
+export function HuntPlayButton({ onClick, label, className }) {
+  const { t } = useTranslation()
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        'inline-flex items-center gap-2 rounded-md bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 transition-colors duration-200 hover:bg-gold-300',
+        className,
+      )}
+    >
+      <Icon name="search" className="size-4" />
+      {label ?? t('hunt.play')}
+    </button>
   )
 }

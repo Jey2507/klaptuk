@@ -5,7 +5,8 @@ import { useLocalized } from '@/shared/i18n/useLocalized'
 import { Icon } from '@/shared/ui/Icon'
 import { ImageViewer } from '@/shared/ui/ImageViewer'
 import { Img } from '@/shared/ui/Img'
-import { hitLogo, huntLogos, isHunt, useHuntProgress } from '../lib/logo-hunt'
+import { usePosters } from '../hooks'
+import { hitLogo, huntLogos, isHunt, nextHunt, useHuntProgress, useHuntStore } from '../lib/logo-hunt'
 import { HuntMark, HuntPanel, LogoMarks } from './LogoHunt'
 
 const label = 'text-xs font-semibold tracking-wider text-gold-400 uppercase'
@@ -107,8 +108,9 @@ function OriginalPoster({ image, onOpen }) {
   )
 }
 
-const pill =
-  'inline-flex items-center gap-2 rounded-md border border-ink-600 bg-ink-800/60 px-3.5 py-2 text-sm font-semibold transition-colors duration-200 hover:border-gold-400 hover:text-gold-300'
+/** Square icon-only control under the mobile carousel (flip, fullscreen); the label is in aria-label and title. */
+const iconButton =
+  'grid size-11 place-items-center rounded-md border border-ink-600 bg-ink-800/60 transition-colors duration-200 hover:border-gold-400 hover:text-gold-300'
 
 const SLIDE_GAP = '0.75rem'
 const SWIPE_MIN = 40
@@ -230,21 +232,27 @@ function VersionCarousel({ poster, title, versions, original, width, onOpen }) {
         </div>
       )}
       {(canFlip || visible) && (
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex justify-center gap-2">
           {canFlip && (
-            <button type="button" onClick={() => setFlipped((v) => !v)} className={pill}>
-              <Icon name="flip" className="size-4" />
-              {/* Both labels share one grid cell, so the button keeps the longer width and the row never re-wraps. */}
-              <span className="grid">
-                <span className={cn('col-start-1 row-start-1', flipped && 'invisible')}>{t('posters.showOriginal')}</span>
-                <span className={cn('col-start-1 row-start-1', !flipped && 'invisible')}>{t('posters.showKlaptuk')}</span>
-              </span>
+            <button
+              type="button"
+              onClick={() => setFlipped((v) => !v)}
+              aria-label={flipped ? t('posters.showKlaptuk') : t('posters.showOriginal')}
+              title={flipped ? t('posters.showKlaptuk') : t('posters.showOriginal')}
+              className={iconButton}
+            >
+              <Icon name="flip" className={cn('size-5 transition-transform duration-500 ease-(--ease-soft)', flipped && 'rotate-180')} />
             </button>
           )}
           {visible && (
-            <button type="button" onClick={() => onOpen(visible)} className={pill}>
-              <Icon name="expand" className="size-4" />
-              {t('posters.fullscreen')}
+            <button
+              type="button"
+              onClick={() => onOpen(visible)}
+              aria-label={t('posters.fullscreen')}
+              title={t('posters.fullscreen')}
+              className={iconButton}
+            >
+              <Icon name="expand" className="size-5" />
             </button>
           )}
         </div>
@@ -253,13 +261,19 @@ function VersionCarousel({ poster, title, versions, original, width, onOpen }) {
   )
 }
 
-/** Enlarged poster: original vs Klaptuk's version, plus details. Closes on Esc, backdrop click or X. */
-export function PosterModal({ poster, onClose }) {
+/**
+ * Enlarged poster: original vs Klaptuk's version, plus details. Closes on Esc, backdrop click or X.
+ * The poster lives in state: "Шукати ще" in the "Де лого?" viewer switches it to the next poster with logos to find.
+ * `huntIndex` opens that version straight in the fullscreen viewer, ready to play (the "Шукати" button of the explainer).
+ */
+export function PosterModal({ poster: initialPoster, huntIndex = null, onClose }) {
   const { t } = useTranslation()
   const { pick } = useLocalized()
   const ref = useRef(null)
-  const [viewing, setViewing] = useState(null)
+  const [poster, setPoster] = useState(initialPoster)
   const title = pick(poster.title)
+  const { data: posters = [] } = usePosters()
+  const huntStore = useHuntStore()
 
   const hunt = isHunt(poster) ? poster.logoHunt : null
   const logos = huntLogos(poster)
@@ -270,10 +284,17 @@ export function PosterModal({ poster, onClose }) {
   const huntContext = hunt ? { logosOf: (i) => logos[i] ?? [], progress, revealed } : null
 
   // `index` = version number in poster.images (the original has none: no logos there).
-  const [first, ...rest] = poster.images ?? []
-  const klaptuk = first ? { src: first.url, alt: pick(first.alt) || title, index: 0 } : null
+  const versionOf = (p, i) => {
+    const image = p.images[i]
+    const name = pick(p.title)
+    return { src: image.url, alt: pick(image.alt) || (i === 0 ? name : `${name} (${i + 1})`), index: i }
+  }
+  const klaptuk = poster.images?.length ? versionOf(poster, 0) : null
   const original = poster.original ? { src: poster.original.url, alt: `${title} (${t('posters.original')})` } : null
-  const alternatives = rest.map((image, i) => ({ src: image.url, alt: pick(image.alt) || `${title} (${i + 2})`, index: i + 1 }))
+  const alternatives = (poster.images ?? []).slice(1).map((_, i) => versionOf(poster, i + 1))
+  const [viewing, setViewing] = useState(() =>
+    huntIndex != null && poster.images?.[huntIndex] ? versionOf(poster, huntIndex) : null,
+  )
   const desktopWidth = desktopPosterWidth(2 + alternatives.length)
 
   useEffect(() => {
@@ -306,10 +327,29 @@ export function PosterModal({ poster, onClose }) {
 
   const viewerFound = playing ? progress.foundIn(viewing.index) : 0
   const viewerDone = playing && viewerFound >= viewingLogos.length
+  const next = viewerDone ? nextHunt(posters, poster, huntStore) : null
+  const note = hunt ? pick(hunt.note) : null
+
+  /** "Шукати" in the panel: the first version of this poster with logos left, in the viewer. */
+  const own = hunt && !progress.done ? nextHunt([], poster, huntStore) : null
+  const huntHere = own ? () => setViewing(versionOf(poster, own.index)) : null
+
+  /** "Шукати ще": the next version with logos to find, of this poster or the next one, straight in the viewer. */
+  const huntNext = () => {
+    if (!next) return
+    if (next.poster.id !== poster.id) {
+      setPoster(next.poster)
+      setHuntOpen(false)
+      setRevealed(false)
+    }
+    setMisses([])
+    setViewing(versionOf(next.poster, next.index))
+  }
 
   return (
     <dialog
       ref={ref}
+      data-saveable
       aria-label={title}
       onCancel={(e) => {
         e.preventDefault()
@@ -337,6 +377,7 @@ export function PosterModal({ poster, onClose }) {
 
         <div className="flex flex-col items-center gap-5 sm:hidden">
           <VersionCarousel
+            key={poster.id}
             poster={poster}
             title={title}
             versions={[klaptuk, ...alternatives]}
@@ -373,6 +414,7 @@ export function PosterModal({ poster, onClose }) {
             onToggle={() => setHuntOpen((v) => !v)}
             revealed={revealed}
             onReveal={() => setRevealed((v) => !v)}
+            onPlay={huntHere}
           />
         )}
 
@@ -389,6 +431,8 @@ export function PosterModal({ poster, onClose }) {
 
       {viewing && (
         <ImageViewer
+          key={viewing.src}
+          saveable
           src={viewing.src}
           alt={viewing.alt}
           onClose={() => setViewing(null)}
@@ -414,24 +458,21 @@ export function PosterModal({ poster, onClose }) {
               </div>
             ),
             footer: viewerDone ? (
-              <div className="flex animate-fade-up flex-wrap items-center justify-center gap-3 rounded-lg border border-gold-400/40 bg-ink-900/90 px-4 py-3 text-sm backdrop-blur-sm">
+              <div className="soft-scrollbar flex max-h-[45dvh] w-[min(36rem,calc(100vw-2rem))] animate-fade-up flex-col items-center gap-3 overflow-y-auto overscroll-contain rounded-lg border border-gold-400/40 bg-ink-900/90 px-5 py-4 text-center text-sm backdrop-blur-sm">
                 <span className="font-semibold text-gold-300">{t('hunt.allFoundHere')}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHuntOpen(true)
-                    setViewing(null)
-                    // The note opens at the bottom of the modal: bring it into view once it has grown.
-                    setTimeout(() => {
-                      const dialog = ref.current
-                      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                      dialog?.scrollTo({ top: dialog.scrollHeight, behavior: still ? 'auto' : 'smooth' })
-                    }, 350)
-                  }}
-                  className="rounded-md bg-gold-400 px-3 py-1.5 font-semibold text-ink-950 transition-colors duration-200 hover:bg-gold-300"
-                >
-                  {t('hunt.readNote')}
-                </button>
+                {note && <p className="text-[0.95rem] leading-relaxed whitespace-pre-line text-bone/85">{note}</p>}
+                {next ? (
+                  <button
+                    type="button"
+                    onClick={huntNext}
+                    className="inline-flex items-center gap-2 rounded-md bg-gold-400 px-4 py-2 font-semibold text-ink-950 transition-colors duration-200 hover:bg-gold-300"
+                  >
+                    <Icon name="search" className="size-4" />
+                    {t('hunt.searchMore')}
+                  </button>
+                ) : (
+                  <span className="animate-pop font-bold text-gold-400">{t('hunt.allDone')}</span>
+                )}
               </div>
             ) : (
               <p className="rounded-full bg-ink-950/80 px-3 py-1.5 text-center text-xs text-bone/80 backdrop-blur-sm">

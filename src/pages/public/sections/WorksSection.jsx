@@ -111,7 +111,7 @@ export function WorksSection({ projects, posters, teams }) {
 
       {hasHunt && (
         <AnimatedHeight>
-          {explainer && <HuntExplainer onClose={() => setExplainer(false)} />}
+          {explainer && <HuntExplainer posters={posters} onClose={() => setExplainer(false)} />}
         </AnimatedHeight>
       )}
 

@@ -13,6 +13,17 @@ export function PublicLayout() {
     return stopSmoothScroll
   }, [])
 
+  // Klaptuk's request: a right click or long press on an image does nothing (no save / open / share menu),
+  // except on posters, which mark themselves with [data-saveable]. iOS also needs the CSS touch-callout rule (index.css).
+  useEffect(() => {
+    const onContextMenu = (e) => {
+      const img = e.target instanceof Element ? e.target.closest('img') : null
+      if (img && !img.closest('[data-saveable]')) e.preventDefault()
+    }
+    document.addEventListener('contextmenu', onContextMenu)
+    return () => document.removeEventListener('contextmenu', onContextMenu)
+  }, [])
+
   // New page: start at the top, unless we are heading to a #section.
   // Braces matter: newer browsers return a Promise from scrollTo, and React
   // would treat any returned value as a cleanup function.
@@ -22,7 +33,7 @@ export function PublicLayout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div data-protect-images className="flex min-h-dvh flex-col">
       <Header />
       <main className="flex-1">
         <Outlet />

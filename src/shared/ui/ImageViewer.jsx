@@ -26,8 +26,9 @@ const control =
  * - `onTap({ x, y }, rect)`: a single tap or click on the image, `x`/`y` in percent of it, `rect` its size on screen now;
  * - `overlay(scale)`: rendered over the image in the same transformed layer, so it pans and zooms with it;
  * - `toolbar`: extra content on the left of the top bar, `footer`: content at the bottom (replaces the hint).
+ * `saveable` keeps the browser's image menu (right click, long press); the public site blocks it on other images.
  */
-export function ImageViewer({ src, alt, onClose, onTap, overlay, toolbar, footer }) {
+export function ImageViewer({ src, alt, onClose, onTap, overlay, toolbar, footer, saveable = false }) {
   const { t } = useTranslation()
   const dialogRef = useRef(null)
   const stageRef = useRef(null)
@@ -179,6 +180,7 @@ export function ImageViewer({ src, alt, onClose, onTap, overlay, toolbar, footer
     <dialog
       ref={dialogRef}
       aria-label={alt}
+      data-saveable={saveable || undefined}
       onCancel={(e) => {
         e.preventDefault()
         e.stopPropagation()

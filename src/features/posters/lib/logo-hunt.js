@@ -114,3 +114,24 @@ export function useHuntProgress(poster) {
     find,
   }
 }
+
+/** Progress of every poster, `{ [posterId]: { [imageIndex]: [logoIndex, ...] } }`, re-rendering on change. */
+export const useHuntStore = () => useSyncExternalStore(subscribe, read, () => EMPTY)
+
+/**
+ * The next version with logos still to find, as `{ poster, index }`, or null when everything is found.
+ * Other versions of `current` come first, then the posters after it in `posters` order, wrapping around.
+ * Without `current` the search starts at the first poster.
+ */
+export function nextHunt(posters, current, all) {
+  if (!current) return nextHunt(posters.slice(1), posters[0], all)
+  const i = posters.findIndex((p) => p.id === current.id)
+  const order = [current, ...posters.slice(i + 1), ...posters.slice(0, Math.max(i, 0))]
+  for (const poster of order) {
+    if (!isHunt(poster)) continue
+    const found = all[poster.id] ?? {}
+    const index = huntLogos(poster).findIndex((list, k) => list.some((_, j) => !(found[k] ?? []).includes(j)))
+    if (index >= 0) return { poster, index }
+  }
+  return null
+}

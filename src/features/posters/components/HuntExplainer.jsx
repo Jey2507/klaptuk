@@ -1,11 +1,10 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/cn'
 import { Icon } from '@/shared/ui/Icon'
-import { Img } from '@/shared/ui/Img'
-import { HuntMark } from './LogoHunt'
-
-/** Klaptuk's meme about searching and circling, closes the explainer (his request). */
-const MEME = '/media/logo-hunt/lorenzo.webp'
+import { nextHunt, useHuntStore } from '../lib/logo-hunt'
+import { HuntMark, HuntPlayButton } from './LogoHunt'
+import { PosterModal } from './PosterModal'
 
 /** White "?" scrap on the posters tab: opens the explainer of the "Де лого?" game below the tabs. */
 export function HuntExplainerToggle({ open, onToggle, disabled = false, className }) {
@@ -33,9 +32,16 @@ export function HuntExplainerToggle({ open, onToggle, disabled = false, classNam
   )
 }
 
-/** What the "?" marks on posters mean, in Klaptuk's words, with the difficulty legend and his meme. */
-export function HuntExplainer({ onClose }) {
+/**
+ * What the "?" marks on posters mean, in Klaptuk's words, with the difficulty legend.
+ * "Шукати" opens the first poster with logos still to find straight in the fullscreen viewer.
+ */
+export function HuntExplainer({ posters, onClose }) {
   const { t } = useTranslation()
+  const store = useHuntStore()
+  const next = nextHunt(posters, null, store)
+  // Frozen on click: the modal keeps its own poster, so progress made inside it does not swap it.
+  const [playing, setPlaying] = useState(null)
   return (
     <div id="hunt-explainer" className="animate-fade-up pt-5">
       <div className="surface flex flex-col gap-5 rounded-xl border border-ink-700 bg-ink-900 p-5 sm:p-7">
@@ -51,8 +57,7 @@ export function HuntExplainer({ onClose }) {
             <Icon name="close" className="size-5" />
           </button>
         </div>
-        <div className="flex flex-col gap-6 md:flex-row md:items-start">
-        <div className="flex flex-1 flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {t('hunt.explainer.text', { returnObjects: true }).map((paragraph) => (
             <p key={paragraph} className="leading-relaxed text-bone/85">
               {paragraph}
@@ -66,16 +71,14 @@ export function HuntExplainer({ onClose }) {
               </li>
             ))}
           </ul>
-        </div>
-        <Img
-          src={MEME}
-          alt={t('hunt.explainer.memeAlt')}
-          loading="lazy"
-          className="block w-full max-w-sm self-center rounded-md border border-ink-700 md:w-72 md:self-start lg:w-80"
-          loadingClassName="aspect-square"
-        />
+          {next ? (
+            <HuntPlayButton onClick={() => setPlaying(next)} className="self-start" />
+          ) : (
+            <p className="font-bold text-gold-400">{t('hunt.allDone')}</p>
+          )}
         </div>
       </div>
+      {playing && <PosterModal poster={playing.poster} huntIndex={playing.index} onClose={() => setPlaying(null)} />}
     </div>
   )
 }
