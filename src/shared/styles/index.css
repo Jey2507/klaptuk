@@ -45,6 +45,49 @@
   --animate-draw: draw 0.7s var(--ease-soft) both;
   --animate-ripple: ripple 0.6s ease-out both;
   --animate-pop: pop 0.45s var(--ease-soft) both;
+  /* Hidden scrap easter egg (pages/public/sections/HiddenScrap): hint hand, a tug on click, paper flecks on tear. */
+  --animate-hand-pull: hand-pull 1.4s var(--ease-soft) infinite;
+  --animate-tug: tug 0.5s var(--ease-soft);
+  --animate-fleck: fleck 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-note-in: note-in 0.6s var(--ease-soft) both;
+
+  @keyframes hand-pull {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(-12deg);
+    }
+    45% {
+      transform: translate(7px, 5px) rotate(-4deg);
+    }
+  }
+  @keyframes tug {
+    30% {
+      transform: translate(4px, 2px) rotate(7deg);
+    }
+    60% {
+      transform: translate(-1px, 0) rotate(-3deg);
+    }
+  }
+  @keyframes fleck {
+    from {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+      opacity: 0;
+      transform: translate(var(--fx), var(--fy)) rotate(var(--fr));
+    }
+  }
+  @keyframes note-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) rotate(-8deg) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   @keyframes draw {
     from {

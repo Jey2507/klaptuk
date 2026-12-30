@@ -131,6 +131,10 @@ poster `ImageViewer` (`saveable`) opt out with `data-saveable`. Mark any new pla
 Crashes show `pages/public/ErrorPage` (router `errorElement` on the public and admin roots, without the layout): text
 exactly as Klaptuk asked, "Помилочка, перезавантажте сторінку бум ласка", plus a reload button. `shared/lib/translate-guard.js`
 (imported first in main.jsx) keeps browser page translation from crashing React (NotFoundError on insertBefore/removeChild).
+Easter egg: `pages/public/sections/HiddenScrap` (between `#teams` and `#contacts` in `HomePage`) is a small grey scrap on the
+divider above the contacts. Hover shows a grab cursor and a gold hand, dragging ~90px tears the piece off its stub (flying piece,
+paper flecks) and a paper note appears ("Клаптик відірвано!", a different line from the 2nd time, count in localStorage
+`klaptuk:scrap-found`), "Приклеїти назад" resets it. A plain click only tugs it; Enter tears it for keyboard users.
 Only custom pages from the admin get their own route (/p/:slug) and an extra nav item.
 
 ## Motion

@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next'
 import { scrollToTarget } from '@/shared/lib/smooth-scroll'
 import { useSeo } from '@/shared/lib/useSeo'
 import { PageLoader } from '@/shared/ui/PageLoader'
+import { HiddenScrap } from './sections/HiddenScrap'
 import { WorksSection } from './sections/WorksSection'
 
 /** Hashes that are tabs inside a section rather than sections themselves. */
@@ -72,6 +73,8 @@ export default function HomePage() {
         excludeIds={clanIds}
         activities={profile.activities ?? []}
       />
+      {/* Easter egg: a tearable scrap on the divider above the contacts. */}
+      <HiddenScrap />
       <ContactsSection contacts={profile.contacts} />
     </>
   )

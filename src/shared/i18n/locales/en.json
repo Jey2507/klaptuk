@@ -208,5 +208,13 @@
     "title": "Open this link ({{service}})?",
     "cancel": "Cancel",
     "go": "Open"
+  },
+  "easter": {
+    "label": "A scrap of paper, you can tear it off",
+    "eyebrow": "Easter egg",
+    "title": "Scrap torn off!",
+    "first": "You found my easter egg. Few people scroll all the way down here, and even fewer pull at bits of paper. Now it is our little secret)",
+    "again": "You again? No worries, I have plenty of scraps)",
+    "reset": "Stick it back"
   }
 }
